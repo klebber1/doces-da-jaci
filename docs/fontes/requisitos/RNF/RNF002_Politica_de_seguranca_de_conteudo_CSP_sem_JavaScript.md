@@ -10,7 +10,7 @@ rotulo: RNF002
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF002 – Política de segurança de conteúdo (CSP) sem JavaScript |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | RNF001, RNF011 |
 
@@ -54,6 +54,7 @@ rotulo: RNF002
 | Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

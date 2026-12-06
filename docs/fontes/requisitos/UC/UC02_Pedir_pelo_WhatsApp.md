@@ -9,7 +9,7 @@ rotulo: UC02
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC02 – Pedir pelo WhatsApp |
-| Versão / Situação | 1.0 / Implementado (site ainda não publicado) |
+| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
 | Ator principal | Cliente (visitante) |
 | Atores secundários | Confeitaria (atendimento no WhatsApp) |
 | Requisitos funcionais | RF002, RF003 |
@@ -67,6 +67,7 @@ rotulo: UC02
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Nova aba (Revisão 02) | 06/12/2026 | Kleber Franzotti das Neves | `target` e `rel` |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

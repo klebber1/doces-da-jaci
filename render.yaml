@@ -65,13 +65,15 @@ services:
       - path: /index.html
         name: Cache-Control
         value: no-cache
-      # Fotos e estilos: 7 dias. Quando eu troco uma foto, troco também o nome do arquivo.
+      # Fotos: 7 dias. Quando eu troco uma foto, troco também o nome do arquivo.
       - path: /img/*
         name: Cache-Control
         value: "public, max-age=604800"
+      # Estilos: o navegador confere a cada visita se há versão nova (Revisão 05).
+      # Antes eram 7 dias, e uma mudança no CSS demorava a aparecer para quem já tinha visitado.
       - path: /css/*
         name: Cache-Control
-        value: "public, max-age=604800"
+        value: no-cache
       # Fontes não mudam: 1 ano, marcadas como imutáveis.
       - path: /fontes/*
         name: Cache-Control

@@ -10,7 +10,7 @@ rotulo: RF005
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF005 – Busca no Google e prévia de link no WhatsApp |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01 – Consultar doces |
 | Requisitos relacionados | RNF003 |
 
@@ -33,7 +33,7 @@ rotulo: RF005
 | 1 | Título, descrição (50+ caracteres), canonical, viewport e `og:image` presentes. | Teste `index.html: idioma, título, descrição, canonical e Open Graph`. |
 | 2 | O JSON-LD é JSON válido, com nome "Doces da Jaci" e cidade Mogi Mirim. | Teste `index.html: dados estruturados (JSON-LD) são JSON válido`. |
 | 3 | `robots.txt` e `sitemap.xml` apontam para o domínio. | Teste `robots.txt e sitemap.xml apontam para o domínio`. |
-| 4 | A prévia do link no WhatsApp mostra logo e título. | A conferir depois de publicar e ligar o domínio. |
+| 4 | A prévia do link no WhatsApp mostra logo e título. | Domínio ligado em 06/12/2026; falta eu compartilhar o link e conferir a prévia. |
 
 ## Regras de negócio e restrições
 
@@ -56,6 +56,7 @@ rotulo: RF005
 | Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

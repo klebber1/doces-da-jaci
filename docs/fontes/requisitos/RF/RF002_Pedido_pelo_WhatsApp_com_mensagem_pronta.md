@@ -10,7 +10,7 @@ rotulo: RF002
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF002 – Pedido pelo WhatsApp com mensagem pronta |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
 | Caso(s) de uso vinculado(s) | UC02 – Pedir pelo WhatsApp |
 | Requisitos relacionados | RF001, RF003, RN02, RNF001 |
 
@@ -57,6 +57,7 @@ rotulo: RF002
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Nova aba (Revisão 02) | 06/12/2026 | Kleber Franzotti das Neves | `target` e `rel` em todos os links |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

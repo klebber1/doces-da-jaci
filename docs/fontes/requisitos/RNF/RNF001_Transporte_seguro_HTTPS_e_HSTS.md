@@ -10,7 +10,7 @@ rotulo: RNF001
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF001 – Transporte seguro: HTTPS e HSTS |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | RNF002 |
 
@@ -31,7 +31,7 @@ rotulo: RNF001
 | # | Critério | Como verificar |
 |---|---|---|
 | 1 | O cabeçalho HSTS está no `render.yaml`. | Teste `render.yaml: cabeçalhos de segurança presentes`. |
-| 2 | `http://` redireciona para `https://` e o certificado é válido. | A conferir após publicar e ligar o domínio. |
+| 2 | `http://` redireciona para `https://` e o certificado é válido. | Domínio ligado em 06/12/2026; falta eu conferir o cadeado e o redirecionamento. |
 
 ## Regras de negócio e restrições
 
@@ -53,6 +53,7 @@ rotulo: RNF001
 | Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

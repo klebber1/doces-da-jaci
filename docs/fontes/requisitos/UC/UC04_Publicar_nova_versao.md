@@ -9,7 +9,7 @@ rotulo: UC04
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC04 – Publicar nova versão |
-| Versão / Situação | 1.0 / Definido (primeira publicação ainda não feita) |
+| Versão / Situação | 1.1 / Em uso (primeira publicação em 06/12/2026) |
 | Ator principal | Kleber (desenvolvedor) |
 | Atores secundários | Render (hospedagem); GitHub (repositório) |
 | Requisitos funcionais | RF001 a RF006 |
@@ -66,6 +66,7 @@ rotulo: UC04
 | Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

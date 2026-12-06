@@ -75,4 +75,4 @@ Todos os botões vão para `https://wa.me/5519999457219` e abrem em nova aba com
 ## O que já conferi e o que falta (06/12/2026)
 
 - **Conferido** no servidor local: cabeçalhos presentes na resposta; página carregada no Chromium sem nenhum bloqueio da CSP e sem arquivo faltando; 20 testes passando.
-- **Falta conferir** (o site ainda não foi publicado): os cabeçalhos no Render de verdade, o redirecionamento de HTTP para HTTPS e o certificado do domínio. Confiro no primeiro deploy (README, seção 4).
+- **Falta conferir** (o site está no ar desde 06/12/2026, mas eu ainda não olhei): os cabeçalhos no Render de verdade, o redirecionamento de HTTP para HTTPS e o certificado do domínio (veja "Como eu confiro depois de publicar", acima).

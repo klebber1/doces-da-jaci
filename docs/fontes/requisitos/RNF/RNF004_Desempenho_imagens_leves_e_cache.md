@@ -10,11 +10,11 @@ rotulo: RNF004
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF004 – Desempenho: imagens leves e cache |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | — |
 
-**Descrição:** As fotos deverão estar em `.webp` com até 900 px no lado maior; fotos dos cartões carregam só quando a pessoa chega perto (`loading="lazy"`). Cache: página `no-cache`; imagens e CSS 7 dias; fontes 1 ano (`immutable`). Hoje a pasta `img/` soma cerca de 790 KB e `fontes/` cerca de 160 KB.
+**Descrição:** As fotos deverão estar em `.webp` com até 900 px no lado maior; fotos dos cartões carregam só quando a pessoa chega perto (`loading="lazy"`). Cache: página e CSS `no-cache` (o navegador confere a cada visita se há versão nova); imagens 7 dias; fontes 1 ano (`immutable`). Hoje a pasta `img/` soma cerca de 790 KB e `fontes/` cerca de 160 KB.
 
 **Justificativa:** Muitos clientes vão abrir pelo celular, às vezes com internet fraca.
 
@@ -53,6 +53,7 @@ rotulo: RNF004
 | Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br; CSS passou a `no-cache` (Revisão 05) |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

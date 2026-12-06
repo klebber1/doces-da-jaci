@@ -71,7 +71,7 @@
 6. Cadastro de novidades (ideia de 06/12/2026, adiada por mim): botão que abre o WhatsApp (não guarda dados) ou Google Formulários com planilha (exige consentimento e texto de privacidade).
 7. Google: depois do domínio, cadastrar o site no Google Search Console e, se quisermos, criar o Perfil da Empresa no Google (Maps).
 8. Confirmados em 06/12/2026: titular da Hostinger é o Kleber; GitHub, Render e Hostinger têm verificação em duas etapas; o domínio vence daqui a 1 ano (por volta de dezembro de 2027); o Render avisa por e-mail quando um deploy falha. Ainda `[A CONFIRMAR]`: renovação automática do domínio, se o WhatsApp é Business e tem confirmação em duas etapas, e-mails de recuperação das contas.
-9. CSS e imagens ficam 7 dias no cache do navegador: uma mudança só no CSS pode demorar para aparecer para quem já visitou.
+9. Imagens ficam 7 dias no cache do navegador (foto trocada precisa de nome novo). O CSS passou a ser conferido a cada visita (`no-cache`) na Revisão 05.
 
 ## 7. Próximos passos
 
