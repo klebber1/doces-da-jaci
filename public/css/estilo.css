@@ -122,9 +122,9 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
   /* Espaço interno: 1rem em cima/embaixo e a margem lateral variável. */
   padding: 1rem var(--margem);
 }
-/* Logo do topo: 136 px de altura no computador, largura proporcional.
-   Antes era 72 px e o nome e a frase do logo ficavam pequenos demais para ler. */
-.topo__logo { height: 136px; width: auto; }
+/* Logo do topo: 220 px de altura no computador, largura proporcional.
+   Começou com 72 px (ilegível), passou a 136 px na Revisão 03 e a 220 px na Revisão 05. */
+.topo__logo { height: 220px; width: auto; }
 
 /* ---------- Destaque (primeira parte da página) ---------- */
 .destaque {
@@ -250,8 +250,8 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 /* ---------- Rodapé ---------- */
 /* Fundo marrom, texto claro, tudo centralizado. */
 .rodape { background: var(--marrom); color: var(--claro); text-align: center; padding: 3rem 1rem; }
-/* Logo do rodapé: 140 px, centralizado, com espaço embaixo. */
-.rodape img { width: 140px; margin: 0 auto 1rem; }
+/* Selo do rodapé: 260 px (era 140 px até a Revisão 04), centralizado, com espaço embaixo. */
+.rodape img { width: 260px; margin: 0 auto 1rem; }
 /* Telefone grande no rodapé. */
 .rodape__tel {
   /* Ocupa a linha inteira. */
@@ -272,8 +272,8 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 
 /* ---------- Celular (telas de até 760 px) ---------- */
 @media (max-width: 760px) {
-  /* Logo do topo menor no celular (64 px), para caber ao lado do botão. */
-  .topo__logo { height: 64px; }
+  /* Logo do topo menor no celular (96 px), para caber ao lado do botão. */
+  .topo__logo { height: 96px; }
   /* No botão do topo, eu escondo o texto e deixo só o ícone. */
   .topo .btn span { display: none; }
 

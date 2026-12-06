@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.1.0 (Revisão 04, 06/12/2026)**
+- Versão atual: **1.1.1 (Revisão 05, 06/12/2026)**
 
 ## Sumário
 
@@ -215,6 +215,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.1.1 (Rev. 05) | 06/12/2026 | Aumentei os logos: o do topo foi para 220 px no computador e 96 px no celular (imagem nova `logo-horizontal-v3.png`, 1080 px de largura), e o selo do rodapé foi para 260 px (imagem nova `logo-selo-v2.png`, 600 px). Apaguei a `logo-horizontal-v2.png`, que deixou de ser usada. |
 | 1.1.0 (Rev. 04) | 06/12/2026 | Documentação no modelo Volere (6 RF, 4 RN, 12 RNF, 4 UC), 8 diagramas e 4 fluxos de caso de uso, documentos 46, 47, 48, 49, 55 e 56, todos com fonte editável e PDF; ferramenta para gerar diagramas e PDFs; todo o código comentado linha a linha e toda a documentação reescrita em primeira pessoa. Nenhuma mudança visual no site. |
 | 1.0.2 (Rev. 03) | 06/12/2026 | Deixei o logo do topo legível no computador: ele passou de 72 px para 136 px de altura (64 px no celular) e troquei a imagem por uma versão de maior resolução (`logo-horizontal-v2.png`, 720 px de largura), gerada a partir do SVG original. Apaguei a imagem antiga `logo-horizontal.png`. |
 | 1.0.1 (Rev. 02) | 06/12/2026 | Botões do WhatsApp abrem em nova aba no computador (`target="_blank"` com `rel="noopener noreferrer"`); teste novo confere isso em todos os links do WhatsApp. |

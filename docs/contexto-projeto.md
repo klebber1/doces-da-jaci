@@ -39,7 +39,7 @@
 ## 4. Decisões já tomadas
 
 - **Tecnologia: HTML e CSS puros, site estático** (decidi em 06/12/2026, comparando com o Balcão Digital em Next.js e o meu portfólio em HTML puro). Next.js só se o site crescer (painel, muitas páginas, loja).
-- Logo: original (selo redondo) e horizontal com dois fouets no centro. Fontes **Lobster** (nome e títulos) e **Lora** (textos). Arquivos em `logos/` dos arquivos do projeto. No topo do site o logo horizontal tem 136 px de altura no computador (Revisão 03).
+- Logo: original (selo redondo) e horizontal com dois fouets no centro. Fontes **Lobster** (nome e títulos) e **Lora** (textos). Arquivos em `logos/` dos arquivos do projeto. No topo do site o logo horizontal tem 220 px de altura no computador e 96 px no celular; o selo do rodapé tem 260 px (Revisão 05).
 - Cores: creme `#F8D7AE`, creme claro `#FFF3E3`, laranja `#E8804F`, marrom `#5B3A29`, pêssego `#F4B98A`. Para botões e preços uso o laranja escuro `#B85A2C`, porque o `#E8804F` com texto branco não tem contraste suficiente (2,7:1; o mínimo é 4,5:1).
 - Estilo: alegre, profissional e clean. Layout **"Vitrine" (A)**, escolhido em 06/12/2026 entre 3 opções (A Vitrine, B Telefone em destaque, C Cardápio).
 - Frases: "Feitos com amor para adoçar sua vida!" e "Peça já! Doces à pronta entrega e sob encomenda."
