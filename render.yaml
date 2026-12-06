@@ -1,0 +1,56 @@
+# Blueprint do Render - Doces da Jaci (site estático)
+# Uso: Render -> New -> Blueprint -> escolha o repositório.
+# Site estático no Render: plano gratuito, servido por CDN, HTTPS automático.
+# O comando de build roda os testes: se algum falhar, o Render NÃO publica.
+services:
+  - type: web
+    runtime: static
+    name: doces-da-jaci
+    buildCommand: node --test
+    staticPublishPath: public
+    autoDeploy: true
+    headers:
+      # ---- Segurança (valem para todas as páginas) ----
+      # CSP: só carrega arquivos do próprio site. O site não tem JavaScript,
+      # por isso script-src 'none'. Se um dia incluir um serviço externo,
+      # acrescente o endereço dele aqui (veja docs/seguranca.md).
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      # ---- Cache ----
+      # Página: o navegador sempre confere se há versão nova.
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      # Fotos e estilos: 7 dias. Ao trocar uma foto, troque também o nome do arquivo.
+      - path: /img/*
+        name: Cache-Control
+        value: "public, max-age=604800"
+      - path: /css/*
+        name: Cache-Control
+        value: "public, max-age=604800"
+      # Fontes não mudam: 1 ano.
+      - path: /fontes/*
+        name: Cache-Control
+        value: "public, max-age=31536000, immutable"

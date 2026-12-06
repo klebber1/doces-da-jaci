@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Doces da Jaci - estilos do site
+   Cores e fontes vêm do logo (ver docs/contexto-projeto.md, seção 4).
+   Para trocar uma cor, altere só as variáveis em :root.
+   ========================================================================== */
+
+:root {
+  --creme: #F8D7AE;        /* fundo das fotos e do selo */
+  --claro: #FFF3E3;        /* fundo da página */
+  --laranja: #E8804F;      /* laranja do logo (detalhes) */
+  --laranja-forte: #B85A2C; /* botões e preços: laranja mais escuro para leitura fácil (contraste 4,5:1) */
+  --marrom: #5B3A29;       /* textos e rodapé */
+  --pessego: #F4B98A;      /* detalhes (pontilhado) */
+  --branco: #FFFCF7;       /* fundo da seção de produtos */
+  --sombra: rgba(91, 58, 41, .25);
+  --margem: clamp(1rem, 4vw, 3rem);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: Lora, Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--marrom);
+  background: var(--claro);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: Lobster, cursive;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
+
+.icone { width: 22px; height: 22px; flex: none; }
+
+/* Guarda o desenho do ícone do WhatsApp (não aparece) */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Texto só para leitores de tela */
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn--escuro { background: var(--marrom); color: var(--claro); }
+.btn--destaque { background: var(--laranja-forte); color: #fff; font-size: 1.15rem; padding: 1rem 1.8rem; }
+.btn--contorno { border: 2px solid var(--marrom); padding: .5rem 1.1rem; font-size: .95rem; }
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--margem);
+}
+.topo__logo { height: 72px; width: auto; }
+
+/* ---------- Destaque (hero) ---------- */
+.destaque {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem var(--margem) 4rem;
+}
+.destaque h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+.destaque p { font-size: 1.25rem; max-width: 30ch; margin: 1rem 0 2rem; }
+
+.palco { position: relative; aspect-ratio: 1; }
+.palco::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: var(--creme);
+  border: 10px dotted var(--pessego);
+}
+.palco img { position: absolute; filter: drop-shadow(0 18px 18px var(--sombra)); }
+.palco__a { width: 62%; left: 2%; top: 30%; }
+.palco__b { width: 46%; right: 0; top: 6%; }
+
+/* ---------- Produtos ---------- */
+.produtos { background: var(--branco); padding: 4rem var(--margem); }
+.produtos h2 { text-align: center; font-size: 2.6rem; margin-bottom: 2.5rem; }
+
+.grade {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem 2.5rem;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.produto { width: min(300px, 100%); text-align: center; }
+
+.produto__foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: 1rem;
+  padding: 8%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--creme);
+}
+.produto__foto img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px var(--sombra));
+}
+/* Fotos tiradas de perto: preenchem o círculo inteiro */
+.produto__foto--cheia { padding: 0; border: 8px solid var(--creme); }
+.produto__foto--cheia img { width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none; }
+
+.produto h3 { font-size: 1.6rem; }
+.produto__desc { font-size: .95rem; }
+.produto__serve { font-size: .95rem; font-style: italic; }
+.produto__preco { margin: .3rem 0 .8rem; font-size: 1.2rem; font-weight: 600; color: var(--laranja-forte); }
+.produto__aviso { font-weight: 600; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: var(--marrom); color: var(--claro); text-align: center; padding: 3rem 1rem; }
+.rodape img { width: 140px; margin: 0 auto 1rem; }
+.rodape__tel {
+  display: block;
+  margin: .3rem 0 1rem;
+  font-family: Lobster, cursive;
+  font-size: 2.2rem;
+  text-decoration: none;
+}
+
+/* ---------- Botão flutuante (só no celular) ---------- */
+.flutuante { display: none; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .topo__logo { height: 52px; }
+  .topo .btn span { display: none; }
+
+  .destaque { grid-template-columns: 1fr; text-align: center; }
+  .destaque p { margin-inline: auto; }
+
+  /* Espaço para o botão flutuante não cobrir o fim do rodapé */
+  .rodape { padding-bottom: 88px; }
+
+  .flutuante {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--laranja-forte);
+    color: #fff;
+    box-shadow: 0 6px 16px var(--sombra);
+  }
+  .flutuante .icone { width: 28px; height: 28px; }
+}
+
+/* ---------- Página 404 ---------- */
+.erro { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 3rem 1rem; }
+.erro img { width: 180px; margin: 0 auto 1.5rem; }
+.erro h1 { font-size: 2.6rem; margin-bottom: .5rem; }
+.erro p { margin-bottom: 1.5rem; }
+
+/* Respeita quem pediu menos animação no sistema */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

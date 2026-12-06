@@ -1,0 +1,13 @@
+{
+  "name": "doces-da-jaci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine da Doces da Jaci (estático, pedidos pelo WhatsApp)",
+  "scripts": {
+    "start": "node scripts/servidor.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
