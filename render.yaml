@@ -1,56 +1,78 @@
-# Blueprint do Render - Doces da Jaci (site estático)
-# Uso: Render -> New -> Blueprint -> escolha o repositório.
-# Site estático no Render: plano gratuito, servido por CDN, HTTPS automático.
-# O comando de build roda os testes: se algum falhar, o Render NÃO publica.
+# ============================================================================
+# Blueprint do Render da Doces da Jaci (site estático).
+# Este arquivo diz ao Render como montar e publicar o meu site.
+# Para usar: Render -> New -> Blueprint -> escolho o repositório.
+# Site estático no Render: plano gratuito, servido por CDN, com HTTPS automático.
+# Atenção: o meu scripts/cabecalhos.js lê este arquivo. Por isso eu só escrevo
+# comentários em linhas próprias (começando com #), nunca no fim de uma linha.
+# ============================================================================
+# Lista de serviços que o Render vai criar a partir deste arquivo.
 services:
+  # Tipo "web" com runtime "static" = site estático (só arquivos, sem servidor).
   - type: web
     runtime: static
+    # Nome do serviço no painel do Render (vira o endereço doces-da-jaci.onrender.com).
     name: doces-da-jaci
+    # O "build" roda os testes automáticos. Se algum falhar, o Render NÃO publica
+    # e a versão anterior continua no ar.
     buildCommand: node --test
+    # Só a pasta public/ vai para a internet; o resto (testes, docs) fica de fora.
     staticPublishPath: public
+    # A cada push na branch main, o Render publica sozinho.
     autoDeploy: true
+    # Cabeçalhos HTTP que o Render envia junto com cada arquivo.
     headers:
-      # ---- Segurança (valem para todas as páginas) ----
-      # CSP: só carrega arquivos do próprio site. O site não tem JavaScript,
-      # por isso script-src 'none'. Se um dia incluir um serviço externo,
-      # acrescente o endereço dele aqui (veja docs/seguranca.md).
+      # ---- Segurança (valem para todas as páginas: path /*) ----
+      # CSP (política de segurança de conteúdo): o navegador só carrega arquivos
+      # do próprio site. Como o site não tem JavaScript, eu proíbo scripts
+      # (script-src 'none'). Não há formulário (form-action 'none') e ninguém
+      # pode colocar o site dentro de outro (frame-ancestors 'none').
+      # Se um dia eu incluir um serviço externo, acrescento o endereço dele aqui
+      # (veja docs/seguranca.md).
       - path: /*
         name: Content-Security-Policy
         value: "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+      # HSTS: o navegador passa a usar sempre HTTPS neste domínio por 1 ano.
+      # Eu não incluí subdomínios porque ainda não sei se haverá outros.
       - path: /*
         name: Strict-Transport-Security
         value: "max-age=31536000"
+      # Impede o navegador de "adivinhar" o tipo do arquivo.
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
+      # Proíbe abrir o site dentro de uma moldura (iframe) de outro site.
       - path: /*
         name: X-Frame-Options
         value: DENY
+      # Ao clicar num link para fora, só o domínio é informado, não o endereço completo.
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      # Desligo câmera, microfone, localização, pagamento e USB: o site não usa nada disso.
       - path: /*
         name: Permissions-Policy
         value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      # Isola a janela do site de janelas abertas por outros sites.
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin
-      # ---- Cache ----
-      # Página: o navegador sempre confere se há versão nova.
+      # ---- Cache (quanto tempo o navegador guarda cada arquivo) ----
+      # Página: o navegador sempre confere se há versão nova (preço novo aparece na hora).
       - path: /
         name: Cache-Control
         value: no-cache
       - path: /index.html
         name: Cache-Control
         value: no-cache
-      # Fotos e estilos: 7 dias. Ao trocar uma foto, troque também o nome do arquivo.
+      # Fotos e estilos: 7 dias. Quando eu troco uma foto, troco também o nome do arquivo.
       - path: /img/*
         name: Cache-Control
         value: "public, max-age=604800"
       - path: /css/*
         name: Cache-Control
         value: "public, max-age=604800"
-      # Fontes não mudam: 1 ano.
+      # Fontes não mudam: 1 ano, marcadas como imutáveis.
       - path: /fontes/*
         name: Cache-Control
         value: "public, max-age=31536000, immutable"

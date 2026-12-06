@@ -1,0 +1,78 @@
+---
+rotulo: UC01
+---
+# Ficha de Caso de Uso
+
+<p class="subtitulo">(descrição textual e diagrama de fluxo)</p>
+
+| Campo | Valor |
+|---|---|
+| Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
+| Identificação do caso de uso | UC01 – Consultar doces |
+| Versão / Situação | 1.0 / Implementado (site ainda não publicado) |
+| Ator principal | Cliente (visitante) |
+| Atores secundários | Nenhum |
+| Requisitos funcionais | RF001, RF004, RF005, RF006 |
+| Regras de negócio | RN01, RN04 |
+| Requisitos não funcionais | RNF003, RNF004, RNF007, RNF008 |
+
+**Resumo:** O cliente abre o site, vê os doces com foto, porção e preço e decide se vai pedir.
+
+**Gatilho:** O cliente recebe ou encontra o link docesdajaci.com.br (WhatsApp, indicação ou Google).
+
+**Pré-condições:** Site publicado e no ar.
+
+**Pós-condições:** O cliente conhece os doces e os preços e pode seguir para o pedido (UC02).
+
+## Fluxo principal
+
+1. O cliente abre a página inicial.
+2. O site mostra o topo (logo e botão do WhatsApp) e o destaque com a frase e as fotos.
+3. O cliente rola até "Nossos doces".
+4. O site mostra os 5 cartões com foto, nome, porção e preço; a travessa mostra o prazo de encomenda.
+5. O cliente decide pedir (UC02) ou sai do site.
+
+## Fluxos alternativos
+
+- A1 – Celular: os cartões ficam um embaixo do outro e o botão flutuante do WhatsApp fica sempre visível.
+- A2 – Link compartilhado: o cliente vê antes a prévia (logo e título) no WhatsApp e então abre o site.
+
+## Fluxos de exceção
+
+- E1 – Endereço errado: o site mostra a página 404 com o botão "Ver os doces" (RF004).
+- E2 – Depois de 20/12/2026, se a travessa ainda estiver no site, o cliente veria um prazo vencido: por isso a RN03 manda retirá-la.
+
+<div class="quebra"></div>
+
+## Diagrama de fluxo do UC01
+
+![Diagrama de fluxo do UC01](../../../diagramas/png/UC01_fluxo.png)
+
+<p class="legenda">Fonte editável: docs/diagramas/fontes/UC01_fluxo.mmd</p>
+
+## Informações complementares
+
+| Item | Descrição |
+|---|---|
+| Telas | Página inicial, página 404 |
+| Frequência de uso | Alta (porta de entrada do site) |
+| Observações | Os dados vêm direto do `public/index.html`; não há banco. |
+| Testes | `tests/site.test.js` (20 testes) |
+
+## Histórico
+
+| Evento | Data | Responsável | Observação |
+|---|---|---|---|
+| Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
+| Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
+| Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Solicitação de mudança | __/__/____ |  |  |
+
+## Aprovação
+
+| Solicitante (Doces da Jaci – proprietária) | Analista responsável |
+|---|---|
+| Nome: Jaciane ______________________ | Nome: Kleber Franzotti das Neves |
+| Função: proprietária | Função: desenvolvedor responsável |
+| Data: ____ / ____ / ______ | Data: ____ / ____ / ______ |
+| Assinatura: ______________________ | Assinatura: ______________________ |

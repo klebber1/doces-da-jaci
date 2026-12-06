@@ -1,0 +1,10 @@
+%% Fluxo do UC04: publicar nova versão.
+flowchart TB
+  a(["Início: mudança conferida"]) --> b["Atualizo o histórico no README"]
+  b --> c["Commit e push na main (VS Code)"]
+  c --> d["Render roda node --test"]
+  d --> e{"Passou?"}
+  e -- "não" --> f["Versão anterior continua no ar,<br/>eu corrijo e volto ao início"]
+  e -- "sim" --> g["Render publica public/"]
+  g --> h["Confiro o site e a aba Events"]
+  h --> i(["Fim: nova versão no ar"])

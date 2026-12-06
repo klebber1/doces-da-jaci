@@ -1,0 +1,25 @@
+%% Diagrama 13: camadas de segurança, de fora para dentro.
+flowchart TB
+  visit(["Visitante"])
+  subgraph c1["1. Transporte"]
+    https["HTTPS obrigatório<br/>(Render redireciona HTTP)"]
+    hsts["HSTS 1 ano"]
+  end
+  subgraph c2["2. Cabeçalhos do navegador"]
+    csp["CSP rígida<br/>script-src 'none'<br/>frame-ancestors 'none'"]
+    outros["nosniff, X-Frame-Options DENY,<br/>Referrer-Policy, Permissions-Policy, COOP"]
+  end
+  subgraph c3["3. Conteúdo"]
+    semjs["Sem JavaScript,<br/>sem formulário"]
+    local["Fontes e imagens locais<br/>(nada de terceiros)"]
+    links["Links do WhatsApp com<br/>noopener noreferrer"]
+  end
+  subgraph c4["4. Dados"]
+    semdados["Sem banco, sem cookies,<br/>sem dados pessoais"]
+  end
+  subgraph c5["5. Publicação"]
+    testes["20 testes no build:<br/>falhou, não publica"]
+    segredos["Nenhum segredo no repositório<br/>(.gitignore com .env)"]
+  end
+  visit --> c1 --> c2 --> c3 --> c4
+  c5 -. protege .-> c3

@@ -1,6 +1,11 @@
+# Aqui eu defino como o Git trata cada tipo de arquivo.
+
+# Todo arquivo de texto fica com quebra de linha LF (padrão Linux), mesmo editado no Windows.
 * text=auto eol=lf
+# Scripts do Windows precisam de CRLF para funcionar no cmd.
 *.bat text eol=crlf
 *.cmd text eol=crlf
+# Arquivos binários: o Git não deve mexer neles nem tentar mostrar diferenças linha a linha.
 *.png binary
 *.jpg binary
 *.jpeg binary

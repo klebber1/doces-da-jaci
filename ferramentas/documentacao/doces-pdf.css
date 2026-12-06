@@ -1,0 +1,76 @@
+/* ==========================================================================
+   ferramentas/documentacao/doces-pdf.css
+   Aqui eu defino a aparência dos PDFs da documentação, com a identidade da
+   Doces da Jaci (as mesmas cores e fontes do site). Eu segui a estrutura do
+   modelo de PDF do Spin, trocando as cores e as fontes.
+   O texto {{FONTES}} é trocado pelo gerar-pdf.js pelo caminho da pasta
+   public/fontes do site.
+   ========================================================================== */
+
+/* Fonte dos títulos: Lobster, a mesma do nome no logo. */
+@font-face { font-family: 'Lobster'; font-weight: 400; src: url({{FONTES}}/lobster-normal-latin.woff2) format('woff2'); }
+/* Fonte dos textos: Lora normal (variável: atende os pesos 400 a 700). */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400 700; src: url({{FONTES}}/lora-normal-latin.woff2) format('woff2'); }
+/* Lora itálico. */
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400 700; src: url({{FONTES}}/lora-italic-latin.woff2) format('woff2'); }
+
+/* Página A4 com margens de 16 mm em cima, 18 mm nas laterais e 18 mm embaixo (espaço para o rodapé). */
+@page { size: A4; margin: 16mm 18mm 18mm 18mm; }
+/* Páginas que eu marco como paisagem (diagramas largos). */
+@page paisagem { size: A4 landscape; margin: 12mm 14mm 14mm 14mm; }
+/* Mando o navegador imprimir as cores de fundo exatamente como estão. */
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* Corpo do texto: Lora, tamanho de leitura, marrom escuro. */
+body { font-family: Lora, Georgia, serif; font-size: 12.3px; line-height: 1.42; color: #3d271b; margin: 0; }
+/* Título principal: Lobster, marrom do logo, centralizado. */
+h1 { font-family: Lobster, cursive; font-weight: 400; font-size: 27px; color: #5B3A29; text-align: center; margin: 6px 0 4px; line-height: 1.2; }
+/* Subtítulo: laranja forte, centralizado, com uma linha pêssego embaixo. */
+p.subtitulo { font-size: 13px; font-style: italic; color: #B85A2C; text-align: center; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2.5px solid #F4B98A; }
+/* Títulos de seção: laranja forte, sem ficar sozinhos no fim da página. */
+h2 { font-size: 15.5px; color: #B85A2C; margin: 16px 0 7px; break-after: avoid; }
+/* Subtítulos de seção: marrom. */
+h3 { font-size: 13.5px; color: #5B3A29; margin: 13px 0 6px; break-after: avoid; }
+/* Parágrafos com um pequeno espaço embaixo. */
+p { margin: 0 0 8px; }
+/* Listas com recuo. */
+ul, ol { margin: 0 0 9px; padding-left: 28px; }
+/* Itens de lista com pouco espaço entre si. */
+li { margin: 0 0 3px; }
+/* Tabelas ocupando a largura toda, com as bordas coladas. */
+table { border-collapse: collapse; width: 100%; margin: 0 0 12px; font-size: 11.6px; line-height: 1.38; }
+/* Uma linha de tabela nunca é partida entre duas páginas. */
+tr { break-inside: avoid; }
+/* Células com borda creme escura e espaçamento interno. */
+th, td { border: 1px solid #E6CBA8; padding: 4px 6px; text-align: left; vertical-align: top; }
+/* Cabeçalho das tabelas: fundo marrom e texto claro. */
+th { background: #5B3A29; color: #FFF3E3; font-weight: 600; }
+/* Linhas pares com fundo creme bem claro, para facilitar a leitura. */
+tbody tr:nth-child(even) td { background: #FFF8EF; }
+/* Tabela de identificação (a primeira do documento): primeira coluna em negrito, com fundo creme. */
+table.meta td:first-child { font-weight: 600; width: 190px; background: #FFF3E3; }
+/* A tabela de identificação não tem cabeçalho visível. */
+table.meta thead { display: none; }
+/* Código e nomes de arquivos: fonte monoespaçada com fundo creme. */
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 10.8px; background: #FDEBD8; padding: 0 3px; border-radius: 3px; }
+/* Blocos de código. */
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 10.8px; background: #FDEBD8; padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; margin: 0 0 10px; }
+/* Dentro de um bloco, o código não precisa de fundo próprio. */
+pre code { background: none; padding: 0; }
+/* Caixa de destaque (citação no Markdown): fundo creme claro e barra laranja à esquerda. */
+blockquote { background: #FFF3E3; border-left: 4px solid #E8804F; padding: 8px 10px 8px 11px; margin: 0 0 12px; }
+/* Sem espaço sobrando no último parágrafo da caixa. */
+blockquote p:last-child { margin-bottom: 0; }
+/* Imagens (diagramas) centralizadas e nunca mais largas que a página. */
+img { display: block; max-width: 100%; max-height: 205mm; margin: 6px auto 4px; }
+/* Legenda do diagrama, logo abaixo da imagem. */
+p.legenda { font-size: 11px; font-style: italic; color: #7a5a48; text-align: center; margin: 0 0 12px; }
+/* Bloco que eu quero numa página em paisagem. */
+.paisagem { page: paisagem; break-before: page; }
+/* Na página em paisagem sobra menos altura: eu limito a imagem para ela caber com o título e a legenda. */
+.paisagem img { max-height: 140mm; }
+/* O título, a explicação e a imagem de cada diagrama ficam juntos na mesma página. */
+.paisagem { break-inside: avoid; }
+/* Forçar uma página nova. */
+.quebra { break-before: page; }
+/* Linhas de assinatura com espaço para escrever. */
+.assinatura td { height: 26px; }

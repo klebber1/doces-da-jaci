@@ -1,0 +1,66 @@
+---
+rotulo: RNF002
+---
+# Ficha de Especificação de Requisitos
+
+<p class="subtitulo">(baseado no Template Volere)</p>
+
+| Campo | Valor |
+|---|---|
+| Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
+| Identificação do requisito | RNF002 – Política de segurança de conteúdo (CSP) sem JavaScript |
+| Tipo de requisito | Não funcional |
+| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Caso(s) de uso vinculado(s) | UC01, UC02 |
+| Requisitos relacionados | RNF001, RNF011 |
+
+**Descrição:** O site deverá enviar uma CSP que só permite arquivos do próprio site, proíbe scripts (`script-src 'none'`), formulários (`form-action 'none'`) e molduras (`frame-ancestors 'none'`), além de `nosniff`, `X-Frame-Options DENY`, `Referrer-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy`.
+
+**Justificativa:** Mesmo que alguém consiga alterar um arquivo, o navegador não executa código estranho nem deixa o site ser embutido em página falsa.
+
+**Solicitante:** Doces da Jaci (Jaciane, proprietária).
+
+**Prioridade:** ( X ) Alta   ( ) Média   ( ) Baixa
+
+<small>Alta:  deve ter prioridade sobre as outras. Média: deve ser feita depois das de prioridade maior. Baixa: as últimas a serem feitas.</small>
+
+**Material de apoio:** Base de conhecimento do Spin Educação (cabeçalhos, testes, fontes locais).
+
+## Critérios de aceitação (Fit Criterion)
+
+| # | Critério | Como verificar |
+|---|---|---|
+| 1 | Sem `<script>` executável nem atributos de evento no HTML. | Teste `sem JavaScript`. |
+| 2 | Sem estilo dentro do HTML. | Teste `sem <style> nem style="..."`. |
+| 3 | Nenhum bloqueio da CSP no console. | Chromium no servidor local (feito em 06/12/2026); a conferir no Render. |
+
+## Regras de negócio e restrições
+
+- Mudanças neste requisito passam pelos testes antes de publicar.
+
+## Rastreabilidade
+
+| Elemento | Referência |
+|---|---|
+| Caso de uso | UC01, UC02 |
+| Implementação | `render.yaml`, `public/*.html` |
+| Testes automatizados | testes de CSP e JavaScript |
+| Documentos | `docs/seguranca.md` |
+
+## Histórico
+
+| Evento | Data | Responsável | Observação |
+|---|---|---|---|
+| Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
+| Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
+| Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Solicitação de mudança | __/__/____ |  |  |
+
+## Aprovação
+
+| Solicitante (Doces da Jaci – proprietária) | Analista responsável |
+|---|---|
+| Nome: Jaciane ______________________ | Nome: Kleber Franzotti das Neves |
+| Função: proprietária | Função: desenvolvedor responsável |
+| Data: ____ / ____ / ______ | Data: ____ / ____ / ______ |
+| Assinatura: ______________________ | Assinatura: ______________________ |

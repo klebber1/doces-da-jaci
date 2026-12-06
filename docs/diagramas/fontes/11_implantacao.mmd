@@ -1,0 +1,27 @@
+%% Diagrama 11: implantação. Onde cada parte fica e por onde a publicação passa.
+flowchart LR
+  %% Meu computador.
+  subgraph pc["Computador do Kleber (Windows + VS Code)"]
+    proj["Projeto do site<br/>Node.js 22"]
+    local["npm start<br/>localhost:3000"]
+  end
+  %% Repositório.
+  subgraph gh["GitHub"]
+    repo["Repositório<br/>doces-da-jaci<br/>branch main"]
+  end
+  %% Hospedagem.
+  subgraph rd["Render (plano gratuito)"]
+    build["Build<br/>node --test"]
+    cdn["Site estático na CDN<br/>HTTPS automático"]
+  end
+  %% Domínio.
+  dns["Domínio<br/>docesdajaci.com.br<br/>(DNS no registrador)"]
+  %% Visitantes.
+  cel["Celular / computador<br/>do cliente"]
+  %% Caminho da publicação.
+  proj --> local
+  proj -- "commit e push<br/>(feitos por mim)" --> repo
+  repo -- "autoDeploy" --> build
+  build -- "testes ok:<br/>publica public/" --> cdn
+  dns -- "aponta para" --> cdn
+  cel -- "HTTPS" --> dns

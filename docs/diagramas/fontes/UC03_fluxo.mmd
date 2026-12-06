@@ -1,0 +1,9 @@
+%% Fluxo do UC03: atualizar cardápio e preços.
+flowchart TB
+  a(["Início: confeitaria informa mudança"]) --> b["Eu edito public/index.html<br/>(e a foto, se houver)"]
+  b --> c["Ajusto o número de produtos<br/>no teste, se mudou"]
+  c --> d["npm test"]
+  d --> e{"0 falhas?"}
+  e -- "não" --> b
+  e -- "sim" --> f["npm start e confiro<br/>no navegador"]
+  f --> g(["Segue para o UC04"])

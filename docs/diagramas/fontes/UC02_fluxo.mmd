@@ -1,0 +1,10 @@
+%% Fluxo do UC02: pedir pelo WhatsApp.
+flowchart TB
+  a(["Início: cliente escolhe um doce"]) --> b["Clica em 'Pedir pelo WhatsApp'"]
+  b --> c{"Aparelho"}
+  c -- "computador" --> d["Abre nova aba no WhatsApp Web<br/>ou no aplicativo instalado"]
+  c -- "celular" --> e["Costuma abrir o aplicativo<br/>(depende do aparelho)"]
+  d --> f["Conversa com 'Olá! Quero pedir: [doce]'"]
+  e --> f
+  f --> g["Cliente envia a mensagem"]
+  g --> h(["Fim: pedido combinado no WhatsApp"])

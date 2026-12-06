@@ -1,20 +1,35 @@
 <!DOCTYPE html>
+<!-- Página de "endereço não encontrado" da Doces da Jaci. -->
+<!-- Eu mostro esta página quando alguém digita um endereço que não existe no site (por exemplo, /teste). -->
+<!-- Eu uso caminhos começando com "/" porque esta página pode aparecer em qualquer endereço, até em subpastas que não existem. -->
 <html lang="pt-BR">
 <head>
+  <!-- Eu declaro a codificação UTF-8 para os acentos aparecerem certos. -->
   <meta charset="utf-8">
+  <!-- Eu peço ao celular que use a largura real da tela, sem dar zoom para fora. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título que aparece na aba do navegador. -->
   <title>Página não encontrada | Doces da Jaci</title>
+  <!-- Eu peço ao Google que não coloque esta página nos resultados de busca. -->
   <meta name="robots" content="noindex">
+  <!-- Ícone pequeno da aba do navegador. -->
   <link rel="icon" type="image/png" href="/img/favicon.png">
+  <!-- Eu carrego primeiro as fontes (Lobster e Lora) e depois o estilo do site. -->
   <link rel="stylesheet" href="/css/fontes.css">
   <link rel="stylesheet" href="/css/estilo.css">
 </head>
 <body>
+  <!-- A classe "erro" (no estilo.css) centraliza tudo na tela. -->
   <main class="erro">
+    <!-- Eu agrupo o conteúdo numa caixa só, para ele ficar junto no centro. -->
     <div>
+      <!-- Selo redondo do logo; o texto alternativo é o nome da confeitaria. -->
       <img src="/img/logo-selo.png" alt="Doces da Jaci" width="180" height="180">
+      <!-- Mensagem principal. -->
       <h1>Esta página não existe</h1>
+      <!-- Explicação curta e o caminho de volta. -->
       <p>O endereço pode ter sido digitado errado. Os doces estão na página inicial.</p>
+      <!-- Botão que leva de volta para a página inicial. -->
       <a class="btn btn--destaque" href="/">Ver os doces</a>
     </div>
   </main>

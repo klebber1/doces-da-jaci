@@ -1,4 +1,8 @@
+# robots.txt da Doces da Jaci: aqui eu oriento os robôs de busca (como o do Google).
+# Esta regra vale para todos os robôs.
 User-agent: *
+# Eu deixo os robôs lerem o site inteiro, porque não há nada privado nele.
 Allow: /
 
+# Eu informo onde fica a lista de páginas do site.
 Sitemap: https://docesdajaci.com.br/sitemap.xml

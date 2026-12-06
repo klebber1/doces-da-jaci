@@ -1,0 +1,9 @@
+%% Fluxo do UC01: consultar doces.
+flowchart TB
+  a(["Início: cliente abre o site"]) --> b["Site mostra topo e destaque"]
+  b --> c["Cliente rola até 'Nossos doces'"]
+  c --> d["Vê foto, nome, porção e preço de cada doce"]
+  d --> e{"Quer pedir?"}
+  e -- "sim" --> f(["Segue para o UC02"])
+  e -- "não" --> g(["Fim: sai do site"])
+  x["Endereço errado"] --> y["Página 404"] --> b

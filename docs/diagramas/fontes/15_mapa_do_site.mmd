@@ -1,0 +1,22 @@
+%% Diagrama 15: mapa do site. É uma página só, dividida em seções.
+%% Eu agrupei os 5 doces dentro da seção "Nossos doces" para as linhas não se cruzarem.
+flowchart LR
+  %% Entradas: o endereço principal, a página 404 e os arquivos para o Google.
+  erro["/qualquer-outro-endereço<br/>(404.html)"] -- "botão 'Ver os doces'" --> home["/ (index.html)"]
+  google["robots.txt e sitemap.xml"] -.-> home
+  %% Seções da página, de cima para baixo.
+  home --> topo["Topo<br/>logo + botão WhatsApp"]
+  home --> dest["Destaque<br/>frase, botão 'Peça já!' e fotos"]
+  home --> prod
+  subgraph prod["Nossos doces"]
+    direction TB
+    p1["Bolo de fubá com goiabada<br/>R$ 24,90"]
+    p2["Bolo de cenoura com chocolate<br/>R$ 24,90"]
+    p3["Bolo de laranja<br/>R$ 24,90"]
+    p4["Bolo de limão<br/>R$ 24,90"]
+    p5["Travessa de uva<br/>1 L R$ 70,00 / 2 L R$ 140,00<br/>encomendas até 20/12/2026"]
+  end
+  home --> rod["Rodapé<br/>telefone, botão, Mogi Mirim, SP"]
+  home --> flu["Botão flutuante<br/>(só no celular)"]
+  %% Todos os botões de pedido levam ao WhatsApp.
+  prod -. "botão de cada doce" .-> wa["WhatsApp<br/>(19) 99945-7219"]

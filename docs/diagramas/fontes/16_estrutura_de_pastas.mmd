@@ -1,0 +1,18 @@
+%% Diagrama 16: estrutura de pastas do projeto.
+flowchart LR
+  raiz["doces-da-jaci/"]
+  raiz --> public["public/<br/>(publicado)"]
+  public --> pi["index.html, 404.html,<br/>robots.txt, sitemap.xml"]
+  public --> pc["css/<br/>estilo.css, fontes.css"]
+  public --> pf["fontes/<br/>6 arquivos .woff2"]
+  public --> pimg["img/<br/>fotos .webp, logos, ícones"]
+  raiz --> tests["tests/<br/>site.test.js"]
+  raiz --> scripts["scripts/<br/>servidor.js, cabecalhos.js"]
+  raiz --> docs["docs/"]
+  docs --> dg["guias .md<br/>(contexto, manutenção,<br/>segurança, checklists)"]
+  docs --> df["fontes/<br/>requisitos (RF, RN, RNF, UC)<br/>e documentos (46 a 56) em .md"]
+  docs --> dd["diagramas/<br/>fontes .mmd, svg, png"]
+  docs --> dp["pdf/<br/>PDFs gerados"]
+  docs --> dv["previas/<br/>imagens do site"]
+  raiz --> ferr["ferramentas/documentacao/<br/>gera diagramas e PDFs"]
+  raiz --> conf["render.yaml, package.json,<br/>.node-version, .gitignore,<br/>.gitattributes, README.md"]

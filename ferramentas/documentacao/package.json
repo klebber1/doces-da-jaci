@@ -1,0 +1,19 @@
+{
+  "name": "doces-da-jaci-ferramentas-documentacao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ferramenta que gera os diagramas (SVG e PNG) e os PDFs da documentação a partir dos arquivos .mmd e .md. Fica separada para o site continuar sem dependências.",
+  "scripts": {
+    "diagramas": "node gerar-diagramas.js",
+    "pdf": "node gerar-pdf.js",
+    "tudo": "node gerar-diagramas.js && node gerar-pdf.js"
+  },
+  "dependencies": {
+    "marked": "18.4.0",
+    "mermaid": "11.17.2",
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

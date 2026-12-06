@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap da Doces da Jaci: eu listo aqui as páginas que quero que o Google encontre. -->
+<!-- O site tem só uma página, então a lista tem um único endereço. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Página inicial. -->
   <url>
+    <!-- Endereço oficial da página. -->
     <loc>https://docesdajaci.com.br/</loc>
+    <!-- Data da última mudança no conteúdo. Eu atualizo sempre que mudar o cardápio ou os preços. -->
     <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

@@ -1,11 +1,12 @@
 # Doces da Jaci — site vitrine
 
-Site de uma página da confeitaria **Doces da Jaci** (Mogi Mirim, SP): mostra os doces com foto, preço e um botão que abre o WhatsApp **(19) 99945-7219** já com o nome do doce escrito.
-Não tem loja, carrinho, formulário nem pagamento: todo pedido é feito pelo WhatsApp.
+Este é o site de uma página que eu fiz para a confeitaria **Doces da Jaci** (Mogi Mirim, SP). Ele mostra os doces com foto, porção e preço, e cada doce tem um botão que abre o WhatsApp **(19) 99945-7219** já com o nome do doce escrito.
+O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combinado no WhatsApp.
 
-- Endereço oficial: **https://docesdajaci.com.br/** (domínio registrado; ainda **não publicado**)
-- Hospedagem prevista: **Render, site estático** (plano gratuito)
-- Versão atual: **1.0.0 (Revisão 01, 06/12/2026)**
+- Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
+- Endereço no Render: **https://doces-da-jaci.onrender.com**
+- Hospedagem: **Render, site estático** (plano gratuito)
+- Versão atual: **1.1.0 (Revisão 04, 06/12/2026)**
 
 ## Sumário
 
@@ -18,44 +19,55 @@ Não tem loja, carrinho, formulário nem pagamento: todo pedido é feito pelo Wh
 7. [Segurança](#7-segurança)
 8. [Acessibilidade e responsividade](#8-acessibilidade-e-responsividade)
 9. [Identidade visual](#9-identidade-visual)
-10. [Documentos](#10-documentos)
-11. [Histórico de versões](#11-histórico-de-versões)
+10. [Documentação (Volere, diagramas e PDFs)](#10-documentação-volere-diagramas-e-pdfs)
+11. [O package.json, explicado](#11-o-packagejson-explicado)
+12. [Histórico de versões](#12-histórico-de-versões)
 
 ## 1. Estrutura de pastas
 
 ```
-site/
-├── public/                 ← tudo o que vai para a internet (o Render publica só esta pasta)
-│   ├── index.html          ← a página do site (produtos, preços, links)
-│   ├── 404.html            ← página de "endereço não encontrado"
-│   ├── robots.txt          ← orientação para o Google
-│   ├── sitemap.xml         ← lista de páginas para o Google
-│   ├── css/estilo.css      ← cores, tamanhos e layout
-│   ├── css/fontes.css      ← fontes Lobster e Lora (arquivos locais)
-│   ├── fontes/             ← arquivos das fontes (.woff2)
-│   └── img/                ← fotos, logos, ícone e imagem de compartilhamento
-├── tests/site.test.js      ← testes automáticos (npm test)
-├── scripts/servidor.js     ← servidor local para ver o site (npm start)
-├── scripts/cabecalhos.js   ← lê os cabeçalhos de segurança do render.yaml
-├── docs/                   ← documentação (contexto, guias, checklists, prévias)
-├── render.yaml             ← configuração do Render (build, cabeçalhos de segurança, cache)
-├── package.json            ← comandos npm (sem dependências)
-├── .node-version           ← Node.js 22
+doces-da-jaci/
+├── public/                  ← tudo o que vai para a internet (o Render publica só esta pasta)
+│   ├── index.html           ← a página do site (produtos, preços, links)
+│   ├── 404.html             ← página de "endereço não encontrado"
+│   ├── robots.txt           ← orientação para o Google
+│   ├── sitemap.xml          ← lista de páginas para o Google
+│   ├── css/estilo.css       ← cores, tamanhos e layout
+│   ├── css/fontes.css       ← fontes Lobster e Lora (arquivos locais)
+│   ├── fontes/              ← arquivos das fontes (.woff2)
+│   └── img/                 ← fotos, logos, ícone e imagem de compartilhamento
+├── tests/site.test.js       ← testes automáticos (npm test)
+├── scripts/servidor.js      ← servidor local para ver o site (npm start)
+├── scripts/cabecalhos.js    ← lê os cabeçalhos de segurança do render.yaml
+├── docs/
+│   ├── *.md                 ← guias: contexto, manutenção, segurança, checklists
+│   ├── fontes/              ← textos editáveis da documentação (Markdown)
+│   │   ├── requisitos/      ← fichas Volere: RF, RN, RNF e UC
+│   │   ├── documentos/      ← DOC-46, 47, 48, 49, 55 e 56
+│   │   └── diagramas.md     ← caderno com os 8 diagramas
+│   ├── diagramas/           ← fontes Mermaid (.mmd), SVG e PNG
+│   ├── pdf/                 ← PDFs gerados (não edito à mão)
+│   └── previas/             ← imagens do site em computador, tablet e celular
+├── ferramentas/documentacao/ ← gera os diagramas e os PDFs (tem package.json próprio)
+├── render.yaml              ← configuração do Render (build, cabeçalhos de segurança, cache)
+├── package.json             ← comandos npm (sem dependências)
+├── .node-version            ← Node.js 22
 ├── .gitignore / .gitattributes
-└── README.md               ← este arquivo
+└── README.md                ← este arquivo
 ```
 
-Não há etapa de "build": o HTML e o CSS são escritos à mão e publicados como estão.
-**Não precisa instalar nada** além do Node.js 22 (nenhuma dependência no `package.json`).
+Não há etapa de "build": eu escrevo o HTML e o CSS à mão e eles são publicados como estão.
+**Não preciso instalar nada** além do Node.js 22 para o site (nenhuma dependência no `package.json`).
+Todo o código está comentado linha a linha, em primeira pessoa.
 
 ## 2. Ver o site no computador
 
-1. Instale o **Node.js 22 LTS** (https://nodejs.org).
-2. Abra a pasta do projeto no terminal (no VS Code: *Terminal → Novo terminal*).
-3. Rode:
-   - Prompt de Comando (cmd) ou Linux/Mac: `npm start`
+1. Instalo o **Node.js 22 LTS** (https://nodejs.org).
+2. Abro a pasta do projeto no terminal (no VS Code: *Terminal → Novo terminal*).
+3. Rodo:
+   - Prompt de Comando (cmd), Linux ou Mac: `npm start`
    - PowerShell: `npm.cmd start` (o PowerShell bloqueia o `npm`)
-4. Abra **http://localhost:3000** no navegador. Para parar: `Ctrl+C`.
+4. Abro **http://localhost:3000** no navegador. Para parar: `Ctrl+C`.
 
 O servidor local usa os **mesmos cabeçalhos de segurança** do `render.yaml`, então o que funciona aqui funciona no Render.
 Abrir o `index.html` com duplo clique também mostra o site, mas sem os cabeçalhos.
@@ -68,54 +80,58 @@ npm test          (no PowerShell: npm.cmd test)
 
 Resultado esperado no final: `# pass 20` e `# fail 0`.
 
-O que os testes conferem (`tests/site.test.js`):
+O que os meus testes conferem (`tests/site.test.js`):
 - todo arquivo citado no HTML existe (foto, CSS, fonte, ícone);
-- nenhum `<style>`, `style="..."` ou JavaScript no HTML (senão a política de segurança bloquearia);
+- nenhum estilo ou JavaScript dentro do HTML (senão a política de segurança bloquearia);
 - toda imagem tem texto alternativo (`alt`), largura e altura;
 - nada é carregado de outro site (fontes e imagens são locais);
 - título, descrição, endereço canônico, Open Graph e dados para o Google (JSON-LD válido);
-- todos os links de WhatsApp vão para **5519999457219**;
+- todos os links de WhatsApp vão para **5519999457219** e abrem em nova aba com `rel="noopener noreferrer"`;
 - os 5 produtos têm foto, nome, preço e botão de pedido;
 - os cabeçalhos de segurança estão no `render.yaml`;
 - `robots.txt` e `sitemap.xml` apontam para o domínio.
 
 **O Render roda os testes antes de publicar** (`buildCommand: node --test` no `render.yaml`). Se algum falhar, o site novo não sobe e o antigo continua no ar.
-Ao adicionar ou remover produtos, ajuste o número esperado no teste "cada produto tem foto, nome, preço e botão de pedido".
+Quando eu acrescento ou tiro produtos, ajusto o número esperado no teste "cada produto tem foto, nome, preço e botão de pedido".
 
 ## 4. Publicar no Render
 
-> Ainda não feito. Commit, push e publicação são feitos pelo Kleber.
+> Commit, push e publicação são feitos só por mim, pelo VS Code.
 
-1. Coloque o projeto num repositório (GitHub ou Bitbucket), branch `main`.
-2. No Render: **New → Blueprint** → escolha o repositório. O Render lê o `render.yaml` e cria o site estático `doces-da-jaci`.
-3. Aguarde o primeiro deploy. O endereço provisório será parecido com `https://doces-da-jaci.onrender.com` (se o nome já existir, o Render acrescenta um sufixo).
-4. Abra o endereço e confira: fotos, preços, botões do WhatsApp e um endereço inexistente (ex.: `/teste`).
+1. O projeto fica no repositório `klebber1/doces-da-jaci` (GitHub), branch `main`.
+2. No Render: **New → Blueprint** → escolho o repositório. O Render lê o `render.yaml` e cria o site estático `doces-da-jaci`.
+3. Endereço no Render: `https://doces-da-jaci.onrender.com` (publicado em 06/12/2026).
+4. Confiro: fotos, preços, botões do WhatsApp e um endereço inexistente (por exemplo `/teste`).
 5. A partir daí, **cada push na `main` publica sozinho** (`autoDeploy: true`). Para ver se o commit certo subiu: aba *Events* do serviço.
 
 Sites estáticos no Render não "dormem" como os serviços web gratuitos: são servidos por CDN, com HTTPS automático e compressão.
 
-**A conferir no primeiro deploy** (não verificado ainda, porque o site não foi publicado):
-- se o build com `node --test` roda no ambiente de site estático do Render;
-- se o Render mostra o nosso `404.html` sozinho para endereços inexistentes;
-- se os cabeçalhos aparecem na resposta (ver item 7).
+**Ainda a conferir no site publicado:**
+- se os cabeçalhos aparecem na resposta (F12 → Rede; ver item 7);
+- qual página o Render mostra para endereços inexistentes (o nosso `404.html`).
 
 ## 5. Ligar o domínio docesdajaci.com.br
 
-> Ainda não feito. Commit, push e publicação são feitos pelo Kleber.
+O domínio está na **Hostinger** e foi ligado ao Render em 06/12/2026. Passo a passo que eu segui (conforme a documentação do Render e da Hostinger, lida em 06/12/2026):
 
-1. No Render, no site: *Settings → Custom Domains → Add* → `docesdajaci.com.br` (e `www.docesdajaci.com.br`, se quiser).
-2. O Render mostra quais registros DNS criar. Crie esses registros no painel onde o domínio foi registrado.
-3. Aguarde a verificação; o certificado HTTPS é emitido automaticamente.
-4. Abra `https://docesdajaci.com.br` e confira.
-5. Compartilhe o link no WhatsApp para ver a prévia com o logo.
+1. No Render, no serviço: *Settings → Custom Domains → + Add Custom Domain* → `docesdajaci.com.br` → *Save*. O Render acrescenta sozinho o `www.docesdajaci.com.br` e redireciona o www para o endereço sem www.
+2. Na Hostinger: *Domínios → docesdajaci.com.br → DNS / Nameservers → DNS records*.
+3. Apago os registros antigos do domínio: **A** com nome `@`, **CNAME** com nome `www` e qualquer **AAAA**.
+4. Crio **A**: nome `@`, valor `216.24.57.1`.
+5. Crio **CNAME**: nome `www`, valor `doces-da-jaci.onrender.com`.
+6. Volto ao Render e clico em **Verify** ao lado de cada domínio (a propagação pode levar até 24 horas).
+7. O certificado HTTPS é emitido automaticamente. Abro `https://docesdajaci.com.br` e confiro.
+8. Compartilho o link no WhatsApp para ver a prévia com o logo.
+
+Se houver registro **CAA** na Hostinger, ele precisa liberar `letsencrypt.org` e `pki.goog`.
 
 ## 6. Mudar preços, textos e produtos
 
 Passo a passo completo em [docs/guia-de-manutencao.md](docs/guia-de-manutencao.md). Resumo:
 
-- **Preço ou texto:** edite o bloco do produto em `public/index.html` (cada produto começa com um comentário `<!-- Nome do produto -->`).
-- **Produto novo:** copie um bloco `<li class="produto">...</li>` inteiro e troque foto, nome, textos, preço e o nome no link do WhatsApp.
-- **Foto nova:** salve em `public/img/` em `.webp`, com até 900 px no lado maior e **nome novo** (o navegador guarda as fotos por 7 dias).
+- **Preço ou texto:** edito o bloco do produto em `public/index.html` (cada produto começa com um comentário com o nome dele).
+- **Produto novo:** copio um bloco `<li class="produto">...</li>` inteiro e troco foto, nome, textos, preço e o nome no link do WhatsApp.
+- **Foto nova:** salvo em `public/img/` em `.webp`, com até 900 px no lado maior e **nome novo** (o navegador guarda as fotos por 7 dias).
 - Depois de qualquer mudança: `npm test` → 0 falhas → commit → push.
 
 ## 7. Segurança
@@ -132,9 +148,9 @@ Detalhes em [docs/seguranca.md](docs/seguranca.md). Resumo:
 
 ## 8. Acessibilidade e responsividade
 
-- Layout que se adapta a computador, tablet e celular. **Verificado** em 1366, 768 e 375 px de largura, sem rolagem lateral (06/12/2026, navegador Chromium).
+- Layout que se adapta a computador, tablet e celular. Conferi em 1366, 768 e 375 px de largura, sem rolagem lateral (06/12/2026, navegador Chromium).
 - No celular, um botão redondo do WhatsApp fica sempre visível; o rodapé tem espaço extra para o botão não cobrir o texto.
-- Contraste de texto: botões e preços usam o laranja escuro `#B85A2C` (contraste 4,6:1 com branco); textos em marrom `#5B3A29` (9,2:1). O laranja do logo `#E8804F` fica só em detalhes, porque com texto branco ele não atinge o mínimo de leitura (2,7:1).
+- Contraste: botões e preços usam o laranja escuro `#B85A2C` (4,6:1 com branco); textos em marrom `#5B3A29` (9,2:1). O laranja do logo `#E8804F` fica só em detalhes, porque com texto branco ele não atinge o mínimo de leitura (2,7:1).
 - Toda imagem tem descrição; o ícone do WhatsApp é decorativo e os botões têm texto.
 - Foco visível ao navegar pelo teclado; animações desligadas para quem pediu "reduzir movimento" no sistema.
 
@@ -151,21 +167,55 @@ Detalhes em [docs/seguranca.md](docs/seguranca.md). Resumo:
 | Marrom | `#5B3A29` |
 | Pêssego | `#F4B98A` |
 
-Para trocar uma cor, altere só a variável no topo de `public/css/estilo.css`.
+Para trocar uma cor, altero só a variável no topo de `public/css/estilo.css`.
 Logos originais (SVG e PNG): pasta `logos/` dos arquivos do projeto.
 
-## 10. Documentos
+## 10. Documentação (Volere, diagramas e PDFs)
 
-| Arquivo | Conteúdo |
+| Onde | O que tem |
 |---|---|
-| [docs/contexto-projeto.md](docs/contexto-projeto.md) | Contexto para entregar à IA no início de cada sessão: regras, pessoas, decisões, pendências |
-| [docs/guia-de-manutencao.md](docs/guia-de-manutencao.md) | Como mudar preço, texto, foto e produto, passo a passo |
+| [docs/contexto-projeto.md](docs/contexto-projeto.md) | Contexto do projeto: regras, pessoas, decisões e pendências |
+| [docs/guia-de-manutencao.md](docs/guia-de-manutencao.md) | Como mudar preço, texto, foto e produto |
 | [docs/seguranca.md](docs/seguranca.md) | Cada cabeçalho de segurança, o que faz e como mudar |
-| [docs/checklists.md](docs/checklists.md) | Listas de conferência: antes de cada commit, antes de publicar, domínio |
+| [docs/checklists.md](docs/checklists.md) | Listas de conferência: commit, publicação, domínio, datas |
+| `docs/fontes/requisitos/` | Fichas no modelo Volere: **6 RF**, **4 RN**, **12 RNF** e **4 UC** |
+| `docs/fontes/documentos/` | DOC-46 Backup e recuperação, DOC-47 Continuidade, DOC-48 Monitoramento, DOC-49 Inventário de contas e acessos, DOC-55 Guia de contribuição, DOC-56 Versionamento |
+| `docs/diagramas/` | Diagramas 01, 03, 05, 11, 13, 14, 15, 16 e o fluxo de cada caso de uso (`.mmd`, `.svg`, `.png`) |
+| `docs/pdf/` | Todos os documentos acima em PDF, com o rodapé "RÓTULO — Doces da Jaci — página/total" |
 | [docs/previas/](docs/previas/) | Imagens do site em computador, tablet e celular |
 
-## 11. Histórico de versões
+Os documentos do modelo Spin sobre LGPD (35 a 41), rotação de chaves (50), manual do usuário (51) e o modelo de dados (MER) **não se aplicam**: o site não coleta dados, não tem segredos nem banco.
+
+**Para gerar os diagramas e os PDFs de novo** (depois de editar um `.md` ou `.mmd`):
+
+```
+cd ferramentas/documentacao
+npm install                      (só na primeira vez; no PowerShell: npm.cmd install)
+npx playwright install chromium  (só na primeira vez)
+npm run tudo                     (no PowerShell: npm.cmd run tudo)
+```
+
+Essa ferramenta tem o próprio `package.json` (marked, mermaid e playwright), separado do site, que continua sem dependências.
+
+## 11. O package.json, explicado
+
+O formato JSON não aceita comentários, então eu explico aqui cada campo do `package.json` da raiz:
+
+| Campo | Para quê |
+|---|---|
+| `name` | Nome do projeto: `doces-da-jaci` |
+| `version` | Versão atual (veja o histórico abaixo) |
+| `private` | `true` impede publicar o projeto no npm por engano |
+| `description` | Uma linha dizendo o que é o projeto |
+| `scripts.start` | `npm start` liga o servidor local (`scripts/servidor.js`) |
+| `scripts.test` | `npm test` roda os testes (`node --test`) |
+| `engines.node` | Avisa que o projeto precisa do Node.js 22 ou mais novo |
+
+## 12. Histórico de versões
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.1.0 (Rev. 04) | 06/12/2026 | Documentação no modelo Volere (6 RF, 4 RN, 12 RNF, 4 UC), 8 diagramas e 4 fluxos de caso de uso, documentos 46, 47, 48, 49, 55 e 56, todos com fonte editável e PDF; ferramenta para gerar diagramas e PDFs; todo o código comentado linha a linha e toda a documentação reescrita em primeira pessoa. Nenhuma mudança visual no site. |
+| 1.0.2 (Rev. 03) | 06/12/2026 | Deixei o logo do topo legível no computador: ele passou de 72 px para 136 px de altura (64 px no celular) e troquei a imagem por uma versão de maior resolução (`logo-horizontal-v2.png`, 720 px de largura), gerada a partir do SVG original. Apaguei a imagem antiga `logo-horizontal.png`. |
+| 1.0.1 (Rev. 02) | 06/12/2026 | Botões do WhatsApp abrem em nova aba no computador (`target="_blank"` com `rel="noopener noreferrer"`); teste novo confere isso em todos os links do WhatsApp. |
 | 1.0.0 (Rev. 01) | 06/12/2026 | Primeira versão: layout "Vitrine" escolhido entre 3 opções; 5 produtos (bolos de fubá com goiabada, cenoura com chocolate, laranja e limão a R$ 24,90; travessa de uva 1 L R$ 70,00 e 2 L R$ 140,00, encomendas até 20/12/2026); fontes locais; cabeçalhos de segurança; página 404; robots e sitemap; 20 testes; documentação. |

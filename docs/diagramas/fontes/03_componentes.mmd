@@ -1,0 +1,40 @@
+%% Diagrama 03: componentes do site e como eles se ligam.
+%% Não há servidor de aplicação nem banco: só arquivos estáticos.
+flowchart TB
+  %% Componentes publicados (pasta public/).
+  subgraph pub["public/ (vai para a internet)"]
+    index["index.html<br/>página com os 5 doces"]
+    erro["404.html<br/>endereço inexistente"]
+    css["css/estilo.css<br/>cores e layout"]
+    fontes["css/fontes.css +<br/>fontes/*.woff2<br/>Lobster e Lora"]
+    img["img/<br/>fotos .webp, logos,<br/>ícones, og.jpg"]
+    seo["robots.txt +<br/>sitemap.xml"]
+  end
+  %% Configuração e apoio (não vão para a internet).
+  subgraph apoio["Configuração e apoio (ficam no repositório)"]
+    yaml["render.yaml<br/>build, publicação,<br/>cabeçalhos"]
+    cab["scripts/cabecalhos.js<br/>lê os cabeçalhos"]
+    serv["scripts/servidor.js<br/>servidor local"]
+    testes["tests/site.test.js<br/>20 testes"]
+  end
+  %% Serviços externos.
+  wa["WhatsApp<br/>wa.me/5519999457219"]
+  google["Google<br/>(busca e prévia de links)"]
+  %% As páginas usam o estilo, as fontes e as imagens.
+  index --> css
+  index --> fontes
+  index --> img
+  erro --> css
+  erro --> fontes
+  %% Os botões levam ao WhatsApp.
+  index -- "9 links com<br/>mensagem pronta" --> wa
+  %% O Google lê robots, sitemap e JSON-LD.
+  seo --> google
+  index -- "JSON-LD e<br/>Open Graph" --> google
+  %% O render.yaml é a fonte única dos cabeçalhos.
+  yaml --> cab
+  cab --> serv
+  cab --> testes
+  %% Os testes conferem as páginas.
+  testes -. confere .-> index
+  testes -. confere .-> erro

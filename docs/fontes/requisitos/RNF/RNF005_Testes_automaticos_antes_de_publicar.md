@@ -1,0 +1,65 @@
+---
+rotulo: RNF005
+---
+# Ficha de Especificação de Requisitos
+
+<p class="subtitulo">(baseado no Template Volere)</p>
+
+| Campo | Valor |
+|---|---|
+| Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
+| Identificação do requisito | RNF005 – Testes automáticos antes de publicar |
+| Tipo de requisito | Não funcional |
+| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Caso(s) de uso vinculado(s) | UC03, UC04 |
+| Requisitos relacionados | — |
+
+**Descrição:** O projeto deverá ter testes automáticos (`npm test`, hoje 20) e o Render deverá rodá-los no build (`buildCommand: node --test`). Se algum falhar, nada é publicado.
+
+**Justificativa:** Um erro de digitação (como um número de WhatsApp errado) não chega ao ar.
+
+**Solicitante:** Doces da Jaci (Jaciane, proprietária).
+
+**Prioridade:** ( X ) Alta   ( ) Média   ( ) Baixa
+
+<small>Alta:  deve ter prioridade sobre as outras. Média: deve ser feita depois das de prioridade maior. Baixa: as últimas a serem feitas.</small>
+
+**Material de apoio:** Base de conhecimento do Spin Educação (cabeçalhos, testes, fontes locais).
+
+## Critérios de aceitação (Fit Criterion)
+
+| # | Critério | Como verificar |
+|---|---|---|
+| 1 | `npm test` termina com `# fail 0`. | Rodar no computador (20 de 20 em 06/12/2026). |
+| 2 | O log do Render mostra os testes rodando. | A conferir no primeiro deploy. |
+
+## Regras de negócio e restrições
+
+- Mudanças neste requisito passam pelos testes antes de publicar.
+
+## Rastreabilidade
+
+| Elemento | Referência |
+|---|---|
+| Caso de uso | UC03, UC04 |
+| Implementação | `tests/site.test.js`, `render.yaml` |
+| Testes automatizados | todos (20) |
+| Documentos | README (seção 3) |
+
+## Histórico
+
+| Evento | Data | Responsável | Observação |
+|---|---|---|---|
+| Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
+| Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
+| Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Solicitação de mudança | __/__/____ |  |  |
+
+## Aprovação
+
+| Solicitante (Doces da Jaci – proprietária) | Analista responsável |
+|---|---|
+| Nome: Jaciane ______________________ | Nome: Kleber Franzotti das Neves |
+| Função: proprietária | Função: desenvolvedor responsável |
+| Data: ____ / ____ / ______ | Data: ____ / ____ / ______ |
+| Assinatura: ______________________ | Assinatura: ______________________ |

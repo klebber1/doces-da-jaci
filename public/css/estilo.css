@@ -1,199 +1,333 @@
 /* ==========================================================================
-   Doces da Jaci - estilos do site
-   Cores e fontes vêm do logo (ver docs/contexto-projeto.md, seção 4).
-   Para trocar uma cor, altere só as variáveis em :root.
+   css/estilo.css
+   Aqui ficam todos os estilos do site da Doces da Jaci.
+   As cores e as fontes vêm do logo (veja docs/contexto-projeto.md, seção 4).
+   Para trocar uma cor, eu altero só as variáveis do bloco :root logo abaixo.
+   Não existe estilo dentro do HTML: a minha CSP (style-src 'self') só aceita
+   estilos vindos deste arquivo.
    ========================================================================== */
 
+/* :root guarda as variáveis que eu reaproveito no arquivo inteiro. */
 :root {
-  --creme: #F8D7AE;        /* fundo das fotos e do selo */
-  --claro: #FFF3E3;        /* fundo da página */
-  --laranja: #E8804F;      /* laranja do logo (detalhes) */
-  --laranja-forte: #B85A2C; /* botões e preços: laranja mais escuro para leitura fácil (contraste 4,5:1) */
-  --marrom: #5B3A29;       /* textos e rodapé */
-  --pessego: #F4B98A;      /* detalhes (pontilhado) */
-  --branco: #FFFCF7;       /* fundo da seção de produtos */
+  /* Creme do logo: fundo das fotos e do selo. */
+  --creme: #F8D7AE;
+  /* Creme claro: fundo da página. */
+  --claro: #FFF3E3;
+  /* Laranja do logo: só em detalhes, porque com texto branco não dá leitura (2,7:1). */
+  --laranja: #E8804F;
+  /* Laranja forte: botões e preços, mais escuro para leitura fácil (contraste 4,6:1 com branco). */
+  --laranja-forte: #B85A2C;
+  /* Marrom do logo: textos e rodapé (contraste 9,2:1 com o creme claro). */
+  --marrom: #5B3A29;
+  /* Pêssego: detalhes, como o pontilhado em volta das fotos do destaque. */
+  --pessego: #F4B98A;
+  /* Quase branco: fundo da seção de produtos. */
+  --branco: #FFFCF7;
+  /* Sombra marrom transparente, usada nas fotos e no botão flutuante. */
   --sombra: rgba(91, 58, 41, .25);
+  /* Margem lateral que cresce com a tela: no mínimo 1rem, no máximo 3rem. */
   --margem: clamp(1rem, 4vw, 3rem);
 }
 
 /* ---------- Base ---------- */
+/* Em todos os elementos: a largura inclui borda e espaçamento interno, e eu zero as margens padrão do navegador. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 
+/* Corpo da página. */
 body {
+  /* Fonte dos textos: Lora; se não carregar, Georgia; por último, qualquer serifada. */
   font-family: Lora, Georgia, serif;
+  /* Tamanho do texto: 17 px, um pouco maior que o padrão, para ler bem. */
   font-size: 1.0625rem;
+  /* Espaço entre linhas confortável. */
   line-height: 1.6;
+  /* Cor do texto: marrom. */
   color: var(--marrom);
+  /* Cor de fundo: creme claro. */
   background: var(--claro);
 }
 
+/* Imagens: sem espaço fantasma embaixo, nunca mais largas que a caixa, e altura proporcional. */
+/* O height: auto é importante: sem ele, a altura escrita no HTML deixaria a foto esticada. */
 img { display: block; max-width: 100%; height: auto; }
+/* Links herdam a cor do texto em volta. */
 a { color: inherit; }
 
+/* Títulos. */
 h1, h2, h3 {
+  /* Fonte do nome no logo: Lobster; se não carregar, uma cursiva do sistema. */
   font-family: Lobster, cursive;
+  /* A Lobster só tem peso normal; assim o navegador não engrossa a letra artificialmente. */
   font-weight: 400;
+  /* Linhas mais juntas nos títulos. */
   line-height: 1.15;
 }
 
+/* Contorno bem visível quando alguém navega pelo teclado (tecla Tab). */
 a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 
+/* Ícone do WhatsApp dentro dos botões: tamanho fixo e não encolhe. */
 .icone { width: 22px; height: 22px; flex: none; }
 
-/* Guarda o desenho do ícone do WhatsApp (não aparece) */
+/* Guarda o desenho do ícone do WhatsApp para os botões reaproveitarem (ele mesmo não aparece). */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-/* Texto só para leitores de tela */
+/* Texto só para leitores de tela: existe para quem não enxerga, mas fica invisível na tela. */
 .so-leitor {
+  /* Tiro o texto do fluxo e deixo com 1 px, sem mostrar o que sobra. */
   position: absolute; width: 1px; height: 1px; overflow: hidden;
+  /* Recorto a área visível para zero e não deixo o texto quebrar linha. */
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
 /* ---------- Botões ---------- */
+/* Base de todos os botões. */
 .btn {
+  /* Ícone e texto lado a lado. */
   display: inline-flex;
+  /* Ícone e texto alinhados pelo meio. */
   align-items: center;
+  /* Espaço entre o ícone e o texto. */
   gap: .6rem;
+  /* Espaço interno: em cima/embaixo e nas laterais. */
   padding: .85rem 1.5rem;
+  /* Cantos totalmente arredondados (formato de pílula). */
   border-radius: 999px;
+  /* Texto em negrito. */
   font-weight: 600;
+  /* Sem sublinhado. */
   text-decoration: none;
+  /* Movimento suave quando o mouse passa por cima. */
   transition: transform .15s;
 }
+/* Ao passar o mouse, o botão sobe 2 px. */
 .btn:hover { transform: translateY(-2px); }
 
+/* Botão marrom com texto claro (usado no topo). */
 .btn--escuro { background: var(--marrom); color: var(--claro); }
+/* Botão principal: laranja forte, texto branco e maior. */
 .btn--destaque { background: var(--laranja-forte); color: #fff; font-size: 1.15rem; padding: 1rem 1.8rem; }
+/* Botão só com contorno marrom (pedido de cada produto). */
 .btn--contorno { border: 2px solid var(--marrom); padding: .5rem 1.1rem; font-size: .95rem; }
 
 /* ---------- Cabeçalho ---------- */
+/* Faixa do topo com o logo à esquerda e o botão à direita. */
 .topo {
+  /* Itens lado a lado. */
   display: flex;
+  /* Um em cada ponta. */
   justify-content: space-between;
+  /* Alinhados pelo meio na vertical. */
   align-items: center;
+  /* Espaço interno: 1rem em cima/embaixo e a margem lateral variável. */
   padding: 1rem var(--margem);
 }
-.topo__logo { height: 72px; width: auto; }
+/* Logo do topo: 136 px de altura no computador, largura proporcional.
+   Antes era 72 px e o nome e a frase do logo ficavam pequenos demais para ler. */
+.topo__logo { height: 136px; width: auto; }
 
-/* ---------- Destaque (hero) ---------- */
+/* ---------- Destaque (primeira parte da página) ---------- */
 .destaque {
+  /* Duas colunas: texto à esquerda, fotos à direita. */
   display: grid;
+  /* A coluna do texto é um pouco mais larga. */
   grid-template-columns: 1.1fr 1fr;
+  /* Espaço entre as colunas. */
   gap: 2rem;
+  /* Conteúdo centralizado na vertical. */
   align-items: center;
+  /* Largura máxima, para não espalhar demais em telas grandes. */
   max-width: 1200px;
+  /* Centralizado na horizontal. */
   margin: auto;
+  /* Espaço interno: em cima, nas laterais e embaixo. */
   padding: 2rem var(--margem) 4rem;
 }
+/* Título grande que cresce com a tela (entre 2,6rem e 4,6rem). */
 .destaque h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+/* Frase de apoio: maior que o texto comum, com no máximo 30 caracteres por linha. */
 .destaque p { font-size: 1.25rem; max-width: 30ch; margin: 1rem 0 2rem; }
 
+/* "Palco": área quadrada onde ficam as duas fotos dos bolos sobre um círculo. */
 .palco { position: relative; aspect-ratio: 1; }
+/* Círculo creme com borda pontilhada pêssego atrás das fotos. */
 .palco::before {
+  /* Elemento decorativo sem texto. */
   content: "";
+  /* Posicionado em relação ao palco. */
   position: absolute;
+  /* 6% de distância de cada borda do palco. */
   inset: 6%;
+  /* Formato de círculo. */
   border-radius: 50%;
+  /* Fundo creme. */
   background: var(--creme);
+  /* Borda grossa pontilhada em pêssego. */
   border: 10px dotted var(--pessego);
 }
+/* Fotos do palco: posicionadas livremente, com sombra que segue o recorte do bolo. */
 .palco img { position: absolute; filter: drop-shadow(0 18px 18px var(--sombra)); }
+/* Primeira foto: maior, embaixo à esquerda. */
 .palco__a { width: 62%; left: 2%; top: 30%; }
+/* Segunda foto: menor, em cima à direita. */
 .palco__b { width: 46%; right: 0; top: 6%; }
 
 /* ---------- Produtos ---------- */
+/* Seção dos produtos com fundo quase branco. */
 .produtos { background: var(--branco); padding: 4rem var(--margem); }
+/* Título da seção centralizado. */
 .produtos h2 { text-align: center; font-size: 2.6rem; margin-bottom: 2.5rem; }
 
+/* Grade com os cartões dos produtos. */
 .grade {
+  /* Cartões lado a lado... */
   display: flex;
+  /* ...que descem para a linha seguinte quando não cabem. */
   flex-wrap: wrap;
+  /* A última linha fica centralizada. */
   justify-content: center;
+  /* Espaço entre linhas (3rem) e entre colunas (2,5rem). */
   gap: 3rem 2.5rem;
+  /* Largura máxima da grade. */
   max-width: 1200px;
+  /* Grade centralizada. */
   margin: auto;
+  /* Tiro o recuo padrão da lista. */
   padding: 0;
+  /* Tiro as bolinhas da lista. */
   list-style: none;
 }
 
+/* Cartão de cada produto: até 300 px de largura, texto centralizado. */
 .produto { width: min(300px, 100%); text-align: center; }
 
+/* Moldura redonda da foto do produto. */
 .produto__foto {
+  /* Grade de uma célula só, para centralizar a foto. */
   display: grid;
+  /* Foto centralizada nas duas direções. */
   place-items: center;
+  /* Sempre quadrada. */
   aspect-ratio: 1;
+  /* Espaço abaixo da foto. */
   margin-bottom: 1rem;
+  /* Folga entre a foto e a borda do círculo. */
   padding: 8%;
+  /* Formato de círculo. */
   border-radius: 50%;
+  /* O que passar do círculo fica escondido. */
   overflow: hidden;
+  /* Fundo creme. */
   background: var(--creme);
 }
+/* Foto dentro da moldura. */
 .produto__foto img {
+  /* Nunca mais alta que a moldura. */
   max-height: 100%;
+  /* Largura proporcional à altura. */
   width: auto;
+  /* A foto inteira aparece, sem cortes. */
   object-fit: contain;
+  /* Sombra que segue o recorte do doce. */
   filter: drop-shadow(0 10px 10px var(--sombra));
 }
-/* Fotos tiradas de perto: preenchem o círculo inteiro */
+/* Fotos tiradas de perto (laranja, limão e travessa): preenchem o círculo inteiro. */
 .produto__foto--cheia { padding: 0; border: 8px solid var(--creme); }
+/* A foto ocupa todo o círculo, cortando as sobras, sem sombra. */
 .produto__foto--cheia img { width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none; }
 
+/* Nome do produto. */
 .produto h3 { font-size: 1.6rem; }
+/* Descrição do produto, um pouco menor. */
 .produto__desc { font-size: .95rem; }
+/* "Serve de X a Y pessoas", em itálico. */
 .produto__serve { font-size: .95rem; font-style: italic; }
+/* Preço: maior, em negrito e no laranja forte. */
 .produto__preco { margin: .3rem 0 .8rem; font-size: 1.2rem; font-weight: 600; color: var(--laranja-forte); }
+/* Aviso (por exemplo, prazo de encomenda) em negrito. */
 .produto__aviso { font-weight: 600; }
 
 /* ---------- Rodapé ---------- */
+/* Fundo marrom, texto claro, tudo centralizado. */
 .rodape { background: var(--marrom); color: var(--claro); text-align: center; padding: 3rem 1rem; }
+/* Logo do rodapé: 140 px, centralizado, com espaço embaixo. */
 .rodape img { width: 140px; margin: 0 auto 1rem; }
+/* Telefone grande no rodapé. */
 .rodape__tel {
+  /* Ocupa a linha inteira. */
   display: block;
+  /* Espaço em cima e embaixo. */
   margin: .3rem 0 1rem;
+  /* Mesma fonte do logo. */
   font-family: Lobster, cursive;
+  /* Bem grande. */
   font-size: 2.2rem;
+  /* Sem sublinhado. */
   text-decoration: none;
 }
 
 /* ---------- Botão flutuante (só no celular) ---------- */
+/* No computador ele fica escondido. */
 .flutuante { display: none; }
 
-/* ---------- Celular ---------- */
+/* ---------- Celular (telas de até 760 px) ---------- */
 @media (max-width: 760px) {
-  .topo__logo { height: 52px; }
+  /* Logo do topo menor no celular (64 px), para caber ao lado do botão. */
+  .topo__logo { height: 64px; }
+  /* No botão do topo, eu escondo o texto e deixo só o ícone. */
   .topo .btn span { display: none; }
 
+  /* Destaque em uma coluna só, centralizado. */
   .destaque { grid-template-columns: 1fr; text-align: center; }
+  /* Frase de apoio centralizada. */
   .destaque p { margin-inline: auto; }
 
-  /* Espaço para o botão flutuante não cobrir o fim do rodapé */
+  /* Espaço extra embaixo para o botão flutuante não cobrir o fim do rodapé. */
   .rodape { padding-bottom: 88px; }
 
+  /* Botão redondo do WhatsApp, sempre visível no canto da tela. */
   .flutuante {
+    /* Fica parado na tela mesmo rolando a página. */
     position: fixed;
+    /* 1rem da borda direita. */
     right: 1rem;
+    /* 1rem da borda de baixo. */
     bottom: 1rem;
+    /* Fica por cima do resto da página. */
     z-index: 10;
+    /* Aparece no celular... */
     display: flex;
+    /* ...com o ícone centralizado na vertical... */
     align-items: center;
+    /* ...e na horizontal. */
     justify-content: center;
+    /* 60 x 60 px: tamanho bom para o dedo. */
     width: 60px;
     height: 60px;
+    /* Redondo. */
     border-radius: 50%;
+    /* Fundo laranja forte. */
     background: var(--laranja-forte);
+    /* Ícone branco. */
     color: #fff;
+    /* Sombra para destacar do fundo. */
     box-shadow: 0 6px 16px var(--sombra);
   }
+  /* Ícone um pouco maior dentro do botão flutuante. */
   .flutuante .icone { width: 28px; height: 28px; }
 }
 
 /* ---------- Página 404 ---------- */
+/* Conteúdo centralizado no meio da tela. */
 .erro { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 3rem 1rem; }
+/* Selo do logo: 180 px, centralizado. */
 .erro img { width: 180px; margin: 0 auto 1.5rem; }
+/* Título da página 404. */
 .erro h1 { font-size: 2.6rem; margin-bottom: .5rem; }
+/* Espaço entre o texto e o botão. */
 .erro p { margin-bottom: 1.5rem; }
 
-/* Respeita quem pediu menos animação no sistema */
+/* Para quem pediu "reduzir movimento" no sistema, eu desligo animações e transições. */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

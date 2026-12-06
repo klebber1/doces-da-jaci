@@ -1,7 +1,14 @@
+# Arquivos que eu NÃO quero mandar para o repositório.
+
+# Pacotes instalados pelo npm (este projeto não tem dependências, mas a ferramenta de PDF tem).
 node_modules/
+# Arquivos de configuração secreta: nunca vão para o repositório.
 .env
 .env.*
+# Registros (logs) gerados ao rodar programas.
 *.log
+# Arquivos que o Mac e o Windows criam sozinhos nas pastas.
 .DS_Store
 Thumbs.db
+# Pacotes compactados de entrega: eles ficam fora do repositório.
 *.zip

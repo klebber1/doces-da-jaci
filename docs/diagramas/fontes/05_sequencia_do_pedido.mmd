@@ -1,0 +1,24 @@
+%% Diagrama 05: sequência de um pedido, do site até o WhatsApp.
+%% O site não guarda nada: o pedido é combinado inteiro no WhatsApp.
+sequenceDiagram
+  %% Participantes, da esquerda para a direita.
+  actor C as Cliente
+  participant N as Navegador
+  participant R as Render (CDN)
+  participant W as WhatsApp
+  actor A as Confeitaria
+  %% O cliente abre o site.
+  C->>N: Abre docesdajaci.com.br
+  N->>R: Pede a página (HTTPS)
+  R-->>N: index.html + cabeçalhos de segurança
+  N->>R: Pede estilo, fontes e fotos
+  R-->>N: Arquivos (com cache)
+  N-->>C: Mostra os doces, preços e botões
+  %% O cliente escolhe um doce.
+  C->>N: Clica em "Pedir pelo WhatsApp"
+  Note over N: No computador abre em nova aba,<br/>no celular costuma abrir o app<br/>(depende do aparelho)
+  N->>W: wa.me/5519999457219?text=Olá! Quero pedir: [doce]
+  W-->>C: Conversa aberta com a mensagem pronta
+  C->>W: Envia a mensagem
+  W->>A: Mensagem do cliente
+  A-->>C: Combina quantidade, entrega e pagamento

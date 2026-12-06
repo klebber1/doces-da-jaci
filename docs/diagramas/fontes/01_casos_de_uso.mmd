@@ -1,0 +1,33 @@
+%% Diagrama 01: casos de uso do site da Doces da Jaci.
+%% Eu desenhei como fluxograma porque o Mermaid não tem diagrama de casos de uso próprio:
+%% os atores ficam nas pontas e os casos de uso (UC) no meio, dentro do limite do sistema.
+flowchart LR
+  %% Ator: quem visita o site.
+  cliente(["👤 Cliente<br/>(visitante)"])
+  %% Ator: eu, que mantenho e publico o site.
+  kleber(["👤 Kleber<br/>(desenvolvedor)"])
+  %% Ator secundário: o atendimento da confeitaria, que recebe o pedido no WhatsApp.
+  atendimento(["👤 Confeitaria<br/>(atendimento no WhatsApp)"])
+  %% Sistema externo: a plataforma onde o site fica publicado.
+  render(["🖥️ Render<br/>(hospedagem)"])
+  %% Limite do sistema: o site.
+  subgraph site["Site docesdajaci.com.br"]
+    uc1(("UC01<br/>Consultar doces"))
+    uc2(("UC02<br/>Pedir pelo WhatsApp"))
+    uc3(("UC03<br/>Atualizar cardápio<br/>e preços"))
+    uc4(("UC04<br/>Publicar nova versão"))
+  end
+  %% O cliente consulta e pede.
+  cliente --- uc1
+  cliente --- uc2
+  %% Pedir inclui consultar antes.
+  uc2 -. inclui .-> uc1
+  %% O pedido chega ao atendimento.
+  uc2 --- atendimento
+  %% Eu atualizo e publico.
+  kleber --- uc3
+  kleber --- uc4
+  %% Depois de atualizar, eu publico.
+  uc3 -. seguido de .-> uc4
+  %% A publicação acontece no Render.
+  uc4 --- render

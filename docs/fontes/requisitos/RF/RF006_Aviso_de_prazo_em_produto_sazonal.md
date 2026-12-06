@@ -1,0 +1,65 @@
+---
+rotulo: RF006
+---
+# Ficha de Especificação de Requisitos
+
+<p class="subtitulo">(baseado no Template Volere)</p>
+
+| Campo | Valor |
+|---|---|
+| Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
+| Identificação do requisito | RF006 – Aviso de prazo em produto sazonal |
+| Tipo de requisito | Funcional |
+| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Caso(s) de uso vinculado(s) | UC01 – Consultar doces; UC03 – Atualizar cardápio e preços |
+| Requisitos relacionados | RF001, RN03 |
+
+**Descrição:** Um doce com prazo de encomenda deverá mostrar o aviso no próprio cartão, em destaque. Hoje: travessa de uva, "Encomendas até 20/12/2026". Depois do prazo, o cartão deverá ser retirado ou o aviso trocado (RN03).
+
+**Justificativa:** Sem o aviso, clientes pediriam a travessa depois do prazo, gerando frustração e mensagens desnecessárias.
+
+**Solicitante:** Doces da Jaci (Jaciane, proprietária).
+
+**Prioridade:** ( X ) Alta   ( ) Média   ( ) Baixa
+
+<small>Alta:  deve ter prioridade sobre as outras. Média: deve ser feita depois das de prioridade maior. Baixa: as últimas a serem feitas.</small>
+
+**Material de apoio:** Prazo informado em 06/12/2026.
+
+## Critérios de aceitação (Fit Criterion)
+
+| # | Critério | Como verificar |
+|---|---|---|
+| 1 | O cartão da travessa mostra o aviso com a data 20/12/2026. | Abrir o site; inspeção do HTML (classe `produto__aviso`). |
+| 2 | Depois de 20/12/2026 o cartão sai do site ou o aviso muda. | Checklist "Datas a lembrar" em `docs/checklists.md`. |
+
+## Regras de negócio e restrições
+
+- O site é estático: o aviso não some sozinho, eu preciso retirar (RN03).
+
+## Rastreabilidade
+
+| Elemento | Referência |
+|---|---|
+| Caso de uso | UC01 – Consultar doces; UC03 – Atualizar cardápio e preços |
+| Implementação | `public/index.html` (cartão da travessa), `public/css/estilo.css` (classe `produto__aviso`) |
+| Testes automatizados | `index.html: cada produto tem foto, nome, preço e botão de pedido` |
+| Documentos | `docs/checklists.md`, `docs/guia-de-manutencao.md` |
+
+## Histórico
+
+| Evento | Data | Responsável | Observação |
+|---|---|---|---|
+| Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
+| Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
+| Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Solicitação de mudança | __/__/____ |  |  |
+
+## Aprovação
+
+| Solicitante (Doces da Jaci – proprietária) | Analista responsável |
+|---|---|
+| Nome: Jaciane ______________________ | Nome: Kleber Franzotti das Neves |
+| Função: proprietária | Função: desenvolvedor responsável |
+| Data: ____ / ____ / ______ | Data: ____ / ____ / ______ |
+| Assinatura: ______________________ | Assinatura: ______________________ |

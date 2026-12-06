@@ -1,0 +1,65 @@
+---
+rotulo: RNF011
+---
+# Ficha de Especificação de Requisitos
+
+<p class="subtitulo">(baseado no Template Volere)</p>
+
+| Campo | Valor |
+|---|---|
+| Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
+| Identificação do requisito | RNF011 – Fonte única dos cabeçalhos |
+| Tipo de requisito | Não funcional |
+| Versão / Situação | 1.0 / Implementado e testado no meu computador (site ainda não publicado) |
+| Caso(s) de uso vinculado(s) | UC03, UC04 |
+| Requisitos relacionados | RNF002 |
+
+**Descrição:** Os cabeçalhos HTTP deverão ficar só no `render.yaml`. O servidor local e os testes leem esse arquivo, por meio de `scripts/cabecalhos.js`.
+
+**Justificativa:** Evita que o computador e o Render se comportem de forma diferente.
+
+**Solicitante:** Doces da Jaci (Jaciane, proprietária).
+
+**Prioridade:** ( ) Alta   ( X ) Média   ( ) Baixa
+
+<small>Alta:  deve ter prioridade sobre as outras. Média: deve ser feita depois das de prioridade maior. Baixa: as últimas a serem feitas.</small>
+
+**Material de apoio:** Base de conhecimento do Spin Educação (cabeçalhos, testes, fontes locais).
+
+## Critérios de aceitação (Fit Criterion)
+
+| # | Critério | Como verificar |
+|---|---|---|
+| 1 | O servidor local envia a mesma CSP do `render.yaml` (menos `upgrade-insecure-requests`). | `npm start` e ver os cabeçalhos (feito em 06/12/2026). |
+| 2 | Os testes leem o `render.yaml`. | Teste `render.yaml: cabeçalhos de segurança presentes`. |
+
+## Regras de negócio e restrições
+
+- Mudanças neste requisito passam pelos testes antes de publicar.
+
+## Rastreabilidade
+
+| Elemento | Referência |
+|---|---|
+| Caso de uso | UC03, UC04 |
+| Implementação | `render.yaml`, `scripts/cabecalhos.js`, `scripts/servidor.js` |
+| Testes automatizados | `render.yaml: cabeçalhos de segurança presentes` |
+| Documentos | `docs/seguranca.md` |
+
+## Histórico
+
+| Evento | Data | Responsável | Observação |
+|---|---|---|---|
+| Solicitação inicial | 05/12/2026 | Doces da Jaci (Jaciane) | Início do projeto (logo e site) |
+| Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
+| Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
+| Solicitação de mudança | __/__/____ |  |  |
+
+## Aprovação
+
+| Solicitante (Doces da Jaci – proprietária) | Analista responsável |
+|---|---|
+| Nome: Jaciane ______________________ | Nome: Kleber Franzotti das Neves |
+| Função: proprietária | Função: desenvolvedor responsável |
+| Data: ____ / ____ / ______ | Data: ____ / ____ / ______ |
+| Assinatura: ______________________ | Assinatura: ______________________ |
