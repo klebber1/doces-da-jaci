@@ -6,7 +6,7 @@ flowchart TB
     hsts["HSTS 1 ano"]
   end
   subgraph c2["2. Cabeçalhos do navegador"]
-    csp["CSP rígida<br/>script-src 'none'<br/>frame-ancestors 'none'"]
+    csp["CSP rígida<br/>default-src 'none'<br/>script-src 'none'<br/>frame-ancestors 'none'"]
     outros["nosniff, X-Frame-Options DENY,<br/>Referrer-Policy, Permissions-Policy, COOP"]
   end
   subgraph c3["3. Conteúdo"]

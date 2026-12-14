@@ -10,7 +10,7 @@ rotulo: RNF005
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF005 – Testes automáticos antes de publicar |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
 | Caso(s) de uso vinculado(s) | UC03, UC04 |
 | Requisitos relacionados | — |
 
@@ -44,7 +44,7 @@ rotulo: RNF005
 | Caso de uso | UC03, UC04 |
 | Implementação | `tests/site.test.js`, `render.yaml` |
 | Testes automatizados | todos (20) |
-| Documentos | README (seção 3) |
+| Documentos | README (seção 3), DOC-57 Plano de Testes |
 
 ## Histórico
 
@@ -54,6 +54,8 @@ rotulo: RNF005
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Plano de testes (versão 1.2 da ficha, Revisão 07) | 07/12/2026 | Kleber Franzotti das Neves | Os testes passaram a constar no DOC-57, com registro de execuções |
+| Publicação no ar (versão 1.2 da ficha, Revisão 10) | 14/12/2026 | Kleber Franzotti das Neves | Revisões 06 a 08 publicadas junto com a versão 1.2.1 do site |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

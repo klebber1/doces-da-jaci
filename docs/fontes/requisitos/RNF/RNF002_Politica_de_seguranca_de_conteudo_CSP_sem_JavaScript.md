@@ -10,11 +10,11 @@ rotulo: RNF002
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF002 – Política de segurança de conteúdo (CSP) sem JavaScript |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (14/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | RNF001, RNF011 |
 
-**Descrição:** O site deverá enviar uma CSP que só permite arquivos do próprio site, proíbe scripts (`script-src 'none'`), formulários (`form-action 'none'`) e molduras (`frame-ancestors 'none'`), além de `nosniff`, `X-Frame-Options DENY`, `Referrer-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy`.
+**Descrição:** O site deverá enviar uma CSP que bloqueia tudo por padrão (`default-src 'none'`) e libera só o CSS, as imagens e as fontes do próprio site, proíbe scripts (`script-src 'none'`), formulários (`form-action 'none'`) e molduras (`frame-ancestors 'none'`), além de `nosniff`, `X-Frame-Options DENY`, `Referrer-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy`.
 
 **Justificativa:** Mesmo que alguém consiga alterar um arquivo, o navegador não executa código estranho nem deixa o site ser embutido em página falsa.
 
@@ -32,7 +32,8 @@ rotulo: RNF002
 |---|---|---|
 | 1 | Sem `<script>` executável nem atributos de evento no HTML. | Teste `sem JavaScript`. |
 | 2 | Sem estilo dentro do HTML. | Teste `sem <style> nem style="..."`. |
-| 3 | Nenhum bloqueio da CSP no console. | Chromium no servidor local (feito em 06/12/2026); a conferir no Render. |
+| 3 | Nenhum bloqueio da CSP no console. | Chromium no servidor local (feito em 06/12/2026 e de novo em 07/12/2026, com `default-src 'none'`). |
+| 4 | CSP aprovada por ferramenta externa. | MDN HTTP Observatory em docesdajaci.com.br: CSP da versão 1.1 (`default-src 'self'`) aprovada em 07/12/2026; com `default-src 'none'` no ar desde 14/12/2026, falta rodar o Observatory de novo. |
 
 ## Regras de negócio e restrições
 
@@ -55,6 +56,8 @@ rotulo: RNF002
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Mudança (versão 1.2 da ficha, Revisão 06) | 07/12/2026 | Kleber Franzotti das Neves | `default-src 'none'`, por recomendação do MDN HTTP Observatory |
+| Publicação no ar (versão 1.2 da ficha, Revisão 10) | 14/12/2026 | Kleber Franzotti das Neves | Revisões 06 a 08 publicadas junto com a versão 1.2.1 do site |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

@@ -18,9 +18,11 @@
 - [ ] O site abre no endereço `.onrender.com`
 - [ ] F12, Rede: cabeçalhos de segurança presentes (veja `docs/seguranca.md`)
 - [ ] F12, Console: nenhum bloqueio de "Content Security Policy"
+- [ ] MDN HTTP Observatory (developer.mozilla.org/observatory) em docesdajaci.com.br sem nenhum item reprovado
 - [ ] Um endereço inexistente (por exemplo `/teste`) mostra a página "Esta página não existe"
 - [ ] Os 5 botões de produto e os 4 botões gerais abrem o WhatsApp certo, em nova aba no computador
-- [ ] Conferi num celular de verdade
+- [ ] Conferi num celular de verdade, seguindo o roteiro de aceitação do DOC-57 (seção 8)
+- [ ] Anotei o que rodei e o resultado no registro de execuções do DOC-57 (seção 10)
 
 ## Ligar o domínio
 

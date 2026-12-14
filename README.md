@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.1.1 (Revisão 05, 06/12/2026)**
+- Versão atual: **1.2.1 (Revisão 10, 14/12/2026)**
 
 ## Sumário
 
@@ -43,7 +43,7 @@ doces-da-jaci/
 │   ├── *.md                 ← guias: contexto, manutenção, segurança, checklists
 │   ├── fontes/              ← textos editáveis da documentação (Markdown)
 │   │   ├── requisitos/      ← fichas Volere: RF, RN, RNF e UC
-│   │   ├── documentos/      ← DOC-46, 47, 48, 49, 55 e 56
+│   │   ├── documentos/      ← DOC-46, 47, 48, 49, 51, 55, 56 e 57
 │   │   └── diagramas.md     ← caderno com os 8 diagramas
 │   ├── diagramas/           ← fontes Mermaid (.mmd), SVG e PNG
 │   ├── pdf/                 ← PDFs gerados (não edito à mão)
@@ -106,9 +106,12 @@ Quando eu acrescento ou tiro produtos, ajusto o número esperado no teste "cada 
 
 Sites estáticos no Render não "dormem" como os serviços web gratuitos: são servidos por CDN, com HTTPS automático e compressão.
 
+**Conferido no site publicado em 07/12/2026** (MDN HTTP Observatory, com a Revisão 05 no ar): os cabeçalhos de segurança, o redirecionamento de HTTP para HTTPS e a ausência de cookies. Todos os itens passaram.
+
 **Ainda a conferir no site publicado:**
-- se os cabeçalhos aparecem na resposta (F12 → Rede; ver item 7);
-- qual página o Render mostra para endereços inexistentes (o nosso `404.html`).
+- qual página o Render mostra para endereços inexistentes (o nosso `404.html`);
+- o redirecionamento do `www` e o certificado (Qualys SSL Labs);
+- o Observatory de novo, depois de publicar a CSP com `default-src 'none'`.
 
 ## 5. Ligar o domínio docesdajaci.com.br
 
@@ -179,12 +182,14 @@ Logos originais (SVG e PNG): pasta `logos/` dos arquivos do projeto.
 | [docs/seguranca.md](docs/seguranca.md) | Cada cabeçalho de segurança, o que faz e como mudar |
 | [docs/checklists.md](docs/checklists.md) | Listas de conferência: commit, publicação, domínio, datas |
 | `docs/fontes/requisitos/` | Fichas no modelo Volere: **6 RF**, **4 RN**, **12 RNF** e **4 UC** |
-| `docs/fontes/documentos/` | DOC-46 Backup e recuperação, DOC-47 Continuidade, DOC-48 Monitoramento, DOC-49 Inventário de contas e acessos, DOC-55 Guia de contribuição, DOC-56 Versionamento |
+| `docs/fontes/documentos/` | DOC-46 Backup e recuperação, DOC-47 Continuidade, DOC-48 Monitoramento, DOC-49 Inventário de contas e acessos, DOC-51 Manual da proprietária, DOC-55 Guia de contribuição, DOC-56 Versionamento, DOC-57 Plano de testes |
 | `docs/diagramas/` | Diagramas 01, 03, 05, 11, 13, 14, 15, 16 e o fluxo de cada caso de uso (`.mmd`, `.svg`, `.png`) |
 | `docs/pdf/` | Todos os documentos acima em PDF, com o rodapé "RÓTULO — Doces da Jaci — página/total" |
 | [docs/previas/](docs/previas/) | Imagens do site em computador, tablet e celular |
 
-Os documentos do modelo Spin sobre LGPD (35 a 41), rotação de chaves (50), manual do usuário (51) e o modelo de dados (MER) **não se aplicam**: o site não coleta dados, não tem segredos nem banco.
+Os documentos do modelo Spin sobre LGPD (35 a 41), rotação de chaves (50) e o modelo de dados (MER) **não se aplicam**: o site não coleta dados, não tem segredos nem banco. O manual do usuário (51) virou o **Manual da proprietária**, para a Jaciane. O modelo do Spin não tem plano de testes numerado, então eu criei o **DOC-57**.
+
+A cada revisão eu entrego também um zip separado com **toda a documentação em PDF** (`doces-da-jaci-documentacao-revNN-pdf.zip`).
 
 **Para gerar os diagramas e os PDFs de novo** (depois de editar um `.md` ou `.mmd`):
 
@@ -215,7 +220,11 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.2.1 (Rev. 10) | 14/12/2026 | Publiquei as Revisões 06, 07 e 08 por cima da 1.2.0, sem mudar o layout da página: a CSP com `default-src 'none'` (Rev. 06), o Plano de testes e o Manual da proprietária (Rev. 07) e as correções de documentação (Rev. 08). Atualizei a situação das fichas e documentos dessas revisões para "publicado em 14/12/2026" e reescrevi as linhas do contexto do projeto que tratavam de como ele é usado. |
 | 1.2.0 (Rev. 09) | 14/12/2026 | Troquei a seção "Nossos doces" pelo cardápio "Cartões por categoria", escolhido entre 3 propostas: título "Nosso cardápio", barra de categorias presa no alto da tela (Bolos, Travessas e Como pedir, só com links internos, sem JavaScript), cartões com foto retangular e o preço numa etiqueta sobre a foto, carrossel de bolos no celular, cartão largo da travessa com um botão de pedido para cada tamanho (a mensagem do WhatsApp já informa o tamanho) e passo a passo "Como pedir". Produtos, preços e porções continuam os mesmos. Feita sobre a versão 1.1.1 (commit `f2efd7c`); as Revisões 06 a 08 ainda não foram publicadas. |
+| 1.1.4 (Rev. 08) | 07/12/2026 | Corrigi divergências na documentação: o README e o `seguranca.md` agora registram o que o Observatory conferiu no ar; o contexto do projeto mostra a pasta certa da Revisão 07 e os próximos passos certos; os documentos 46 a 57 e o caderno de diagramas passaram de rascunho para "Em vigor"; a ficha RNF002 voltou a dizer que a versão 1.2 ainda não foi publicada. O código do site não mudou. |
+| 1.1.3 (Rev. 07) | 07/12/2026 | Documentação nova: DOC-57 Plano de testes (níveis e tipos do ISTQB, testes de segurança do OWASP WSTG, testes de funcionalidade, roteiro de aceitação e registro de execuções) e DOC-51 Manual da proprietária (o site explicado para a Jaciane, sem termos técnicos). Ficha RNF005 na versão 1.2 e checklists com o roteiro de aceitação. O código do site não mudou. |
+| 1.1.2 (Rev. 06) | 07/12/2026 | Rodei o MDN HTTP Observatory no site no ar e todos os itens passaram. Segui a única recomendação: a CSP agora bloqueia tudo por padrão (`default-src 'none'`) e libera só o CSS, as imagens e as fontes do próprio site. O teste dos cabeçalhos passou a conferir isso. Atualizei as fichas RNF001, RNF002, RNF009 e RNF011 (versão 1.2), o DOC-48 (versão 1.2), o diagrama 13, os checklists e os PDFs. |
 | 1.1.1 (Rev. 05) | 06/12/2026 | Aumentei os logos: o do topo foi para 220 px no computador e 96 px no celular (imagem nova `logo-horizontal-v3.png`, 1080 px de largura), e o selo do rodapé foi para 260 px (imagem nova `logo-selo-v2.png`, 600 px). O CSS passou a ser conferido a cada visita (`no-cache` no `render.yaml`), para as mudanças de estilo aparecerem na hora. Apaguei a `logo-horizontal-v2.png`, que deixou de ser usada. |
 | 1.1.0 (Rev. 04) | 06/12/2026 | Documentação no modelo Volere (6 RF, 4 RN, 12 RNF, 4 UC), 8 diagramas e 4 fluxos de caso de uso, documentos 46, 47, 48, 49, 55 e 56, todos com fonte editável e PDF; ferramenta para gerar diagramas e PDFs; todo o código comentado linha a linha e toda a documentação reescrita em primeira pessoa. Nenhuma mudança visual no site. |
 | 1.0.2 (Rev. 03) | 06/12/2026 | Deixei o logo do topo legível no computador: ele passou de 72 px para 136 px de altura (64 px no celular) e troquei a imagem por uma versão de maior resolução (`logo-horizontal-v2.png`, 720 px de largura), gerada a partir do SVG original. Apaguei a imagem antiga `logo-horizontal.png`. |

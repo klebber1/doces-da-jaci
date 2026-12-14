@@ -10,7 +10,7 @@ rotulo: RNF011
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF011 – Fonte única dos cabeçalhos |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (06/12/2026); conferido no ar em 07/12/2026 |
 | Caso(s) de uso vinculado(s) | UC03, UC04 |
 | Requisitos relacionados | RNF002 |
 
@@ -32,6 +32,7 @@ rotulo: RNF011
 |---|---|---|
 | 1 | O servidor local envia a mesma CSP do `render.yaml` (menos `upgrade-insecure-requests`). | `npm start` e ver os cabeçalhos (feito em 06/12/2026). |
 | 2 | Os testes leem o `render.yaml`. | Teste `render.yaml: cabeçalhos de segurança presentes`. |
+| 3 | O Render entrega no ar os mesmos cabeçalhos do `render.yaml`. | MDN HTTP Observatory em docesdajaci.com.br, em 07/12/2026: todos os itens aprovados. |
 
 ## Regras de negócio e restrições
 
@@ -54,6 +55,8 @@ rotulo: RNF011
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Verificação no ar (versão 1.2 da ficha, Revisão 06) | 07/12/2026 | Kleber Franzotti das Neves | MDN HTTP Observatory confirmou os cabeçalhos no site publicado |
+| Publicação no ar (versão 1.2 da ficha, Revisão 10) | 14/12/2026 | Kleber Franzotti das Neves | Revisões 06 a 08 publicadas junto com a versão 1.2.1 do site |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

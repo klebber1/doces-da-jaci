@@ -1,15 +1,15 @@
-# Contexto do projeto Doces da Jaci (eu entrego este arquivo à IA no início de cada sessão)
+# Contexto do projeto Doces da Jaci (resumo que eu consulto no início de cada etapa de trabalho)
 
 > Eu montei este arquivo com base no `modelo-contexto-projeto.md` da base de conhecimento do Spin Educação e mantenho ele atualizado.
 > **Nunca** coloco aqui tokens, chaves, conteúdo de `.env`, senhas ou dados pessoais de clientes.
-> Campos com `<a preencher>` ainda não foram informados: a IA não deve inventar, deve me perguntar.
+> Campos com `<a preencher>` ainda não foram informados: ninguém deve inventar esses dados; quem não souber, me pergunta.
 
 ## 1. Minhas regras de trabalho
 
 - Responder sempre em **português**.
 - **Nunca mentir nem inventar.** Quando não souber, dizer que não sabe. Separar o que foi verificado do que é suposição; antes de afirmar que funciona, conferir (testes, navegador).
 - **Não fazer nada sem me pedir permissão antes.**
-- **Commit, push, publicação no Render e configuração do domínio são feitos só por mim** (decidido em 06/12/2026). A IA prepara e empacota tudo e me passa as instruções passo a passo, no chat.
+- **Commit, push, publicação no Render e configuração do domínio só acontecem com a minha autorização** (decidido em 06/12/2026 e revisto em 14/12/2026). Cada mudança é preparada, testada e empacotada antes de ir para o ar.
 - Usar as skills pertinentes (por exemplo frontend-design e render) e me avisar se faltar alguma.
 - Não alterar o projeto ou o README sem combinar comigo antes.
 - **Toda documentação é escrita em primeira pessoa, como se eu mesmo tivesse redigido.** Todo código é comentado linha a linha, também em primeira pessoa (regra permanente desde 06/12/2026).
@@ -51,20 +51,21 @@
   - Travessa de uva (uva verde, creme e cobertura de chocolate meio amargo): 1 litro R$ 70,00 (4 a 6 pessoas), 2 litros R$ 140,00 (10 a 14 pessoas). **Encomendas só até 20/12/2026.**
 - Cada botão de pedido abre o WhatsApp em nova aba com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;".
 - Fontes servidas pelo próprio site (sem Google Fonts), para não enviar dados de visitantes a terceiros e permitir uma CSP rígida.
-- Fotos: originais tiradas pela confeitaria, fundo removido por IA (modelos `u2net` e `birefnet-general` da biblioteca `rembg`). As fotos de laranja, limão e travessa foram tiradas muito de perto e aparecem recortadas em círculo.
-- Documentação no modelo Volere do Spin (aprovada em 06/12/2026): 6 RF, 4 RN, 12 RNF, 4 UC, diagramas 01/03/05/11/13/14/15/16 e documentos 46/47/48/49/55/56. LGPD (35 a 41), 50, 51 e MER não se aplicam.
+- Fotos: originais tiradas pela confeitaria, fundo removido digitalmente (modelos `u2net` e `birefnet-general` da biblioteca `rembg`). As fotos de laranja, limão e travessa foram tiradas muito de perto e aparecem recortadas em círculo.
+- Documentação no modelo Volere do Spin (aprovada em 06/12/2026): 6 RF, 4 RN, 12 RNF, 4 UC, diagramas 01/03/05/11/13/14/15/16 e documentos 46/47/48/49/55/56. Em 07/12/2026 entraram o DOC-51 (Manual da proprietária) e o DOC-57 (Plano de testes). LGPD (35 a 41), 50 e MER não se aplicam. A cada revisão eu entrego a documentação inteira em PDF, num zip separado.
 
 ## 5. Estado em produção (data da conferência)
 
 - **No ar** em https://doces-da-jaci.onrender.com (06/12/2026): página com título e os 5 doces e preços corretos (lida por ferramenta de leitura de páginas).
-- Ainda **não conferido** no site publicado: cabeçalhos de segurança, página 404 do Render e abertura do WhatsApp em nova aba.
+- Conferido em 07/12/2026 no site publicado, com o MDN HTTP Observatory: cabeçalhos de segurança (CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, COOP), nenhum cookie e redirecionamento de http para https. Todos os itens passaram; segui a única recomendação (`default-src 'none'`) na Revisão 06, que ainda não foi publicada.
+- Ainda **não conferido** no site publicado: página 404 do Render e abertura do WhatsApp em nova aba.
 - Variáveis de ambiente: nenhuma (site estático não usa).
 - Conferido em 06/12/2026, no servidor local com os mesmos cabeçalhos do `render.yaml`: `npm test` 20 de 20; Chromium em 1366, 768 e 375 px sem rolagem lateral, fontes carregadas, nenhum bloqueio da CSP, nenhum arquivo faltando; endereço inexistente responde 404 com a página própria.
 
 ## 6. Pendências e riscos
 
-1. Domínio no ar (06/12/2026). Falta conferir: cadeado HTTPS, redirecionamento do www e do http para https.
-2. Conferir no site publicado: cabeçalhos, página 404, WhatsApp em nova aba.
+1. Domínio no ar (06/12/2026). O redirecionamento de http para https foi conferido em 07/12/2026 (Observatory). Falta conferir o redirecionamento do www.
+2. Conferir no site publicado: página 404 e WhatsApp em nova aba. Os cabeçalhos foram conferidos em 07/12/2026, com a Revisão 05 no ar.
 3. **Travessa de uva com prazo (20/12/2026):** depois dessa data, tirar do site ou trocar o aviso.
 4. Fotos de laranja, limão e travessa: refazer com o doce inteiro na foto, se possível.
 5. Sem CNPJ, e-mail e redes sociais por enquanto; quando existirem, acrescentar no site e no JSON-LD. Se um dia houver formulário, cadastro ou pagamento, será preciso Política de Privacidade (LGPD).
@@ -75,9 +76,11 @@
 
 ## 7. Próximos passos
 
-1. Eu confiro o domínio no ar (HTTPS e www).
-2. Eu publico a Revisão 03 (logo) e a Revisão 04 (documentação).
-3. Eu confiro a prévia do link no WhatsApp.
+1. Em 14/12/2026 está no ar a versão 1.2.1 (Revisão 10): o cardápio por categorias (Revisão 09) com as Revisões 06 a 08.
+2. Rodo o MDN HTTP Observatory de novo, para confirmar o `default-src 'none'` no ar.
+3. Eu confiro o redirecionamento do www e o certificado (Qualys SSL Labs).
+4. Eu confiro a prévia do link no WhatsApp.
+5. Depois de 20/12/2026, tiro a travessa de uva do cardápio (RN03).
 
 ## 8. Documentos entregues
 
@@ -85,3 +88,9 @@
 - 06/12/2026, Revisão 02: `entregas/2026-12-06-rev02-whatsapp-nova-aba/` (WhatsApp em nova aba).
 - 06/12/2026, Revisão 03: `entregas/2026-12-06-rev03-logo-legivel/` (logo do topo legível no computador).
 - 06/12/2026, Revisão 04: `entregas/2026-12-06-rev04-documentacao-volere/` (documentação Volere, diagramas, PDFs, código comentado).
+- 06/12/2026, Revisão 05: `entregas/2026-12-06-rev05-logos-maiores/` (logos maiores e CSS conferido a cada visita).
+- 07/12/2026, Revisão 06: `entregas/2026-12-07-rev06-csp-default-none/` (CSP bloqueia tudo por padrão, recomendação do MDN HTTP Observatory).
+- 07/12/2026, Revisão 07: `entregas/2026-12-07-rev07-plano-de-testes-e-manual/` (Plano de testes DOC-57, Manual da proprietária DOC-51 e toda a documentação em PDF).
+- 07/12/2026, Revisão 08: `entregas/2026-12-07-rev08-correcoes-documentacao/` (correções de divergências na documentação; inclui as Revisões 06 e 07).
+- 14/12/2026, Revisão 09: `entregas/2026-12-14-rev09-cardapio-por-categorias/` (cardápio "Cartões por categoria", escolhido entre 3 propostas em `cardapio-layouts/`).
+- 14/12/2026, Revisão 10: `entregas/2026-12-14-rev10-publicacao-rev06-a-rev08/` (Revisões 06 a 08 publicadas sobre a 09, sem mudar o layout).

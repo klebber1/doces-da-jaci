@@ -10,7 +10,7 @@ rotulo: RNF001
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF001 – Transporte seguro: HTTPS e HSTS |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (06/12/2026); conferido no ar em 07/12/2026 |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | RNF002 |
 
@@ -31,7 +31,9 @@ rotulo: RNF001
 | # | Critério | Como verificar |
 |---|---|---|
 | 1 | O cabeçalho HSTS está no `render.yaml`. | Teste `render.yaml: cabeçalhos de segurança presentes`. |
-| 2 | `http://` redireciona para `https://` e o certificado é válido. | Domínio ligado em 06/12/2026; falta eu conferir o cadeado e o redirecionamento. |
+| 2 | `http://` redireciona para `https://` no mesmo endereço. | MDN HTTP Observatory em 07/12/2026: aprovado ("Initial redirection is to HTTPS on same host"). |
+| 3 | O site no ar envia o HSTS com pelo menos 6 meses. | MDN HTTP Observatory em 07/12/2026: aprovado. |
+| 4 | Certificado válido e configuração de HTTPS forte. | Qualys SSL Labs em docesdajaci.com.br (ainda não rodei). |
 
 ## Regras de negócio e restrições
 
@@ -54,6 +56,8 @@ rotulo: RNF001
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Verificação no ar (versão 1.2 da ficha, Revisão 06) | 07/12/2026 | Kleber Franzotti das Neves | MDN HTTP Observatory confirmou o redirecionamento para HTTPS e o HSTS |
+| Publicação no ar (versão 1.2 da ficha, Revisão 10) | 14/12/2026 | Kleber Franzotti das Neves | Revisões 06 a 08 publicadas junto com a versão 1.2.1 do site |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

@@ -9,13 +9,13 @@ rotulo: DOC-49
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-49 – Inventário de Ativos, Contas e Acessos |
-| Versão / Situação | 1.1 / Rascunho para aprovação |
+| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
 | Classificação | Confidencial |
 
-> **Como ler.** Eu marquei como **Situação atual** o que já existe e conferi, e como **Proposta** o que passa a valer depois da aprovação. **[A DEFINIR]** depende de decisão da confeitaria e **[A CONFIRMAR]** é uma informação que eu ainda não verifiquei.
+> **Como ler.** Eu marquei como **Situação atual** o que já existe e conferi, e como **Proposta** o que eu planejei e ainda vou pôr em prática. **[A DEFINIR]** depende de decisão da confeitaria e **[A CONFIRMAR]** é uma informação que eu ainda não verifiquei.
 
 > Este inventário **não tem senhas, tokens nem chaves**. Eu registro só o nome de cada ativo, quem é o titular e onde ele é administrado.
 
@@ -61,3 +61,4 @@ Eu reviso este inventário uma vez por ano e sempre que um serviço entrar ou sa
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 04 do projeto) |
 | 1.1 | 06/12/2026 | Kleber Franzotti das Neves | Preenchi os itens confirmados: titular da Hostinger, verificação em duas etapas, renovação do domínio e aviso de falha do Render |
+| 1.2 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |

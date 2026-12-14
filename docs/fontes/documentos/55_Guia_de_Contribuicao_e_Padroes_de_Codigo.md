@@ -9,13 +9,13 @@ rotulo: DOC-55
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-55 – Guia de Contribuição e Padrões de Código |
-| Versão / Situação | 1.0 / Rascunho para aprovação |
+| Versão / Situação | 1.1 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
 | Classificação | Interno |
 
-> **Como ler.** **Prática atual** é o que o projeto já faz. **Proposta** passa a valer depois da aprovação. **[A DEFINIR]** depende de decisão.
+> **Como ler.** **Prática atual** é o que o projeto já faz. **Proposta** é o que eu planejei e ainda vou pôr em prática. **[A DEFINIR]** depende de decisão.
 
 ## 1. Objetivo e público
 
@@ -87,3 +87,4 @@ Está em `docs/checklists.md`, seção "Antes de cada commit".
 | Versão | Data | Responsável | Descrição |
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 04 do projeto) |
+| 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |

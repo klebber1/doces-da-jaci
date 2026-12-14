@@ -9,13 +9,13 @@ rotulo: DOC-48
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-48 – Plano de Monitoramento e Alertas |
-| Versão / Situação | 1.1 / Rascunho para aprovação |
+| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
 | Classificação | Interno |
 
-> **Como ler.** Eu marquei como **Situação atual** o que já existe e conferi, e como **Proposta** o que passa a valer depois da aprovação. **[A DEFINIR]** depende de decisão da confeitaria e **[A CONFIRMAR]** é uma informação que eu ainda não verifiquei.
+> **Como ler.** Eu marquei como **Situação atual** o que já existe e conferi, e como **Proposta** o que eu planejei e ainda vou pôr em prática. **[A DEFINIR]** depende de decisão da confeitaria e **[A CONFIRMAR]** é uma informação que eu ainda não verifiquei.
 
 ## 1. Objetivo
 
@@ -31,7 +31,8 @@ Eu escrevi este plano para perceber problemas antes dos clientes. Como o site é
 | Site no ar (automático) | Serviço gratuito de monitoramento de disponibilidade que avisa por e-mail se o site não responder | A cada poucos minutos | Proposta [A DEFINIR: qual serviço] |
 | Certificado HTTPS | Cadeado no navegador; o Render renova sozinho | Mensal | Proposta |
 | Domínio | Data de vencimento na Hostinger (por volta de dezembro de 2027) | Anual | Situação atual |
-| Cabeçalhos de segurança | F12 → Rede, ou securityheaders.com | A cada mudança no `render.yaml` | Proposta |
+| Cabeçalhos de segurança | MDN HTTP Observatory (developer.mozilla.org/observatory) em docesdajaci.com.br | A cada mudança no `render.yaml` | Situação atual (rodado em 07/12/2026: todos os itens aprovados) |
+| Certificado e HTTPS | Qualys SSL Labs (ssllabs.com/ssltest) | A cada 6 meses | Proposta |
 | Conteúdo | Preços, produtos e prazos conferidos com a confeitaria | A cada mudança de cardápio e a cada 6 meses | Proposta |
 | Datas | Prazo da travessa de uva (20/12/2026) | Na data | Situação atual (checklist) |
 
@@ -55,3 +56,5 @@ O site não tem estatísticas de visitas, porque isso exigiria um serviço de te
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 04 do projeto) |
 | 1.1 | 06/12/2026 | Kleber Franzotti das Neves | Preenchi os itens confirmados: titular da Hostinger, verificação em duas etapas, renovação do domínio e aviso de falha do Render |
+| 1.2 | 07/12/2026 | Kleber Franzotti das Neves | Passei a usar o MDN HTTP Observatory para os cabeçalhos (primeira verificação aprovada) e incluí o Qualys SSL Labs como proposta (Revisão 06) |
+| 1.3 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |

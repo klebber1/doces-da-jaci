@@ -188,8 +188,12 @@ test('render.yaml: cabeçalhos de segurança presentes', () => {
   }
   // Pego o valor da CSP.
   const csp = lerCabecalhos().find(r => r.name === 'Content-Security-Policy').value;
-  // Só arquivos do próprio site.
-  assert.match(csp, /default-src 'self'/);
+  // Por padrão tudo é bloqueado; só o que eu libero item a item é carregado (Revisão 06).
+  assert.match(csp, /default-src 'none'/);
+  // O CSS, as imagens e as fontes têm que estar liberados, senão o site quebra.
+  assert.match(csp, /style-src 'self'/);
+  assert.match(csp, /img-src 'self'/);
+  assert.match(csp, /font-src 'self'/);
   // Nenhum script.
   assert.match(csp, /script-src 'none'/);
   // Ninguém pode colocar o site dentro de outro.

@@ -23,7 +23,7 @@ A CSP diz ao navegador de onde a página pode carregar coisas. O valor atual (no
 
 | Diretiva | Valor | Efeito |
 |---|---|---|
-| `default-src` | `'self'` | Por padrão, só arquivos do próprio site |
+| `default-src` | `'none'` | Por padrão, tudo é bloqueado; só carrega o que eu liberei nas linhas abaixo (Revisão 06) |
 | `script-src` | `'none'` | Nenhum JavaScript roda (o site não usa) |
 | `style-src` | `'self'` | Só o CSS da pasta `css/` (nada de estilo dentro do HTML) |
 | `img-src` | `'self' data:` | Só imagens do próprio site |
@@ -34,6 +34,8 @@ A CSP diz ao navegador de onde a página pode carregar coisas. O valor atual (no
 | `form-action` | `'none'` | Não há formulários |
 | `frame-ancestors` | `'none'` | Ninguém pode colocar o site dentro de outro (clickjacking) |
 | `upgrade-insecure-requests` | | Qualquer pedido em HTTP vira HTTPS |
+
+Em 07/12/2026 eu rodei o **MDN HTTP Observatory** em docesdajaci.com.br: todos os itens passaram, sem nenhum desconto. A única recomendação era trocar `default-src 'self'` por `default-src 'none'`, o que eu fiz na Revisão 06. Não ativei o HSTS *preload*, porque ele vale para todos os subdomínios e leva meses para ser desfeito.
 
 O bloco de dados para o Google (`<script type="application/ld+json">`) não é código executável e não é afetado pela CSP.
 
@@ -72,7 +74,8 @@ Todos os botões vão para `https://wa.me/5519999457219` e abrem em nova aba com
 2. Na aba *Console* não pode haver mensagens de "Content Security Policy" bloqueando algo.
 3. Opcional: https://securityheaders.com e https://observatory.mozilla.org dão uma nota para os cabeçalhos.
 
-## O que já conferi e o que falta (06/12/2026)
+## O que já conferi e o que falta (atualizado em 07/12/2026)
 
-- **Conferido** no servidor local: cabeçalhos presentes na resposta; página carregada no Chromium sem nenhum bloqueio da CSP e sem arquivo faltando; 20 testes passando.
-- **Falta conferir** (o site está no ar desde 06/12/2026, mas eu ainda não olhei): os cabeçalhos no Render de verdade, o redirecionamento de HTTP para HTTPS e o certificado do domínio (veja "Como eu confiro depois de publicar", acima).
+- **Conferido** no servidor local (06/12/2026 e 07/12/2026): cabeçalhos presentes na resposta; página carregada no Chromium sem nenhum bloqueio da CSP e sem arquivo faltando; 20 testes passando.
+- **Conferido no site publicado** (07/12/2026, MDN HTTP Observatory, com a Revisão 05 no ar): todos os cabeçalhos, o redirecionamento de HTTP para HTTPS e nenhum cookie. Todos os itens passaram.
+- **Falta conferir:** o certificado do domínio (Qualys SSL Labs), o redirecionamento do `www` e o Observatory de novo, depois de publicar a CSP com `default-src 'none'`.

@@ -10,7 +10,7 @@ rotulo: RNF009
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF009 – Privacidade e LGPD |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (06/12/2026); conferido no ar em 07/12/2026 |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | RN04, RNF003 |
 
@@ -31,6 +31,7 @@ rotulo: RNF009
 | # | Critério | Como verificar |
 |---|---|---|
 | 1 | Sem formulário, cookies ou recursos externos. | Testes de CSP, JavaScript e recursos externos. |
+| 2 | O site no ar não grava cookies. | MDN HTTP Observatory em 07/12/2026: "No cookies detected". |
 
 ## Regras de negócio e restrições
 
@@ -53,6 +54,8 @@ rotulo: RNF009
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Verificação no ar (versão 1.2 da ficha, Revisão 06) | 07/12/2026 | Kleber Franzotti das Neves | MDN HTTP Observatory confirmou que o site não grava cookies |
+| Publicação no ar (versão 1.2 da ficha, Revisão 10) | 14/12/2026 | Kleber Franzotti das Neves | Revisões 06 a 08 publicadas junto com a versão 1.2.1 do site |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

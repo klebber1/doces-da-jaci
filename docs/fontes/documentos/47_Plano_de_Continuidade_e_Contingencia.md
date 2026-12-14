@@ -9,13 +9,13 @@ rotulo: DOC-47
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-47 – Plano de Continuidade e Contingência |
-| Versão / Situação | 1.0 / Rascunho para aprovação |
+| Versão / Situação | 1.1 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
 | Classificação | Interno |
 
-> **Como ler.** Eu marquei como **Situação atual** o que já existe e conferi, e como **Proposta** o que passa a valer depois da aprovação. **[A DEFINIR]** depende de decisão da confeitaria e **[A CONFIRMAR]** é uma informação que eu ainda não verifiquei.
+> **Como ler.** Eu marquei como **Situação atual** o que já existe e conferi, e como **Proposta** o que eu planejei e ainda vou pôr em prática. **[A DEFINIR]** depende de decisão da confeitaria e **[A CONFIRMAR]** é uma informação que eu ainda não verifiquei.
 
 ## 1. Objetivo
 
@@ -56,3 +56,4 @@ Eu não coloquei aqui telefones pessoais nem e-mails: eles ficam na agenda de ca
 | Versão | Data | Responsável | Descrição |
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 04 do projeto) |
+| 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |

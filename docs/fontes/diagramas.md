@@ -9,7 +9,7 @@ rotulo: DIAGRAMAS
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | Diagramas 01, 03, 05, 11, 13, 14, 15 e 16 |
-| Versão / Situação | 1.0 / Rascunho para aprovação |
+| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026). Na versão 1.1 o diagrama 13 passou a mostrar `default-src 'none'` |
 | Data de elaboração | 06/12/2026 |
 | Elaboração | Kleber Franzotti das Neves |
 
