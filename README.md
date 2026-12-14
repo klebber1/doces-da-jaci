@@ -130,7 +130,7 @@ Se houver registro **CAA** na Hostinger, ele precisa liberar `letsencrypt.org` e
 Passo a passo completo em [docs/guia-de-manutencao.md](docs/guia-de-manutencao.md). Resumo:
 
 - **Preço ou texto:** edito o bloco do produto em `public/index.html` (cada produto começa com um comentário com o nome dele).
-- **Produto novo:** copio um bloco `<li class="produto">...</li>` inteiro e troco foto, nome, textos, preço e o nome no link do WhatsApp.
+- **Produto novo:** copio um bloco `<li class="produto">...</li>` inteiro da mesma categoria (Bolos ou Travessas) e troco foto, nome, textos, preço e o nome no link do WhatsApp. Depois atualizo o número da categoria na barra de categorias (`<span class="contador">`).
 - **Foto nova:** salvo em `public/img/` em `.webp`, com até 900 px no lado maior e **nome novo** (o navegador guarda as fotos por 7 dias).
 - Depois de qualquer mudança: `npm test` → 0 falhas → commit → push.
 
@@ -215,6 +215,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.2.0 (Rev. 09) | 14/12/2026 | Troquei a seção "Nossos doces" pelo cardápio "Cartões por categoria", escolhido entre 3 propostas: título "Nosso cardápio", barra de categorias presa no alto da tela (Bolos, Travessas e Como pedir, só com links internos, sem JavaScript), cartões com foto retangular e o preço numa etiqueta sobre a foto, carrossel de bolos no celular, cartão largo da travessa com um botão de pedido para cada tamanho (a mensagem do WhatsApp já informa o tamanho) e passo a passo "Como pedir". Produtos, preços e porções continuam os mesmos. Feita sobre a versão 1.1.1 (commit `f2efd7c`); as Revisões 06 a 08 ainda não foram publicadas. |
 | 1.1.1 (Rev. 05) | 06/12/2026 | Aumentei os logos: o do topo foi para 220 px no computador e 96 px no celular (imagem nova `logo-horizontal-v3.png`, 1080 px de largura), e o selo do rodapé foi para 260 px (imagem nova `logo-selo-v2.png`, 600 px). O CSS passou a ser conferido a cada visita (`no-cache` no `render.yaml`), para as mudanças de estilo aparecerem na hora. Apaguei a `logo-horizontal-v2.png`, que deixou de ser usada. |
 | 1.1.0 (Rev. 04) | 06/12/2026 | Documentação no modelo Volere (6 RF, 4 RN, 12 RNF, 4 UC), 8 diagramas e 4 fluxos de caso de uso, documentos 46, 47, 48, 49, 55 e 56, todos com fonte editável e PDF; ferramenta para gerar diagramas e PDFs; todo o código comentado linha a linha e toda a documentação reescrita em primeira pessoa. Nenhuma mudança visual no site. |
 | 1.0.2 (Rev. 03) | 06/12/2026 | Deixei o logo do topo legível no computador: ele passou de 72 px para 136 px de altura (64 px no celular) e troquei a imagem por uma versão de maior resolução (`logo-horizontal-v2.png`, 720 px de largura), gerada a partir do SVG original. Apaguei a imagem antiga `logo-horizontal.png`. |

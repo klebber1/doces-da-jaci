@@ -153,131 +153,236 @@
     <!-- Fecho a seção de destaque. -->
     </section>
 
-    <!-- ===================== PRODUTOS =====================
-         Cada produto é um bloco li com a classe produto.
+    <!-- ===================== PRODUTOS (CARDÁPIO) =====================
+         Layout "Cartões por categoria", escolhido em 14/12/2026.
+         Cada produto é um bloco li com a classe produto, dentro da
+         categoria dele (Bolos ou Travessas).
          Para mudar preço ou texto, edito só o bloco do produto.
-         Para um produto novo, copio um bloco inteiro e troco foto, nome,
-         textos e o nome do doce no link do WhatsApp.
+         Para um produto novo, copio um bloco inteiro da mesma categoria e
+         troco foto, nome, textos, preço e o nome do doce no link do WhatsApp.
+         Se eu criar uma categoria nova, acrescento também o atalho dela na
+         barra de categorias (nav class="categorias").
          Guia completo: docs/guia-de-manutencao.md
          ==================================================== -->
-    <!-- A seção é ligada ao seu título (titulo-produtos) para o leitor de tela anunciar "Nossos doces". -->
-    <section class="produtos" aria-labelledby="titulo-produtos">
-      <!-- Título da lista. -->
-      <h2 id="titulo-produtos">Nossos doces</h2>
-      <!-- Uso uma lista (ul) porque é uma lista de produtos: o leitor de tela diz "lista com 5 itens". -->
-      <ul class="grade">
 
-        <!-- Bolo de fubá com goiabada -->
-        <li class="produto">
-          <!-- Círculo creme com a foto sem fundo. -->
-          <div class="produto__foto">
-            <!-- Foto com descrição (alt). loading lazy: o navegador só baixa a foto quando a pessoa rola perto dela, deixando a abertura mais rápida. -->
-            <img src="img/fuba-goiabada.webp" alt="Bolo de fubá com cobertura de goiabada" width="654" height="900" loading="lazy">
-          </div>
-          <!-- Nome do produto. -->
-          <h3>Bolo de fubá com goiabada</h3>
-          <!-- Descrição curta. -->
-          <p class="produto__desc">Bolo de fubá com cobertura de goiabada.</p>
-          <!-- Quantas pessoas serve. -->
-          <p class="produto__serve">Serve de 4 a 6 pessoas</p>
-          <!-- Preço. O nbsp não deixa o "R$" separar do número. -->
-          <p class="produto__preco">R$&nbsp;24,90</p>
-          <!-- Botão de pedido: abre o WhatsApp em nova aba com a mensagem "Olá! Quero pedir: Bolo de fubá com goiabada" já escrita. -->
-          <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20fub%C3%A1%20com%20goiabada" target="_blank" rel="noopener noreferrer">
-            <!-- Ícone e texto do botão. -->
-            <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir pelo WhatsApp
-          </a>
-        </li>
+    <!-- Abertura do cardápio: título e frase curta. -->
+    <div class="cardapio">
+      <!-- Título do cardápio. -->
+      <h2>Nosso cardápio</h2>
+      <!-- Frase de apoio. -->
+      <p>Escolha o seu doce e peça pelo WhatsApp.</p>
+    </div>
 
-        <!-- Bolo de cenoura com chocolate -->
-        <li class="produto">
-          <!-- Círculo creme com a foto sem fundo. -->
-          <div class="produto__foto">
-            <!-- Foto com descrição; carrega só quando a pessoa chega perto. -->
-            <img src="img/cenoura.webp" alt="Bolo de cenoura com cobertura de chocolate" width="900" height="699" loading="lazy">
-          </div>
-          <!-- Nome do produto. -->
-          <h3>Bolo de cenoura com chocolate</h3>
-          <!-- Descrição curta. -->
-          <p class="produto__desc">Bolo de cenoura com cobertura de chocolate.</p>
-          <!-- Quantas pessoas serve. -->
-          <p class="produto__serve">Serve de 4 a 6 pessoas</p>
-          <!-- Preço. -->
-          <p class="produto__preco">R$&nbsp;24,90</p>
-          <!-- Botão de pedido com a mensagem pronta para este bolo. -->
-          <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20cenoura%20com%20chocolate" target="_blank" rel="noopener noreferrer">
-            <!-- Ícone e texto do botão. -->
-            <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir pelo WhatsApp
-          </a>
-        </li>
-
-        <!-- Bolo de laranja (a foto foi tirada de perto, então uso a variação produto__foto--cheia, que recorta a foto em círculo) -->
-        <li class="produto">
-          <!-- Círculo com a foto preenchendo tudo. -->
-          <div class="produto__foto produto__foto--cheia">
-            <!-- Foto com descrição; carrega só quando a pessoa chega perto. -->
-            <img src="img/laranja.webp" alt="Bolo de laranja" width="497" height="900" loading="lazy">
-          </div>
-          <!-- Nome do produto (este não tem descrição). -->
-          <h3>Bolo de laranja</h3>
-          <!-- Quantas pessoas serve. -->
-          <p class="produto__serve">Serve de 4 a 6 pessoas</p>
-          <!-- Preço. -->
-          <p class="produto__preco">R$&nbsp;24,90</p>
-          <!-- Botão de pedido com a mensagem pronta para este bolo. -->
-          <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20laranja" target="_blank" rel="noopener noreferrer">
-            <!-- Ícone e texto do botão. -->
-            <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir pelo WhatsApp
-          </a>
-        </li>
-
-        <!-- Bolo de limão (foto de perto: recortada em círculo) -->
-        <li class="produto">
-          <!-- Círculo com a foto preenchendo tudo. -->
-          <div class="produto__foto produto__foto--cheia">
-            <!-- Foto com descrição; carrega só quando a pessoa chega perto. -->
-            <img src="img/limao.webp" alt="Bolo de limão" width="648" height="900" loading="lazy">
-          </div>
-          <!-- Nome do produto. -->
-          <h3>Bolo de limão</h3>
-          <!-- Quantas pessoas serve. -->
-          <p class="produto__serve">Serve de 4 a 6 pessoas</p>
-          <!-- Preço. -->
-          <p class="produto__preco">R$&nbsp;24,90</p>
-          <!-- Botão de pedido com a mensagem pronta para este bolo. -->
-          <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20lim%C3%A3o" target="_blank" rel="noopener noreferrer">
-            <!-- Ícone e texto do botão. -->
-            <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir pelo WhatsApp
-          </a>
-        </li>
-
-        <!-- Travessa de uva (produto sazonal de Natal: encomendas até 20/12/2026; depois dessa data eu tiro este bloco) -->
-        <li class="produto">
-          <!-- Círculo com a foto preenchendo tudo (foto de perto). -->
-          <div class="produto__foto produto__foto--cheia">
-            <!-- Foto com descrição; carrega só quando a pessoa chega perto. -->
-            <img src="img/travessa-uva.webp" alt="Travessa de uva com cobertura de chocolate" width="603" height="900" loading="lazy">
-          </div>
-          <!-- Nome do produto. -->
-          <h3>Travessa de uva</h3>
-          <!-- Ingredientes informados pela Jaciane. -->
-          <p class="produto__desc">Uva verde, creme e cobertura de chocolate meio amargo.</p>
-          <!-- Prazo das encomendas, em negrito (classe produto__aviso). -->
-          <p class="produto__desc produto__aviso">Encomendas até 20/12/2026.</p>
-          <!-- Os dois tamanhos, cada um com quantas pessoas serve e o preço. O br quebra a linha entre eles. -->
-          <p class="produto__serve">1 litro (serve de 4 a 6 pessoas): R$&nbsp;70,00<br>2 litros (serve de 10 a 14 pessoas): R$&nbsp;140,00</p>
-          <!-- Preço em destaque: o menor valor. -->
-          <p class="produto__preco">a partir de R$&nbsp;70,00</p>
-          <!-- Botão de pedido com a mensagem pronta para a travessa. -->
-          <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Travessa%20de%20uva" target="_blank" rel="noopener noreferrer">
-            <!-- Ícone e texto do botão. -->
-            <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir pelo WhatsApp
-          </a>
-        </li>
-
-      <!-- Fecho a lista de produtos. -->
+    <!-- ===== Barra de categorias =====
+         Fica presa no alto da tela enquanto a pessoa rola a página
+         (position: sticky no CSS). Cada link leva à seção com o mesmo id,
+         sem JavaScript. -->
+    <nav class="categorias" aria-label="Categorias do cardápio">
+      <!-- Lista de atalhos. -->
+      <ul>
+        <!-- Atalho para os bolos. O número na bolinha é a quantidade de itens da categoria: quando eu acrescento ou tiro um bolo, atualizo este número. -->
+        <li><a href="#bolos">Bolos <span class="contador">4</span></a></li>
+        <!-- Atalho para as travessas (sai junto com a travessa de uva depois de 20/12/2026). -->
+        <li><a href="#travessas">Travessas <span class="contador">1</span></a></li>
+        <!-- Atalho para o passo a passo de como pedir. -->
+        <li><a href="#como-pedir">Como pedir</a></li>
       </ul>
-    <!-- Fecho a seção de produtos. -->
+    </nav>
+
+    <!-- ===================== CATEGORIA: BOLOS ===================== -->
+    <!-- A seção é ligada ao seu título (titulo-bolos) para o leitor de tela anunciar "Bolos". -->
+    <section id="bolos" class="categoria" aria-labelledby="titulo-bolos">
+      <!-- Cabeçalho da categoria: título à esquerda e a informação comum a todos os bolos à direita. -->
+      <div class="categoria__cabeca">
+        <!-- Título da categoria. -->
+        <h2 id="titulo-bolos">Bolos</h2>
+        <!-- Porção que vale para todos os bolos, dita uma vez só. -->
+        <p>Todos servem de 4 a 6 pessoas.</p>
+      </div>
+
+      <!-- Lista de cartões. No computador fica em grade; no celular vira um carrossel que se arrasta para o lado. -->
+      <ul class="cartoes">
+
+        <!-- Bolo de fubá com goiabada (foto com fundo removido: uso a variação produto__foto--recorte, que mostra o bolo inteiro sobre o fundo creme) -->
+        <li class="produto">
+          <!-- Área da foto, com a etiqueta de preço por cima. -->
+          <div class="produto__foto produto__foto--recorte">
+            <!-- Foto com descrição (alt). loading lazy: o navegador só baixa a foto quando a pessoa rola perto dela. -->
+            <img src="img/fuba-goiabada.webp" alt="Bolo de fubá com cobertura de goiabada" width="654" height="900" loading="lazy">
+            <!-- Preço, numa etiqueta sobre a foto. O nbsp não deixa o "R$" separar do número. -->
+            <p class="produto__preco">R$&nbsp;24,90</p>
+          </div>
+          <!-- Textos e botão do cartão. -->
+          <div class="produto__corpo">
+            <!-- Nome do produto. -->
+            <h3>Bolo de fubá com goiabada</h3>
+            <!-- Descrição curta. -->
+            <p class="produto__desc">Bolo de fubá com cobertura de goiabada.</p>
+            <!-- Botão de pedido: abre o WhatsApp em nova aba com a mensagem "Olá! Quero pedir: Bolo de fubá com goiabada" já escrita. -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20fub%C3%A1%20com%20goiabada" target="_blank" rel="noopener noreferrer">
+              <!-- Ícone (decorativo) e texto do botão. O texto escondido completa o nome do doce para o leitor de tela. -->
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> bolo de fubá com goiabada</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Bolo de cenoura com chocolate (foto com fundo removido) -->
+        <li class="produto">
+          <!-- Foto e etiqueta de preço. -->
+          <div class="produto__foto produto__foto--recorte">
+            <!-- Foto com descrição. -->
+            <img src="img/cenoura.webp" alt="Bolo de cenoura com cobertura de chocolate" width="900" height="699" loading="lazy">
+            <!-- Preço. -->
+            <p class="produto__preco">R$&nbsp;24,90</p>
+          </div>
+          <!-- Textos e botão. -->
+          <div class="produto__corpo">
+            <!-- Nome do produto. -->
+            <h3>Bolo de cenoura com chocolate</h3>
+            <!-- Descrição curta. -->
+            <p class="produto__desc">Bolo de cenoura com cobertura de chocolate.</p>
+            <!-- Botão de pedido com a mensagem pronta para este bolo. -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20cenoura%20com%20chocolate" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> bolo de cenoura com chocolate</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Bolo de laranja (foto tirada de perto: sem a variação recorte, a foto preenche a área inteira) -->
+        <li class="produto">
+          <!-- Foto e etiqueta de preço. -->
+          <div class="produto__foto">
+            <!-- Foto com descrição. -->
+            <img src="img/laranja.webp" alt="Bolo de laranja" width="497" height="900" loading="lazy">
+            <!-- Preço. -->
+            <p class="produto__preco">R$&nbsp;24,90</p>
+          </div>
+          <!-- Textos e botão (este produto não tem descrição). -->
+          <div class="produto__corpo">
+            <!-- Nome do produto. -->
+            <h3>Bolo de laranja</h3>
+            <!-- Botão de pedido com a mensagem pronta para este bolo. -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20laranja" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> bolo de laranja</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Bolo de limão (foto tirada de perto) -->
+        <li class="produto">
+          <!-- Foto e etiqueta de preço. -->
+          <div class="produto__foto">
+            <!-- Foto com descrição. -->
+            <img src="img/limao.webp" alt="Bolo de limão" width="648" height="900" loading="lazy">
+            <!-- Preço. -->
+            <p class="produto__preco">R$&nbsp;24,90</p>
+          </div>
+          <!-- Textos e botão. -->
+          <div class="produto__corpo">
+            <!-- Nome do produto. -->
+            <h3>Bolo de limão</h3>
+            <!-- Botão de pedido com a mensagem pronta para este bolo. -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20lim%C3%A3o" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> bolo de limão</span>
+            </a>
+          </div>
+        </li>
+
+      <!-- Fecho a lista de bolos. -->
+      </ul>
+      <!-- Dica que só aparece no celular, avisando que dá para arrastar os cartões. aria-hidden porque o leitor de tela já percorre a lista inteira. -->
+      <p class="dica-arrastar" aria-hidden="true">Arraste para o lado para ver todos os bolos →</p>
+    <!-- Fecho a categoria Bolos. -->
+    </section>
+
+    <!-- ===================== CATEGORIA: TRAVESSAS =====================
+         A travessa de uva é sazonal: encomendas até 20/12/2026. Depois dessa
+         data eu apago esta seção inteira e o atalho "Travessas" da barra de
+         categorias, e ajusto o número de produtos no teste. -->
+    <section id="travessas" class="categoria" aria-labelledby="titulo-travessas">
+      <!-- Cabeçalho da categoria. -->
+      <div class="categoria__cabeca">
+        <!-- Título da categoria. -->
+        <h2 id="titulo-travessas">Travessas</h2>
+      </div>
+
+      <!-- Lista com um cartão largo (foto de um lado, informações do outro). -->
+      <ul class="cartoes cartoes--largo">
+
+        <!-- Travessa de uva -->
+        <li class="produto">
+          <!-- Foto e etiqueta de preço. -->
+          <div class="produto__foto">
+            <!-- Foto com descrição. -->
+            <img src="img/travessa-uva.webp" alt="Travessa de uva com cobertura de chocolate" width="603" height="900" loading="lazy">
+            <!-- Preço em destaque: o menor valor. -->
+            <p class="produto__preco">a partir de R$&nbsp;70,00</p>
+          </div>
+          <!-- Informações. -->
+          <div class="produto__corpo">
+            <!-- Prazo das encomendas, numa pílula laranja. -->
+            <p class="produto__aviso">Encomendas até 20/12/2026</p>
+            <!-- Nome do produto. -->
+            <h3>Travessa de uva</h3>
+            <!-- Ingredientes informados pela Jaciane. -->
+            <p class="produto__desc">Uva verde, creme e cobertura de chocolate meio amargo.</p>
+            <!-- Os dois tamanhos, cada um com porção, preço e o próprio botão de pedido. -->
+            <ul class="opcoes">
+              <!-- Tamanho de 1 litro. -->
+              <li class="opcao">
+                <!-- Tamanho e porção. -->
+                <div>
+                  <!-- Tamanho em destaque. -->
+                  <p class="opcao__nome">1 litro</p>
+                  <!-- Quantas pessoas serve. -->
+                  <p class="opcao__serve">Serve de 4 a 6 pessoas</p>
+                </div>
+                <!-- Preço deste tamanho. -->
+                <p class="opcao__preco">R$&nbsp;70,00</p>
+                <!-- Pedido com o tamanho já escrito na mensagem: "Olá! Quero pedir: Travessa de uva (1 litro)". -->
+                <a class="btn btn--destaque" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Travessa%20de%20uva%20%281%20litro%29" target="_blank" rel="noopener noreferrer">
+                  <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> travessa de uva de 1 litro</span>
+                </a>
+              </li>
+              <!-- Tamanho de 2 litros. -->
+              <li class="opcao">
+                <div>
+                  <p class="opcao__nome">2 litros</p>
+                  <p class="opcao__serve">Serve de 10 a 14 pessoas</p>
+                </div>
+                <p class="opcao__preco">R$&nbsp;140,00</p>
+                <!-- Pedido com o tamanho já escrito na mensagem: "Olá! Quero pedir: Travessa de uva (2 litros)". -->
+                <a class="btn btn--destaque" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Travessa%20de%20uva%20%282%20litros%29" target="_blank" rel="noopener noreferrer">
+                  <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> travessa de uva de 2 litros</span>
+                </a>
+              </li>
+            <!-- Fecho a lista de tamanhos. -->
+            </ul>
+          </div>
+        </li>
+
+      <!-- Fecho a lista de travessas. -->
+      </ul>
+    <!-- Fecho a categoria Travessas. -->
+    </section>
+
+    <!-- ===================== COMO PEDIR =====================
+         Três passos que descrevem o que o site já faz: o botão abre o
+         WhatsApp com a mensagem pronta e o restante do pedido é combinado
+         na conversa (regra RN02). -->
+    <section id="como-pedir" class="passos" aria-labelledby="titulo-passos">
+      <!-- Título. -->
+      <h2 id="titulo-passos">Como pedir</h2>
+      <!-- Lista numerada (ol), porque a ordem dos passos importa. O número de cada passo é desenhado pelo CSS. -->
+      <ol>
+        <!-- Passo 1. -->
+        <li><strong>Escolha o seu doce</strong> aqui no cardápio.</li>
+        <!-- Passo 2. -->
+        <li><strong>Toque em “Pedir”.</strong> O WhatsApp abre com a mensagem pronta.</li>
+        <!-- Passo 3. -->
+        <li><strong>Combine os detalhes</strong> do pedido na conversa.</li>
+      </ol>
+    <!-- Fecho o passo a passo. -->
     </section>
   <!-- Fecho o conteúdo principal. -->
   </main>

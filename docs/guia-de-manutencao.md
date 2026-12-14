@@ -6,29 +6,33 @@ Depois de cada mudança eu rodo os testes, confiro no navegador e só então fa�
 ## Antes de começar
 
 1. Abro a pasta do projeto no VS Code.
-2. Abro `public/index.html`. Os produtos ficam entre os comentários `PRODUTOS` e `RODAPÉ`.
+2. Abro `public/index.html`. O cardápio fica entre os comentários `PRODUTOS (CARDÁPIO)` e `RODAPÉ`.
+   Ele tem a barra de categorias (`<nav class="categorias">`), a categoria Bolos (`id="bolos"`), a categoria Travessas (`id="travessas"`) e o passo a passo "Como pedir".
 3. Cada produto é um bloco como este (os comentários explicam cada linha):
 
 ```html
-<!-- Bolo de laranja (a foto foi tirada de perto, então uso a variação produto__foto--cheia) -->
+<!-- Bolo de laranja (foto tirada de perto: sem a variação recorte, a foto preenche a área inteira) -->
 <li class="produto">
-  <!-- Círculo com a foto preenchendo tudo. -->
-  <div class="produto__foto produto__foto--cheia">
-    <!-- Foto com descrição; carrega só quando a pessoa chega perto. -->
+  <!-- Foto e etiqueta de preço. -->
+  <div class="produto__foto">
+    <!-- Foto com descrição. -->
     <img src="img/laranja.webp" alt="Bolo de laranja" width="497" height="900" loading="lazy">
+    <!-- Preço. -->
+    <p class="produto__preco">R$&nbsp;24,90</p>
   </div>
-  <!-- Nome do produto. -->
-  <h3>Bolo de laranja</h3>
-  <!-- Quantas pessoas serve. -->
-  <p class="produto__serve">Serve de 4 a 6 pessoas</p>
-  <!-- Preço. -->
-  <p class="produto__preco">R$&nbsp;24,90</p>
-  <!-- Botão de pedido com a mensagem pronta para este bolo. -->
-  <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20laranja" target="_blank" rel="noopener noreferrer">
-    <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir pelo WhatsApp
-  </a>
+  <!-- Textos e botão (este produto não tem descrição). -->
+  <div class="produto__corpo">
+    <!-- Nome do produto. -->
+    <h3>Bolo de laranja</h3>
+    <!-- Botão de pedido com a mensagem pronta para este bolo. -->
+    <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20laranja" target="_blank" rel="noopener noreferrer">
+      <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> bolo de laranja</span>
+    </a>
+  </div>
 </li>
 ```
+
+A porção dos bolos ("Todos servem de 4 a 6 pessoas.") fica uma vez só, no cabeçalho da categoria (`<div class="categoria__cabeca">`). Se um bolo novo servir outra quantidade, acrescento no bloco dele, logo abaixo do nome, a linha `<p class="produto__desc">Serve de X a Y pessoas.</p>`.
 
 ## Mudar um preço
 
@@ -36,14 +40,15 @@ Depois de cada mudança eu rodo os testes, confiro no navegador e só então fa�
 2. Troco o valor em `<p class="produto__preco">R$&nbsp;24,90</p>`.
    - Mantenho o `R$&nbsp;`: é um espaço que não deixa o "R$" se separar do número numa quebra de linha.
    - Uso vírgula e dois centavos, por exemplo `27,90`. O teste reprova outro formato.
-3. Se o preço aparece em mais de um lugar (como os dois tamanhos da travessa), troco nos dois.
+3. Na travessa, o preço aparece em três lugares: na etiqueta da foto (`a partir de ...`) e em cada tamanho (`<p class="opcao__preco">`). Troco em todos.
 4. Atualizo também o `<lastmod>` em `public/sitemap.xml` com a data do dia.
 
 ## Mudar um texto
 
 - Nome: dentro de `<h3>...</h3>`. Se eu mudo o nome, mudo também o `alt` da foto e o nome no link do WhatsApp (próxima seção).
 - Descrição: `<p class="produto__desc">...</p>`. Se o produto não tem descrição, apago a linha inteira.
-- Quantas pessoas serve: `<p class="produto__serve">...</p>`.
+- Quantas pessoas serve: nos bolos, no cabeçalho da categoria (veja acima); na travessa, em `<p class="opcao__serve">...</p>` de cada tamanho.
+- O texto "Pedir" do botão vem acompanhado de `<span class="so-leitor"> nome do doce</span>`, que só o leitor de tela lê. Se eu mudo o nome, mudo também esse trecho.
 
 ## Mudar o nome no link do WhatsApp
 
@@ -64,21 +69,23 @@ Copio o resultado para o `href="..."` do botão. Mantenho o `target="_blank" rel
    - Para converter, uso o squoosh.app (roda no navegador e a foto não sai do computador) ou um editor de imagens.
 2. Salvo em `public/img/` com **nome novo** (por exemplo `laranja-2.webp`). O nome novo é importante: o navegador dos clientes guarda as fotos por 7 dias e não veria a troca.
 3. No bloco do produto, troco o `src="img/..."` e os números `width` e `height` pelo tamanho real da foto nova, em pixels.
-4. Foto com fundo removido e o doce inteiro: uso `<div class="produto__foto">`.
-   Foto tirada muito de perto (o doce sai cortado na borda): uso `<div class="produto__foto produto__foto--cheia">`, que recorta em círculo.
+4. Foto com fundo removido e o doce inteiro: uso `<div class="produto__foto produto__foto--recorte">`, que mostra o doce inteiro sobre o fundo creme.
+   Foto normal ou tirada de perto: uso `<div class="produto__foto">`, que preenche a área da foto e recorta as sobras.
 5. Apago a foto antiga de `public/img/` se nenhum outro lugar a usa.
 
 ## Incluir um produto novo
 
 1. Copio um bloco inteiro, do comentário `<!-- ... -->` até o `</li>`.
-2. Colo logo abaixo de outro produto e troco: comentário, foto, `alt`, nome, descrição, "serve", preço e o nome no link do WhatsApp.
-3. Abro `tests/site.test.js`, acho `assert.equal(produtos.length, 5` e troco o 5 pelo novo total.
+2. Colo logo abaixo de outro produto da mesma categoria e troco: comentário, foto, `alt`, nome, descrição, preço, o nome no link do WhatsApp e o texto do `so-leitor`.
+3. Na barra de categorias, aumento o número da categoria em `<span class="contador">`.
+4. Abro `tests/site.test.js`, acho `assert.equal(produtos.length, 5` e troco o 5 pelo novo total.
 
 ## Tirar um produto (por exemplo, a travessa depois de 20/12/2026)
 
-1. Apago o bloco inteiro do produto (do comentário até o `</li>`).
-2. Em `tests/site.test.js`, diminuo o número em `assert.equal(produtos.length, 5`.
-3. Se o produto é sazonal e vai voltar, guardo o bloco num arquivo de texto à parte.
+1. Apago o bloco inteiro do produto (do comentário até o `</li>` do produto). No caso da travessa, que é o único produto da categoria Travessas, apago a seção inteira (`<section id="travessas">` até o `</section>`) e o atalho `<li><a href="#travessas">...</a></li>` da barra de categorias.
+2. Se a categoria continua existindo, diminuo o número dela em `<span class="contador">`.
+3. Em `tests/site.test.js`, diminuo o número em `assert.equal(produtos.length, 5`.
+4. Se o produto é sazonal e vai voltar, guardo o bloco num arquivo de texto à parte.
 
 ## Conferir e publicar
 

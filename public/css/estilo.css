@@ -47,6 +47,9 @@ body {
   background: var(--claro);
 }
 
+/* Rolagem suave quando a pessoa clica num atalho da barra de categorias. */
+html { scroll-behavior: smooth; }
+
 /* Imagens: sem espaço fantasma embaixo, nunca mais largas que a caixa, e altura proporcional. */
 /* O height: auto é importante: sem ele, a altura escrita no HTML deixaria a foto esticada. */
 img { display: block; max-width: 100%; height: auto; }
@@ -97,8 +100,10 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
   font-weight: 600;
   /* Sem sublinhado. */
   text-decoration: none;
-  /* Movimento suave quando o mouse passa por cima. */
-  transition: transform .15s;
+  /* Referência de posição para o texto só para leitor de tela (so-leitor) que fica dentro do botão: sem isso, esse texto invisível se posiciona pela página e, no carrossel do celular, cria rolagem lateral. */
+  position: relative;
+  /* Movimento e troca de cor suaves quando o mouse passa por cima. */
+  transition: transform .15s, background-color .15s, color .15s;
 }
 /* Ao passar o mouse, o botão sobe 2 px. */
 .btn:hover { transform: translateY(-2px); }
@@ -109,6 +114,8 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 .btn--destaque { background: var(--laranja-forte); color: #fff; font-size: 1.15rem; padding: 1rem 1.8rem; }
 /* Botão só com contorno marrom (pedido de cada produto). */
 .btn--contorno { border: 2px solid var(--marrom); padding: .5rem 1.1rem; font-size: .95rem; }
+/* Ao passar o mouse, o botão de contorno se enche de marrom e o texto fica claro. */
+.btn--contorno:hover { background: var(--marrom); color: var(--claro); }
 
 /* ---------- Cabeçalho ---------- */
 /* Faixa do topo com o logo à esquerda e o botão à direita. */
@@ -172,80 +179,166 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 /* Segunda foto: menor, em cima à direita. */
 .palco__b { width: 46%; right: 0; top: 6%; }
 
-/* ---------- Produtos ---------- */
-/* Seção dos produtos com fundo quase branco. */
-.produtos { background: var(--branco); padding: 4rem var(--margem); }
-/* Título da seção centralizado. */
-.produtos h2 { text-align: center; font-size: 2.6rem; margin-bottom: 2.5rem; }
+/* ---------- Produtos (cardápio "Cartões por categoria", escolhido em 14/12/2026) ---------- */
 
-/* Grade com os cartões dos produtos. */
-.grade {
-  /* Cartões lado a lado... */
-  display: flex;
-  /* ...que descem para a linha seguinte quando não cabem. */
-  flex-wrap: wrap;
-  /* A última linha fica centralizada. */
-  justify-content: center;
-  /* Espaço entre linhas (3rem) e entre colunas (2,5rem). */
-  gap: 3rem 2.5rem;
-  /* Largura máxima da grade. */
-  max-width: 1200px;
-  /* Grade centralizada. */
-  margin: auto;
-  /* Tiro o recuo padrão da lista. */
-  padding: 0;
-  /* Tiro as bolinhas da lista. */
-  list-style: none;
+/* Abertura do cardápio: título e frase centralizados, com uma linha pêssego em cima separando do destaque. */
+.cardapio { text-align: center; padding: 3rem var(--margem) 1.5rem; border-top: 1px solid var(--pessego); }
+/* Título "Nosso cardápio" grande e responsivo. */
+.cardapio h2 { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+/* Frase de apoio com espaço acima. */
+.cardapio p { margin-top: .4rem; font-size: 1.1rem; }
+
+/* Barra de categorias. */
+.categorias {
+  /* Fica presa no alto da tela quando a pessoa rola a página. */
+  position: sticky;
+  /* Encosta no topo da tela. */
+  top: 0;
+  /* Fica por cima dos cartões ao rolar (abaixo do botão flutuante, que usa 10). */
+  z-index: 5;
+  /* Fundo creme claro quase opaco, para os cartões não aparecerem por trás. */
+  background: rgba(255, 243, 227, .95);
+  /* Linha pêssego embaixo. */
+  border-bottom: 1px solid var(--pessego);
+  /* Espaço interno. */
+  padding: .7rem var(--margem);
+}
+/* Lista de atalhos em fileira centralizada; se não couber (celular), rola para o lado. */
+.categorias ul { list-style: none; padding: 0; display: flex; justify-content: center; gap: .6rem; overflow-x: auto; }
+/* Cada atalho é uma pílula com contorno marrom. */
+.categorias a {
+  /* Texto e contador lado a lado, alinhados pelo meio. */
+  display: inline-flex; align-items: center; gap: .45rem;
+  /* O texto do atalho não quebra linha. */
+  white-space: nowrap;
+  /* Espaço interno, contorno e cantos arredondados. */
+  padding: .45rem 1rem; border: 1.5px solid var(--marrom); border-radius: 999px;
+  /* Sem sublinhado, em negrito. */
+  text-decoration: none; font-weight: 600; font-size: .95rem;
+  /* Troca de cor suave ao passar o mouse. */
+  transition: background-color .15s, color .15s;
+}
+/* Ao passar o mouse, a pílula se enche de marrom e o texto fica claro. */
+.categorias a:hover { background: var(--marrom); color: var(--claro); }
+/* Contador de itens: bolinha laranja forte com o número em branco. */
+.contador {
+  /* Número centralizado dentro da bolinha. */
+  display: inline-grid; place-items: center;
+  /* Tamanho da bolinha (cresce se o número tiver dois dígitos). */
+  min-width: 1.4rem; height: 1.4rem;
+  /* Redonda, laranja forte, número branco e pequeno. */
+  border-radius: 999px; background: var(--laranja-forte); color: #fff; font-size: .75rem;
 }
 
-/* Cartão de cada produto: até 300 px de largura, texto centralizado. */
-.produto { width: min(300px, 100%); text-align: center; }
-
-/* Moldura redonda da foto do produto. */
-.produto__foto {
-  /* Grade de uma célula só, para centralizar a foto. */
-  display: grid;
-  /* Foto centralizada nas duas direções. */
-  place-items: center;
-  /* Sempre quadrada. */
-  aspect-ratio: 1;
-  /* Espaço abaixo da foto. */
-  margin-bottom: 1rem;
-  /* Folga entre a foto e a borda do círculo. */
-  padding: 8%;
-  /* Formato de círculo. */
-  border-radius: 50%;
-  /* O que passar do círculo fica escondido. */
-  overflow: hidden;
-  /* Fundo creme. */
-  background: var(--creme);
+/* Cada categoria (Bolos, Travessas). */
+.categoria {
+  /* Largura máxima e centralização. */
+  max-width: 1200px; margin: auto;
+  /* Espaço interno. */
+  padding: 2.5rem var(--margem) 1rem;
+  /* Ao clicar no atalho, a seção para um pouco abaixo da barra presa, sem ficar escondida atrás dela. */
+  scroll-margin-top: 4rem;
 }
-/* Foto dentro da moldura. */
-.produto__foto img {
-  /* Nunca mais alta que a moldura. */
-  max-height: 100%;
-  /* Largura proporcional à altura. */
-  width: auto;
-  /* A foto inteira aparece, sem cortes. */
-  object-fit: contain;
-  /* Sombra que segue o recorte do doce. */
-  filter: drop-shadow(0 10px 10px var(--sombra));
-}
-/* Fotos tiradas de perto (laranja, limão e travessa): preenchem o círculo inteiro. */
-.produto__foto--cheia { padding: 0; border: 8px solid var(--creme); }
-/* A foto ocupa todo o círculo, cortando as sobras, sem sombra. */
-.produto__foto--cheia img { width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none; }
+/* Cabeçalho da categoria: título à esquerda e a nota à direita, na mesma linha de base. */
+.categoria__cabeca { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.4rem; }
+/* Título da categoria. */
+.categoria__cabeca h2 { font-size: 2.4rem; }
+/* Nota da categoria em itálico. */
+.categoria__cabeca p { font-style: italic; }
 
+/* Grade de cartões: colunas de no mínimo 230 px que se ajustam ao espaço (4 por linha no computador). */
+.cartoes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+
+/* Cartão de cada produto. */
+.produto {
+  /* Foto em cima e corpo embaixo. */
+  display: flex; flex-direction: column;
+  /* Fundo quase branco, cantos arredondados; o overflow corta a foto nos cantos. */
+  background: var(--branco); border-radius: 18px; overflow: hidden;
+  /* Sombra suave. */
+  box-shadow: 0 8px 22px var(--sombra);
+  /* Movimento suave ao passar o mouse. */
+  transition: transform .2s, box-shadow .2s;
+}
+/* Ao passar o mouse, o cartão sobe um pouco e a sombra aumenta. */
+.produto:hover { transform: translateY(-4px); box-shadow: 0 14px 28px var(--sombra); }
+
+/* Área da foto: proporção 4 por 3, fundo creme; position relative para a foto e a etiqueta se posicionarem dentro dela. */
+.produto__foto { position: relative; aspect-ratio: 4 / 3; background: var(--creme); }
+/* Foto padrão (tirada de perto): cobre a área inteira, cortando as sobras. Uso position absolute para a altura real da foto não esticar o cartão. */
+.produto__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Foto com fundo removido: o bolo aparece inteiro, com folga em volta e sombra que segue o recorte. */
+.produto__foto--recorte img { object-fit: contain; padding: 8%; filter: drop-shadow(0 10px 10px var(--sombra)); }
+
+/* Etiqueta de preço no canto de baixo à esquerda da foto. */
+.produto__preco {
+  /* Posição sobre a foto. */
+  position: absolute; left: .8rem; bottom: .8rem;
+  /* Pílula marrom com texto claro (contraste alto sobre qualquer foto). */
+  padding: .3rem .8rem; border-radius: 999px; background: var(--marrom); color: var(--claro);
+  /* Negrito. */
+  font-weight: 600;
+}
+
+/* Corpo do cartão: cresce para que os botões fiquem alinhados na base de todos os cartões da linha. */
+.produto__corpo { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; padding: 1rem 1.2rem 1.3rem; }
 /* Nome do produto. */
-.produto h3 { font-size: 1.6rem; }
-/* Descrição do produto, um pouco menor. */
+.produto h3 { font-size: 1.45rem; }
+/* Descrição curta. */
 .produto__desc { font-size: .95rem; }
-/* "Serve de X a Y pessoas", em itálico. */
-.produto__serve { font-size: .95rem; font-style: italic; }
-/* Preço: maior, em negrito e no laranja forte. */
-.produto__preco { margin: .3rem 0 .8rem; font-size: 1.2rem; font-weight: 600; color: var(--laranja-forte); }
-/* Aviso (por exemplo, prazo de encomenda) em negrito. */
-.produto__aviso { font-weight: 600; }
+/* Empurra o botão de pedido para o fim do cartão. */
+.produto__corpo > .btn { margin-top: auto; }
+/* Aviso de prazo (travessa): pílula laranja forte com texto branco. */
+.produto__aviso { padding: .2rem .8rem; border-radius: 999px; background: var(--laranja-forte); color: #fff; font-size: .85rem; font-weight: 600; }
+
+/* Dica de arrastar: escondida no computador (só aparece no celular). */
+.dica-arrastar { display: none; }
+
+/* Cartão largo (travessa): uma coluna só na grade... */
+.cartoes--largo { grid-template-columns: 1fr; }
+/* ...e, dentro do cartão, foto à esquerda (2 partes) e informações à direita (3 partes). */
+.cartoes--largo .produto { display: grid; grid-template-columns: 2fr 3fr; }
+/* A foto acompanha a altura das informações, com no mínimo 320 px. */
+.cartoes--largo .produto__foto { aspect-ratio: auto; min-height: 320px; }
+/* Mais espaço interno e conteúdo centralizado na vertical. */
+.cartoes--largo .produto__corpo { padding: 1.8rem; gap: .7rem; justify-content: center; }
+/* Nome da travessa um pouco maior. */
+.cartoes--largo h3 { font-size: 2rem; }
+/* Ingredientes em itálico. */
+.cartoes--largo .produto__desc { font-size: 1.05rem; font-style: italic; }
+
+/* Lista dos tamanhos da travessa, ocupando a largura do corpo. */
+.opcoes { list-style: none; padding: 0; display: grid; gap: .8rem; width: 100%; margin-top: .4rem; }
+/* Cada tamanho numa faixa creme: tamanho e porção, preço e botão na mesma linha. */
+.opcao { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; padding: .9rem 1.1rem; border-radius: 14px; background: var(--claro); }
+/* Nome do tamanho em Lobster. */
+.opcao__nome { font-family: Lobster, cursive; font-size: 1.45rem; line-height: 1.2; }
+/* Porção do tamanho. */
+.opcao__serve { font-size: .95rem; }
+/* Preço do tamanho em laranja forte, sem quebrar linha. */
+.opcao__preco { font-weight: 600; font-size: 1.2rem; color: var(--laranja-forte); white-space: nowrap; }
+/* Botão de pedido do tamanho: menor que o botão de destaque padrão. */
+.opcao .btn { font-size: 1rem; padding: .7rem 1.2rem; }
+
+/* Passo a passo "Como pedir": bloco centralizado. */
+.passos { max-width: 1200px; margin: 2.5rem auto 4rem; padding: 0 var(--margem); text-align: center; scroll-margin-top: 4rem; }
+/* Título do passo a passo. */
+.passos h2 { font-size: 2.2rem; margin-bottom: 1.6rem; }
+/* Três passos lado a lado (empilham no celular); o contador "passo" numera cada um. */
+.passos ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem 1.2rem; counter-reset: passo; }
+/* Cada passo num cartão com borda tracejada pêssego; position relative para o número ficar na borda. */
+.passos li { counter-increment: passo; position: relative; padding: 2.2rem 1.2rem 1.3rem; border: 2px dashed var(--pessego); border-radius: 16px; }
+/* Número do passo: círculo laranja forte encostado no meio da borda de cima. */
+.passos li::before {
+  /* O conteúdo é o número do contador. */
+  content: counter(passo);
+  /* Posição: centralizado em cima, metade para fora da borda. */
+  position: absolute; top: -1.2rem; left: 50%; transform: translateX(-50%);
+  /* Círculo de 2,4rem com o número centralizado. */
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  /* Laranja forte com número branco em Lobster. */
+  background: var(--laranja-forte); color: #fff; font-family: Lobster, cursive; font-size: 1.3rem;
+}
 
 /* ---------- Rodapé ---------- */
 /* Fundo marrom, texto claro, tudo centralizado. */
@@ -281,6 +374,27 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
   .destaque { grid-template-columns: 1fr; text-align: center; }
   /* Frase de apoio centralizada. */
   .destaque p { margin-inline: auto; }
+
+  /* Barra de categorias: atalhos começam da esquerda, para rolar para o lado se não couberem. */
+  .categorias ul { justify-content: flex-start; }
+  /* Bolos em carrossel: os cartões ficam numa fileira que rola para o lado e "encaixa" em cada cartão (scroll-snap). */
+  .cartoes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem .2rem 1rem; }
+  /* Cada cartão ocupa 78% da tela, deixando o próximo aparecer na beirada (convida a arrastar). */
+  .produto { flex: 0 0 78%; scroll-snap-align: start; }
+  /* Dica de arrastar visível no celular, pequena e em itálico. */
+  .dica-arrastar { display: block; text-align: center; font-size: .85rem; font-style: italic; }
+  /* Travessa: sem carrossel; o cartão ocupa a largura toda. */
+  .cartoes--largo { display: grid; }
+  /* Dentro do cartão da travessa: foto em cima e informações embaixo. */
+  .cartoes--largo .produto { grid-template-columns: 1fr; }
+  /* Foto da travessa mais baixa no celular. */
+  .cartoes--largo .produto__foto { min-height: 240px; }
+  /* Menos espaço interno no corpo da travessa. */
+  .cartoes--largo .produto__corpo { padding: 1.2rem; }
+  /* Tamanho: nome e preço na primeira linha; botão embaixo, ocupando a largura. */
+  .opcao { grid-template-columns: 1fr auto; }
+  /* O botão ocupa as duas colunas, com o texto centralizado. */
+  .opcao .btn { grid-column: 1 / -1; justify-content: center; }
 
   /* Espaço extra embaixo para o botão flutuante não cobrir o fim do rodapé. */
   .rodape { padding-bottom: 88px; }
@@ -329,5 +443,7 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 
 /* Para quem pediu "reduzir movimento" no sistema, eu desligo animações e transições. */
 @media (prefers-reduced-motion: reduce) {
+  /* Quem pediu ao sistema menos movimento também não tem rolagem suave. */
+  html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
