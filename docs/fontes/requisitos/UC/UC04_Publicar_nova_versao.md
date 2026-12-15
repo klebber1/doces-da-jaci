@@ -57,7 +57,7 @@ rotulo: UC04
 | Telas | Painel do Render (Events), VS Code |
 | Frequência de uso | A cada mudança |
 | Observações | Commit, push e publicação são feitos só por mim. |
-| Testes | Os 22 testes rodam no build do Render |
+| Testes | Os 21 testes rodam no build do Render |
 
 ## Histórico
 

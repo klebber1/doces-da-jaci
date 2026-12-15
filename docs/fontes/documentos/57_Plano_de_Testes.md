@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.4 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
+| Versão / Situação | 1.5 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -42,12 +42,12 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 
 | Nível (ISTQB) | O que é no meu site | Ferramenta | Situação |
 |---|---|---|---|
-| Componente | Cada arquivo conferido isoladamente: HTML, CSS, `render.yaml`, `robots.txt`, `sitemap.xml` | `node --test` (22 testes) | Situação atual |
+| Componente | Cada arquivo conferido isoladamente: HTML, CSS, `render.yaml`, `robots.txt`, `sitemap.xml` | `node --test` (21 testes) | Situação atual |
 | Sistema | O site inteiro aberto num navegador, com os mesmos cabeçalhos do Render | Chromium pelo Playwright, com `npm start` | Situação atual (manual, com roteiro) |
 | Integração de sistemas | O link abre o WhatsApp; a prévia do link aparece; o domínio aponta para o Render | Aparelho de verdade e ferramentas externas | Situação atual (manual) |
 | Aceitação | A confeitaria confere textos, preços e fotos num celular | Roteiro da seção 8 | Proposta |
 
-**Regressão:** os 22 testes rodam sozinhos a cada push, no build do Render. Se um falhar, o Render não publica e o site antigo continua no ar (RNF005).
+**Regressão:** os 21 testes rodam sozinhos a cada push, no build do Render. Se um falhar, o Render não publica e o site antigo continua no ar (RNF005).
 **Confirmação:** depois de cada correção, eu rodo de novo o teste que tinha falhado e confiro no navegador o ponto corrigido.
 
 ## 5. Testes automáticos (componente e regressão)
@@ -70,9 +70,8 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT14 | nenhum segredo nem `.env` no projeto publicado | RNF009 |
 | CT15 | imagens mantêm a proporção (`height: auto`) | RNF007 |
 | CT16 | tema claro: `color-scheme: only light` nas duas páginas e no `:root` do CSS | RNF007 |
-| CT17 | carrossel das travessas: três imagens, animação de deslizar e parada para reduzir movimento | RF001, RNF008 |
 
-Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 22.
+Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 21.
 
 ## 6. Testes de segurança
 
@@ -113,7 +112,7 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 ## 9. Critérios de entrada e de saída
 
 - **Entrada:** a mudança está comentada em primeira pessoa (DOC-55) e o histórico do `README.md` está atualizado.
-- **Saída, antes do commit:** 22 de 22 testes automáticos aprovados e CF01 a CF05 conferidos no servidor local.
+- **Saída, antes do commit:** 21 de 21 testes automáticos aprovados e CF01 a CF05 conferidos no servidor local.
 - **Saída, depois da publicação:** CS01 sem nenhum item reprovado, sempre que o `render.yaml` mudar.
 - **Defeito encontrado:** eu corrijo, faço o teste de confirmação e registro no histórico do `README.md`.
 
@@ -130,6 +129,7 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 15/12/2026 | CF09: Chromium com escurecimento forçado (`forceDarkModeEnabled`), 390 px | Arquivo local, antes e depois da Revisão 11 | Antes: fundo marrom escuro. Depois: fundo creme. Aprovado |
 | 15/12/2026 | CT01 a CT17 (22 testes), Revisão 13 | Local | 22 aprovados, 0 falhas |
 | 15/12/2026 | Carrossel no Chromium (1280 px e 390 px) e com `reducedMotion: reduce` | Servidor local, com os cabeçalhos do `render.yaml` | Imagens deslizam a cada 1 segundo; com "reduzir movimento", fica parado na foto da uva. Aprovado |
+| 15/12/2026 | CT01 a CT16 (21 testes), Revisão 14 (carrossel retirado) | Local | 21 aprovados, 0 falhas |
 | __/__/____ | CS01 depois de publicar a Revisão 06 |  |  |
 
 ## Histórico de revisões
@@ -141,3 +141,4 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 1.2 | 15/12/2026 | Kleber Franzotti das Neves | CT16 e CF09 (site sempre claro, Revisão 11); total de 21 testes |
 | 1.3 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |
 | 1.4 | 15/12/2026 | Kleber Franzotti das Neves | CT17 (carrossel das encomendas de Natal, Revisão 13); total de 22 testes |
+| 1.5 | 15/12/2026 | Kleber Franzotti das Neves | CT17 retirado com o carrossel (Revisão 14); total de 21 testes |

@@ -9,7 +9,7 @@ rotulo: UC01
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC01 – Consultar doces |
-| Versão / Situação | 1.4 / Implementado (carrossel das encomendas de Natal, Revisão 13, 15/12/2026) |
+| Versão / Situação | 1.5 / Implementado (carrossel retirado, Revisão 14, 15/12/2026) |
 | Ator principal | Cliente (visitante) |
 | Atores secundários | Nenhum |
 | Requisitos funcionais | RF001, RF004, RF005, RF006 |
@@ -29,7 +29,7 @@ rotulo: UC01
 1. O cliente abre a página inicial.
 2. O site mostra o topo (logo e botão do WhatsApp) e o destaque com a frase e as fotos.
 3. O cliente rola até "Nosso cardápio" ou toca numa categoria da barra de categorias (Bolos, Travessas ou Como pedir).
-4. O site mostra os 5 cartões com foto, nome, porção e preço, agrupados em Bolos e Travessas; o cartão das encomendas de Natal mostra o prazo, os três sabores e os dois tamanhos, com as imagens dos três sabores deslizando a cada 1 segundo.
+4. O site mostra os 5 cartões com foto, nome, porção e preço, agrupados em Bolos e Travessas; o cartão das encomendas de Natal mostra o prazo, os três sabores e os dois tamanhos.
 5. O cliente decide pedir (UC02) ou sai do site.
 
 ## Fluxos alternativos
@@ -57,7 +57,7 @@ rotulo: UC01
 | Telas | Página inicial, página 404 |
 | Frequência de uso | Alta (porta de entrada do site) |
 | Observações | Os dados vêm direto do `public/index.html`; não há banco. |
-| Testes | `tests/site.test.js` (22 testes) |
+| Testes | `tests/site.test.js` (21 testes) |
 
 ## Histórico
 
@@ -70,6 +70,7 @@ rotulo: UC01
 | Mudança: cardápio por categorias (versão 1.2 da ficha, Revisão 09) | 14/12/2026 | Kleber Franzotti das Neves | Barra de categorias e carrossel no celular |
 | Mudança (versão 1.3 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal na categoria Travessas |
 | Mudança (versão 1.4 da ficha, Revisão 13) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel das encomendas de Natal |
+| Mudança (versão 1.5 da ficha, Revisão 14) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel retirado |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

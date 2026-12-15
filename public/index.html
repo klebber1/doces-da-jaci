@@ -317,17 +317,12 @@
       <!-- Lista com um cartão largo (foto de um lado, informações do outro). -->
       <ul class="cartoes cartoes--largo">
 
-        <!-- Encomendas de Natal: carrossel com as três imagens (uva é foto real; morango e limão são ilustrações). -->
+        <!-- Encomendas de Natal (a foto é a da travessa de uva, a única que existe por enquanto) -->
         <li class="produto">
-          <!-- Foto e etiqueta de preço. A classe "carrossel" faz as três imagens se alternarem a cada 1 segundo, só com CSS
-               (o site não usa JavaScript, por causa da política de segurança). -->
-          <div class="produto__foto carrossel">
-            <!-- Primeira imagem: foto real da travessa de uva. É a única que fica visível para quem pediu ao sistema "reduzir movimento". -->
-            <img class="carrossel__foto" src="img/travessa-uva.webp" alt="Travessa de uva com cobertura de chocolate" width="603" height="900" loading="lazy">
-            <!-- Segunda imagem: ilustração da travessa de morango (a foto real ainda não existe). -->
-            <img class="carrossel__foto" src="img/travessa-morango.webp" alt="Ilustração da travessa de morango com cobertura de chocolate" width="603" height="900" loading="lazy">
-            <!-- Terceira imagem: ilustração da torta de limão com rodelas e raspas de limão (a foto real ainda não existe). -->
-            <img class="carrossel__foto" src="img/torta-limao.webp" alt="Ilustração da torta de limão com rodelas e raspas de limão" width="603" height="900" loading="lazy">
+          <!-- Foto e etiqueta de preço. -->
+          <div class="produto__foto">
+            <!-- Foto com descrição. -->
+            <img src="img/travessa-uva.webp" alt="Travessa de uva com cobertura de chocolate" width="603" height="900" loading="lazy">
             <!-- Preço em destaque: o menor valor. -->
             <p class="produto__preco">a partir de R$&nbsp;70,00</p>
           </div>

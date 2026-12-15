@@ -72,15 +72,7 @@ Copio o resultado para o `href="..."` do botão. Mantenho o `target="_blank" rel
 4. Foto com fundo removido e o doce inteiro: uso `<div class="produto__foto produto__foto--recorte">`, que mostra o doce inteiro sobre o fundo creme.
    Foto normal ou tirada de perto: uso `<div class="produto__foto">`, que preenche a área da foto e recorta as sobras.
 5. Apago a foto antiga de `public/img/` se nenhum outro lugar a usa.
-
-## Trocar as imagens do carrossel das encomendas de Natal
-
-O cartão das encomendas de Natal (`<div class="produto__foto carrossel">`) tem três imagens com a classe `carrossel__foto`, que deslizam para o lado a cada 1 segundo, só com CSS.
-
-1. Para trocar uma ilustração pela foto real, sigo os passos de "Trocar ou incluir uma foto" acima e mudo só o `src`, o `width`, o `height` e o `alt` daquela imagem. Tiro a palavra "Ilustração" do `alt` quando a imagem passar a ser uma foto real.
-2. A primeira imagem é a que fica parada para quem pediu "reduzir movimento"; por isso ela deve ser sempre uma foto real.
-3. O tempo está no `estilo.css`, no bloco "CARROSSEL DAS TRAVESSAS": `animation: carrossel 3s` (ciclo inteiro) e `animation-delay` de 1s e 2s (uma imagem a cada segundo). Se eu mudar o número de imagens, ajusto os três valores e as porcentagens do `@keyframes carrossel`, e atualizo o teste CT17.
-4. No celular, o enquadramento fica em `object-position: 50% 32%`, para mostrar a parte de cima da travessa, onde ficam as frutas.
+6. No celular, a foto do cartão largo (encomendas de Natal) usa `object-position: 50% 32%` no `estilo.css`, para mostrar a parte de cima da travessa. Se a foto nova tiver o destaque em outra altura, ajusto esse valor.
 
 ## Incluir um produto novo
 
