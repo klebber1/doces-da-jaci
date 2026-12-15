@@ -246,3 +246,22 @@ test('tema claro: color-scheme "only light" nas páginas e no :root do CSS', () 
   // No estilo.css, o bloco :root precisa ter color-scheme: only light.
   assert.match(ler('css/estilo.css'), /:root \{[^}]*color-scheme: only light;/);
 });
+
+// Carrossel das encomendas de Natal (Revisão 13): três imagens que deslizam a cada 1 segundo, só com CSS.
+// Eu confiro que as três imagens continuam no cartão e que o CSS mantém a animação e a parada para "reduzir movimento".
+test('carrossel das travessas: três imagens, animação de deslizar e parada para reduzir movimento', () => {
+  // Leio a página e o estilo.
+  const html = ler('index.html');
+  const css = ler('css/estilo.css');
+  // O cartão precisa ter a classe "carrossel".
+  assert.match(html, /class="produto__foto carrossel"/);
+  // Conto as imagens do carrossel: precisam ser exatamente três (uva, morango e limão).
+  const fotos = [...html.matchAll(/<img class="carrossel__foto" src="img\/([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(fotos, ['travessa-uva.webp', 'travessa-morango.webp', 'torta-limao.webp']);
+  // A animação "carrossel" precisa existir e mover a imagem para o lado (translateX).
+  assert.match(css, /@keyframes carrossel \{[^@]*translateX\(-100%\)/);
+  // Cada imagem dura 3 segundos no ciclo (1 segundo de cada imagem, três imagens).
+  assert.match(css, /animation: carrossel 3s/);
+  // Para quem pede "reduzir movimento", todas as animações continuam desligadas.
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^@]*animation: none !important;/);
+});

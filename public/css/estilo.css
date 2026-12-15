@@ -404,6 +404,9 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
   .cartoes--largo .produto { grid-template-columns: 1fr; }
   /* Foto da travessa mais baixa no celular. */
   .cartoes--largo .produto__foto { min-height: 240px; }
+  /* Na área baixa do celular, a foto é cortada; eu subo o enquadramento (32% a partir do topo)
+     para as frutas do carrossel, que ficam na parte de cima da travessa, continuarem visíveis. */
+  .carrossel .carrossel__foto { object-position: 50% 32%; }
   /* Menos espaço interno no corpo da travessa. */
   .cartoes--largo .produto__corpo { padding: 1.2rem; }
   /* Tamanho: nome e preço na primeira linha; botão embaixo, ocupando a largura. */
@@ -455,6 +458,43 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 .erro h1 { font-size: 2.6rem; margin-bottom: .5rem; }
 /* Espaço entre o texto e o botão. */
 .erro p { margin-bottom: 1.5rem; }
+
+/* ===================== CARROSSEL DAS TRAVESSAS (só CSS) =====================
+   As três imagens ficam na mesma área (todas com position absolute, herdado de
+   .produto__foto img). Cada imagem entra deslizando pela direita, fica parada
+   e sai deslizando pela esquerda, enquanto a próxima entra pela direita no
+   mesmo instante. O efeito é o da imagem inteira sendo arrastada para o lado
+   e trocada por outra. O ciclo completo dura 3 segundos (1 segundo por imagem),
+   e cada imagem começa 1 segundo depois da anterior. */
+/* Corto o que estiver fora da área da foto, para a imagem que entra e a que sai
+   não aparecerem por cima do texto do cartão. */
+.carrossel { overflow: hidden; }
+/* Por padrão as imagens ficam fora da área, à direita; quem as traz é a animação. */
+.carrossel .carrossel__foto { transform: translateX(100%); animation: carrossel 3s ease-in-out infinite; }
+/* A primeira imagem fica no lugar por padrão. Isso importa quando a animação é
+   desligada (reduzir movimento): aí só a foto real da uva aparece, parada. */
+.carrossel .carrossel__foto:first-of-type { transform: translateX(0); }
+/* A segunda imagem começa a animação 1 segundo depois da primeira. */
+.carrossel .carrossel__foto:nth-of-type(2) { animation-delay: 1s; }
+/* A terceira imagem começa 2 segundos depois da primeira. */
+.carrossel .carrossel__foto:nth-of-type(3) { animation-delay: 2s; }
+/* A etiqueta de preço fica sempre por cima das imagens. */
+.carrossel .produto__preco { z-index: 1; }
+/* Com o mouse em cima, o carrossel para, para o cliente olhar a imagem com calma. */
+.carrossel:hover .carrossel__foto { animation-play-state: paused; }
+/* Ciclo de 3 s de cada imagem:
+   0% a 10% (0,3 s)       : entra deslizando da direita até o centro;
+   10% a 33,33% (até 1 s) : fica parada no centro;
+   33,33% a 43,33%        : sai deslizando para a esquerda (a próxima entra junto);
+   43,34%                 : volta, já invisível, para a direita, e espera a vez. */
+@keyframes carrossel {
+  0% { transform: translateX(100%); }
+  10% { transform: translateX(0); }
+  33.33% { transform: translateX(0); }
+  43.33% { transform: translateX(-100%); }
+  43.34% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
 
 /* Para quem pediu "reduzir movimento" no sistema, eu desligo animações e transições. */
 @media (prefers-reduced-motion: reduce) {

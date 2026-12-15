@@ -32,7 +32,7 @@
 - Repositório: **GitHub `klebber1/doces-da-jaci`**, branch `main`.
 - Hospedagem: **Render, site estático** (`render.yaml`). No ar desde 06/12/2026 em **https://doces-da-jaci.onrender.com**. Deploy automático a cada push na `main`.
 - Domínio: **docesdajaci.com.br**, registrado na **Hostinger** e ligado ao Render; no ar desde 06/12/2026 (README, seção 5).
-- Testes: `npm test` (21 testes, `tests/site.test.js`). O Render roda os testes no build e não publica se algum falhar.
+- Testes: `npm test` (22 testes, `tests/site.test.js`). O Render roda os testes no build e não publica se algum falhar.
 - Documentação Volere, diagramas e PDFs: `docs/fontes/`, `docs/diagramas/`, `docs/pdf/`; gerador em `ferramentas/documentacao/` (README, seção 10).
 - Base reaproveitada: base de conhecimento do Spin Educação (regras de trabalho, checklists, cabeçalhos de segurança, fontes locais, `.gitattributes`, formato de entrega, modelo de documentos). O código Node/Express do Spin **não** foi usado: este site não precisa de servidor.
 
@@ -48,7 +48,7 @@
   - Bolo de cenoura com cobertura de chocolate: R$ 24,90, serve de 4 a 6 pessoas.
   - Bolo de laranja: R$ 24,90, serve de 4 a 6 pessoas.
   - Bolo de limão: R$ 24,90, serve de 4 a 6 pessoas.
-  - Encomendas de Natal (desde a Revisão 12, 15/12/2026): Travessa de Uva, Travessa de Morango e Torta de Limão, nos tamanhos 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). **Encomendas só até 20/12/2026.** Só existe foto da travessa de uva.
+  - Encomendas de Natal (desde a Revisão 12, 15/12/2026): Travessa de Uva, Travessa de Morango e Torta de Limão, nos tamanhos 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). **Encomendas só até 20/12/2026.** Só existe foto da travessa de uva; desde a Revisão 13 (15/12/2026), o cartão mostra um carrossel com essa foto e as ilustrações da travessa de morango e da torta de limão, que eu troco pelas fotos reais quando existirem.
 - Cada botão de pedido abre o WhatsApp em nova aba com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;". Nas encomendas de Natal, a mensagem é "Olá! Quero encomendar para o Natal, tamanho &lt;1 L ou 2 L&gt;. Sabor: " (o cliente completa o sabor).
 - Fontes servidas pelo próprio site (sem Google Fonts), para não enviar dados de visitantes a terceiros e permitir uma CSP rígida.
 - Fotos: originais tiradas pela confeitaria, fundo removido digitalmente (modelos `u2net` e `birefnet-general` da biblioteca `rembg`). As fotos de laranja, limão e travessa foram tiradas muito de perto e aparecem recortadas em círculo.
@@ -76,7 +76,7 @@
 
 ## 7. Próximos passos
 
-1. Em 15/12/2026 enviei a versão 1.2.3 (Revisão 12): encomendas de Natal na categoria Travessas. Antes, também em 15/12/2026, a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
+1. Em 15/12/2026 enviei a versão 1.2.4 (Revisão 13): carrossel com deslizamento a cada 1 segundo no cartão das encomendas de Natal. Antes, a versão 1.2.3 (Revisão 12): encomendas de Natal na categoria Travessas. Antes, também em 15/12/2026, a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
 2. Rodo o MDN HTTP Observatory de novo, para confirmar o `default-src 'none'` no ar.
 3. Eu confiro o redirecionamento do www e o certificado (Qualys SSL Labs).
 4. Eu confiro a prévia do link no WhatsApp.
@@ -96,3 +96,4 @@
 - 14/12/2026, Revisão 10: `entregas/2026-12-14-rev10-publicacao-rev06-a-rev08/` (Revisões 06 a 08 publicadas sobre a 09, sem mudar o layout).
 - 15/12/2026, Revisão 11: `entregas/2026-12-15-rev11-tema-claro/` (site sempre claro, `color-scheme: only light`, sem mudar o layout).
 - 15/12/2026, Revisão 12: `entregas/2026-12-15-rev12-encomendas-de-natal/` (encomendas de Natal na categoria Travessas).
+- 15/12/2026, Revisão 13: `entregas/2026-12-15-rev13-carrossel-das-travessas/` (carrossel das encomendas de Natal).

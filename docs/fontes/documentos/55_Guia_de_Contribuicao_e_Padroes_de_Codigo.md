@@ -45,7 +45,7 @@ Eu reuni aqui as regras que sigo para alterar o código, as páginas e a documen
 | Pasta / arquivo | Conteúdo |
 |---|---|
 | `public/` | Tudo o que vai para a internet: páginas, CSS, fontes e imagens |
-| `tests/site.test.js` | Os 21 testes automáticos |
+| `tests/site.test.js` | Os 22 testes automáticos |
 | `scripts/` | Servidor local e leitor dos cabeçalhos |
 | `render.yaml` | Build, publicação e cabeçalhos do Render |
 | `docs/` | Guias, fontes da documentação (`fontes/`), diagramas, PDFs e prévias |

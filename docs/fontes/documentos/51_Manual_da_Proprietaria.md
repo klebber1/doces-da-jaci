@@ -9,7 +9,7 @@ rotulo: DOC-51
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-51 – Manual da Proprietária |
-| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
+| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -20,6 +20,7 @@ rotulo: DOC-51
 ## 1. O que o site faz
 
 - Mostra os doces, com foto, quantas pessoas cada um serve e o preço.
+- No cartão das encomendas de Natal, as imagens da travessa de uva, da travessa de morango e da torta de limão passam sozinhas, uma por segundo. A da uva é foto real; as de morango e limão são ilustrações. Quando você tiver as fotos de verdade, me mande que eu troco.
 - Cada doce tem o botão **"Pedir pelo WhatsApp"**. Quando o cliente toca nele, o WhatsApp abre já com a mensagem **"Olá! Quero pedir:"** e o nome do doce. Assim você já sabe o que a pessoa quer.
 - Os outros botões (no topo, no meio, no rodapé e o botão redondo no celular) abrem uma conversa com o número (19) 99945-7219, sem mensagem pronta.
 - Aparece no Google e, quando alguém compartilha o endereço no WhatsApp, mostra uma prévia com o logo.
@@ -79,3 +80,4 @@ Eu faço a mudança, confiro antes de publicar e aviso quando estiver no ar. O p
 | 1.0 | 07/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 07 do projeto) |
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
 | 1.2 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |
+| 1.3 | 15/12/2026 | Kleber Franzotti das Neves | Carrossel das encomendas de Natal, com ilustrações até existirem as fotos reais (Revisão 13) |
