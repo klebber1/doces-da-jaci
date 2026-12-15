@@ -9,6 +9,11 @@
 
 /* :root guarda as variáveis que eu reaproveito no arquivo inteiro. */
 :root {
+  /* Esquema de cores: o site só tem a versão clara. O "only" proíbe o navegador
+     de aplicar o modo escuro automático (por exemplo, o do Chrome no Android),
+     que deixava o fundo marrom escuro. As páginas HTML têm a mesma declaração
+     numa <meta name="color-scheme">, que vale antes de este arquivo carregar. */
+  color-scheme: only light;
   /* Creme do logo: fundo das fotos e do selo. */
   --creme: #F8D7AE;
   /* Creme claro: fundo da página. */

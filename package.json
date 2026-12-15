@@ -1,6 +1,6 @@
 {
   "name": "doces-da-jaci",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "description": "Site vitrine da Doces da Jaci (estático, pedidos pelo WhatsApp)",
   "scripts": {

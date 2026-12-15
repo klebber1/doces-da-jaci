@@ -99,3 +99,4 @@ Copio o resultado para o `href="..."` do botão. Mantenho o `target="_blank" rel
 
 No topo de `public/css/estilo.css`, no bloco `:root`, troco o código da cor (por exemplo `--marrom: #5B3A29;`).
 Cuido do contraste: texto branco sobre a cor, ou a cor sobre o fundo creme, precisa de no mínimo 4,5:1. Confiro em https://webaim.org/resources/contrastchecker/.
+Não apago a linha `color-scheme: only light;` do `:root`, nem a `<meta name="color-scheme" content="only light">` das páginas: são elas que impedem o navegador do celular de escurecer o site sozinho (há um teste que confere isso).

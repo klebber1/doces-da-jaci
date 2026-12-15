@@ -32,7 +32,7 @@
 - Repositório: **GitHub `klebber1/doces-da-jaci`**, branch `main`.
 - Hospedagem: **Render, site estático** (`render.yaml`). No ar desde 06/12/2026 em **https://doces-da-jaci.onrender.com**. Deploy automático a cada push na `main`.
 - Domínio: **docesdajaci.com.br**, registrado na **Hostinger** e ligado ao Render; no ar desde 06/12/2026 (README, seção 5).
-- Testes: `npm test` (20 testes, `tests/site.test.js`). O Render roda os testes no build e não publica se algum falhar.
+- Testes: `npm test` (21 testes, `tests/site.test.js`). O Render roda os testes no build e não publica se algum falhar.
 - Documentação Volere, diagramas e PDFs: `docs/fontes/`, `docs/diagramas/`, `docs/pdf/`; gerador em `ferramentas/documentacao/` (README, seção 10).
 - Base reaproveitada: base de conhecimento do Spin Educação (regras de trabalho, checklists, cabeçalhos de segurança, fontes locais, `.gitattributes`, formato de entrega, modelo de documentos). O código Node/Express do Spin **não** foi usado: este site não precisa de servidor.
 
@@ -76,7 +76,7 @@
 
 ## 7. Próximos passos
 
-1. Em 14/12/2026 está no ar a versão 1.2.1 (Revisão 10): o cardápio por categorias (Revisão 09) com as Revisões 06 a 08.
+1. Em 15/12/2026 enviei a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
 2. Rodo o MDN HTTP Observatory de novo, para confirmar o `default-src 'none'` no ar.
 3. Eu confiro o redirecionamento do www e o certificado (Qualys SSL Labs).
 4. Eu confiro a prévia do link no WhatsApp.
@@ -94,3 +94,4 @@
 - 07/12/2026, Revisão 08: `entregas/2026-12-07-rev08-correcoes-documentacao/` (correções de divergências na documentação; inclui as Revisões 06 e 07).
 - 14/12/2026, Revisão 09: `entregas/2026-12-14-rev09-cardapio-por-categorias/` (cardápio "Cartões por categoria", escolhido entre 3 propostas em `cardapio-layouts/`).
 - 14/12/2026, Revisão 10: `entregas/2026-12-14-rev10-publicacao-rev06-a-rev08/` (Revisões 06 a 08 publicadas sobre a 09, sem mudar o layout).
+- 15/12/2026, Revisão 11: `entregas/2026-12-15-rev11-tema-claro/` (site sempre claro, `color-scheme: only light`, sem mudar o layout).

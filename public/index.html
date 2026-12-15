@@ -29,6 +29,13 @@
   <!-- Cor da barra do navegador no celular (Chrome no Android): o laranja do logo. -->
   <meta name="theme-color" content="#E8804F">
 
+  <!-- Esquema de cores: eu declaro que o site só tem a versão clara.
+       A palavra "only" proíbe o navegador de escurecer a página por conta própria
+       (por exemplo, o escurecimento automático do Chrome no Android, que deixava o fundo marrom escuro).
+       Repito a mesma declaração no :root do estilo.css; esta aqui vale antes de o CSS carregar.
+       Limite conhecido: o modo escuro do Samsung Internet pode ignorar esta declaração. -->
+  <meta name="color-scheme" content="only light">
+
   <!-- Ícone pequeno que aparece na aba do navegador. -->
   <link rel="icon" type="image/png" href="img/favicon.png">
   <!-- Ícone usado quando alguém salva o site na tela inicial do iPhone. -->

@@ -8,15 +8,15 @@ rotulo: RNF007
 | Campo | Valor |
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
-| Identificação do requisito | RNF007 – Responsividade |
+| Identificação do requisito | RNF007 – Responsividade e exibição sempre clara |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado (Revisão 11, 15/12/2026); itens 1 e 2 publicados em 06/12/2026 |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | — |
 
-**Descrição:** O layout deverá se adaptar a celular, tablet e computador, sem rolagem lateral. Em até 760 px, o destaque vira uma coluna e aparece o botão flutuante.
+**Descrição:** O layout deverá se adaptar a celular, tablet e computador, sem rolagem lateral. Em até 760 px, o destaque vira uma coluna e aparece o botão flutuante. O site deverá aparecer sempre nas cores claras do logo, mesmo quando o navegador estiver com modo escuro automático.
 
-**Justificativa:** A maioria dos clientes deve chegar pelo celular, a partir do link no WhatsApp.
+**Justificativa:** A maioria dos clientes deve chegar pelo celular, a partir do link no WhatsApp. Em 15/12/2026, em alguns navegadores de celular, o fundo aparecia marrom escuro por causa do modo escuro automático do navegador; o site não tem versão escura.
 
 **Solicitante:** Doces da Jaci (Jaciane, proprietária).
 
@@ -32,6 +32,7 @@ rotulo: RNF007
 |---|---|---|
 | 1 | Sem rolagem lateral em 375, 768 e 1366 px. | Chromium (feito em 06/12/2026); imagens em `docs/previas/`. |
 | 2 | Conferido num celular de verdade. | Site publicado em 06/12/2026; falta eu conferir num celular de verdade. |
+| 3 | Com o escurecimento automático do navegador ligado, o fundo continua creme. | Teste automático `tema claro: color-scheme "only light"...`; Chromium com escurecimento forçado (feito em 15/12/2026: antes marrom escuro, depois creme). Limite: o modo escuro do Samsung Internet pode ignorar a declaração. |
 
 ## Regras de negócio e restrições
 
@@ -42,8 +43,8 @@ rotulo: RNF007
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `public/css/estilo.css` |
-| Testes automatizados | `css: imagens ... mantêm a proporção (height: auto)` |
+| Implementação | `public/css/estilo.css` (inclusive `color-scheme: only light` no `:root`); `<meta name="color-scheme">` em `public/index.html` e `public/404.html` |
+| Testes automatizados | `css: imagens ... mantêm a proporção (height: auto)`; `tema claro: color-scheme "only light" nas páginas e no :root do CSS` |
 | Documentos | README (seção 8) |
 
 ## Histórico
@@ -54,6 +55,8 @@ rotulo: RNF007
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Solicitação de mudança (site sempre claro) | 15/12/2026 | Kleber Franzotti das Neves | Fundo marrom escuro em alguns navegadores de celular |
+| Implementação (versão 1.2 da ficha, Revisão 11) | 15/12/2026 | Kleber Franzotti das Neves | `color-scheme: only light` nas páginas e no CSS |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

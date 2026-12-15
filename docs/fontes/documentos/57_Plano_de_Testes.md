@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.1 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
+| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -42,12 +42,12 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 
 | Nível (ISTQB) | O que é no meu site | Ferramenta | Situação |
 |---|---|---|---|
-| Componente | Cada arquivo conferido isoladamente: HTML, CSS, `render.yaml`, `robots.txt`, `sitemap.xml` | `node --test` (20 testes) | Situação atual |
+| Componente | Cada arquivo conferido isoladamente: HTML, CSS, `render.yaml`, `robots.txt`, `sitemap.xml` | `node --test` (21 testes) | Situação atual |
 | Sistema | O site inteiro aberto num navegador, com os mesmos cabeçalhos do Render | Chromium pelo Playwright, com `npm start` | Situação atual (manual, com roteiro) |
 | Integração de sistemas | O link abre o WhatsApp; a prévia do link aparece; o domínio aponta para o Render | Aparelho de verdade e ferramentas externas | Situação atual (manual) |
 | Aceitação | A confeitaria confere textos, preços e fotos num celular | Roteiro da seção 8 | Proposta |
 
-**Regressão:** os 20 testes rodam sozinhos a cada push, no build do Render. Se um falhar, o Render não publica e o site antigo continua no ar (RNF005).
+**Regressão:** os 21 testes rodam sozinhos a cada push, no build do Render. Se um falhar, o Render não publica e o site antigo continua no ar (RNF005).
 **Confirmação:** depois de cada correção, eu rodo de novo o teste que tinha falhado e confiro no navegador o ponto corrigido.
 
 ## 5. Testes automáticos (componente e regressão)
@@ -69,8 +69,9 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT13 | `robots.txt` e `sitemap.xml` apontam para o domínio | RF005 |
 | CT14 | nenhum segredo nem `.env` no projeto publicado | RNF009 |
 | CT15 | imagens mantêm a proporção (`height: auto`) | RNF007 |
+| CT16 | tema claro: `color-scheme: only light` nas duas páginas e no `:root` do CSS | RNF007 |
 
-Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 20.
+Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 21.
 
 ## 6. Testes de segurança
 
@@ -96,6 +97,7 @@ Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 20
 | CF06 | Compartilhar o link do site numa conversa do WhatsApp | A prévia mostra o logo e o título | Proposta (num celular de verdade) |
 | CF07 | Abrir `www.docesdajaci.com.br` | Redireciona para `docesdajaci.com.br` | Proposta |
 | CF08 | Automatizar CF01 a CF05 com o Playwright | Os mesmos resultados, sem depender de conferência manual | Proposta [A DEFINIR] |
+| CF09 | Abrir o site com o modo escuro automático do navegador ligado | O fundo continua creme e os textos continuam marrons | Situação atual (Chromium com escurecimento forçado, 15/12/2026). Samsung Internet: pode ignorar a declaração |
 
 ## 8. Roteiro de aceitação (para a confeitaria)
 
@@ -110,7 +112,7 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 ## 9. Critérios de entrada e de saída
 
 - **Entrada:** a mudança está comentada em primeira pessoa (DOC-55) e o histórico do `README.md` está atualizado.
-- **Saída, antes do commit:** 20 de 20 testes automáticos aprovados e CF01 a CF05 conferidos no servidor local.
+- **Saída, antes do commit:** 21 de 21 testes automáticos aprovados e CF01 a CF05 conferidos no servidor local.
 - **Saída, depois da publicação:** CS01 sem nenhum item reprovado, sempre que o `render.yaml` mudar.
 - **Defeito encontrado:** eu corrijo, faço o teste de confirmação e registro no histórico do `README.md`.
 
@@ -123,6 +125,8 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 07/12/2026 | CS01 (MDN HTTP Observatory) | docesdajaci.com.br, com a Revisão 05 no ar | Todos os itens aprovados, sem desconto. Recomendação: `default-src 'none'` |
 | 07/12/2026 | CT01 a CT15 depois da troca para `default-src 'none'` (Revisão 06) | Local | 20 aprovados, 0 falhas |
 | 07/12/2026 | CF01, CF02 e CF05 com `default-src 'none'` | Chromium no servidor local, 1366 px e 375 px | Aprovado: nenhum bloqueio, fontes e imagens carregadas, 404 com página própria |
+| 15/12/2026 | CT01 a CT16 (21 testes), Revisão 11 | Local | 21 aprovados, 0 falhas |
+| 15/12/2026 | CF09: Chromium com escurecimento forçado (`forceDarkModeEnabled`), 390 px | Arquivo local, antes e depois da Revisão 11 | Antes: fundo marrom escuro. Depois: fundo creme. Aprovado |
 | __/__/____ | CS01 depois de publicar a Revisão 06 |  |  |
 
 ## Histórico de revisões
@@ -131,3 +135,4 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 07 do projeto) |
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
+| 1.2 | 15/12/2026 | Kleber Franzotti das Neves | CT16 e CF09 (site sempre claro, Revisão 11); total de 21 testes |

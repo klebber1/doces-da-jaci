@@ -234,3 +234,15 @@ test('css: imagens com width/height no HTML mantêm a proporção (height: auto)
   // A regra das imagens no estilo.css precisa ter height: auto.
   assert.match(ler('css/estilo.css'), /img \{[^}]*height: auto;/);
 });
+
+// Tema sempre claro (Revisão 11): em alguns celulares o navegador escurecia a página sozinho
+// e o fundo ficava marrom escuro. Eu confiro que a recusa ao modo escuro automático continua no lugar.
+test('tema claro: color-scheme "only light" nas páginas e no :root do CSS', () => {
+  // Em cada página HTML...
+  for (const pagina of PAGINAS) {
+    // ...a <meta name="color-scheme"> precisa existir com o valor "only light".
+    assert.match(ler(pagina), /<meta name="color-scheme" content="only light">/, `${pagina} sem color-scheme`);
+  }
+  // No estilo.css, o bloco :root precisa ter color-scheme: only light.
+  assert.match(ler('css/estilo.css'), /:root \{[^}]*color-scheme: only light;/);
+});

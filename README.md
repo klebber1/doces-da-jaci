@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.2.1 (Revisão 10, 14/12/2026)**
+- Versão atual: **1.2.2 (Revisão 11, 15/12/2026)**
 
 ## Sumário
 
@@ -78,7 +78,7 @@ Abrir o `index.html` com duplo clique também mostra o site, mas sem os cabeçal
 npm test          (no PowerShell: npm.cmd test)
 ```
 
-Resultado esperado no final: `# pass 20` e `# fail 0`.
+Resultado esperado no final: `# pass 21` e `# fail 0`.
 
 O que os meus testes conferem (`tests/site.test.js`):
 - todo arquivo citado no HTML existe (foto, CSS, fonte, ícone);
@@ -89,7 +89,8 @@ O que os meus testes conferem (`tests/site.test.js`):
 - todos os links de WhatsApp vão para **5519999457219** e abrem em nova aba com `rel="noopener noreferrer"`;
 - os 5 produtos têm foto, nome, preço e botão de pedido;
 - os cabeçalhos de segurança estão no `render.yaml`;
-- `robots.txt` e `sitemap.xml` apontam para o domínio.
+- `robots.txt` e `sitemap.xml` apontam para o domínio;
+- as duas páginas e o `:root` do CSS declaram `color-scheme: only light` (o site fica sempre claro).
 
 **O Render roda os testes antes de publicar** (`buildCommand: node --test` no `render.yaml`). Se algum falhar, o site novo não sobe e o antigo continua no ar.
 Quando eu acrescento ou tiro produtos, ajusto o número esperado no teste "cada produto tem foto, nome, preço e botão de pedido".
@@ -156,6 +157,7 @@ Detalhes em [docs/seguranca.md](docs/seguranca.md). Resumo:
 - Contraste: botões e preços usam o laranja escuro `#B85A2C` (4,6:1 com branco); textos em marrom `#5B3A29` (9,2:1). O laranja do logo `#E8804F` fica só em detalhes, porque com texto branco ele não atinge o mínimo de leitura (2,7:1).
 - Toda imagem tem descrição; o ícone do WhatsApp é decorativo e os botões têm texto.
 - Foco visível ao navegar pelo teclado; animações desligadas para quem pediu "reduzir movimento" no sistema.
+- Sempre claro: o site só tem a versão clara. Declaro `<meta name="color-scheme" content="only light">` nas duas páginas e `color-scheme: only light` no `:root` do CSS. A palavra `only` proíbe o navegador de escurecer a página sozinho, como fazia o modo escuro automático do Chrome no Android (fundo marrom escuro). Limite: o modo escuro do Samsung Internet pode ignorar essa declaração; nesse caso, só a configuração do próprio celular resolve. Fontes: developer.chrome.com/blog/auto-dark-theme e developer.mozilla.org (propriedade `color-scheme`).
 
 ## 9. Identidade visual
 
@@ -220,6 +222,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.2.2 (Rev. 11) | 15/12/2026 | O site passou a ficar sempre claro: em alguns navegadores de celular, o modo escuro automático deixava o fundo marrom escuro. Declarei `color-scheme: only light` no `<head>` das duas páginas e no `:root` do CSS. O layout não mudou. Teste novo (21 no total). Conferi no Chromium com o escurecimento forçado ligado: antes o fundo ficava marrom escuro, depois ficou creme. Atualizei a ficha RNF007 (versão 1.2), o DOC-57 (versão 1.2), o DOC-55, os casos de uso UC01 e UC04 e o contexto do projeto. |
 | 1.2.1 (Rev. 10) | 14/12/2026 | Publiquei as Revisões 06, 07 e 08 por cima da 1.2.0, sem mudar o layout da página: a CSP com `default-src 'none'` (Rev. 06), o Plano de testes e o Manual da proprietária (Rev. 07) e as correções de documentação (Rev. 08). Atualizei a situação das fichas e documentos dessas revisões para "publicado em 14/12/2026" e reescrevi as linhas do contexto do projeto que tratavam de como ele é usado. |
 | 1.2.0 (Rev. 09) | 14/12/2026 | Troquei a seção "Nossos doces" pelo cardápio "Cartões por categoria", escolhido entre 3 propostas: título "Nosso cardápio", barra de categorias presa no alto da tela (Bolos, Travessas e Como pedir, só com links internos, sem JavaScript), cartões com foto retangular e o preço numa etiqueta sobre a foto, carrossel de bolos no celular, cartão largo da travessa com um botão de pedido para cada tamanho (a mensagem do WhatsApp já informa o tamanho) e passo a passo "Como pedir". Produtos, preços e porções continuam os mesmos. Feita sobre a versão 1.1.1 (commit `f2efd7c`); as Revisões 06 a 08 ainda não foram publicadas. |
 | 1.1.4 (Rev. 08) | 07/12/2026 | Corrigi divergências na documentação: o README e o `seguranca.md` agora registram o que o Observatory conferiu no ar; o contexto do projeto mostra a pasta certa da Revisão 07 e os próximos passos certos; os documentos 46 a 57 e o caderno de diagramas passaram de rascunho para "Em vigor"; a ficha RNF002 voltou a dizer que a versão 1.2 ainda não foi publicada. O código do site não mudou. |
