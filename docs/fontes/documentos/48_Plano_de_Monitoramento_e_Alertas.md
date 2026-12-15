@@ -9,7 +9,7 @@ rotulo: DOC-48
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-48 – Plano de Monitoramento e Alertas |
-| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
+| Versão / Situação | 1.4 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -34,7 +34,7 @@ Eu escrevi este plano para perceber problemas antes dos clientes. Como o site é
 | Cabeçalhos de segurança | MDN HTTP Observatory (developer.mozilla.org/observatory) em docesdajaci.com.br | A cada mudança no `render.yaml` | Situação atual (rodado em 07/12/2026: todos os itens aprovados) |
 | Certificado e HTTPS | Qualys SSL Labs (ssllabs.com/ssltest) | A cada 6 meses | Proposta |
 | Conteúdo | Preços, produtos e prazos conferidos com a confeitaria | A cada mudança de cardápio e a cada 6 meses | Proposta |
-| Datas | Prazo da travessa de uva (20/12/2026) | Na data | Situação atual (checklist) |
+| Datas | Prazo das encomendas de Natal (20/12/2026) | Na data | Situação atual (checklist) |
 
 ## 3. Alertas e respostas
 
@@ -58,3 +58,4 @@ O site não tem estatísticas de visitas, porque isso exigiria um serviço de te
 | 1.1 | 06/12/2026 | Kleber Franzotti das Neves | Preenchi os itens confirmados: titular da Hostinger, verificação em duas etapas, renovação do domínio e aviso de falha do Render |
 | 1.2 | 07/12/2026 | Kleber Franzotti das Neves | Passei a usar o MDN HTTP Observatory para os cabeçalhos (primeira verificação aprovada) e incluí o Qualys SSL Labs como proposta (Revisão 06) |
 | 1.3 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
+| 1.4 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |

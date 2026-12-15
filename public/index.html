@@ -189,8 +189,8 @@
       <ul>
         <!-- Atalho para os bolos. O número na bolinha é a quantidade de itens da categoria: quando eu acrescento ou tiro um bolo, atualizo este número. -->
         <li><a href="#bolos">Bolos <span class="contador">4</span></a></li>
-        <!-- Atalho para as travessas (sai junto com a travessa de uva depois de 20/12/2026). -->
-        <li><a href="#travessas">Travessas <span class="contador">1</span></a></li>
+        <!-- Atalho para as encomendas de Natal (sai junto com a seção depois de 20/12/2026). O contador mostra os 3 sabores. -->
+        <li><a href="#travessas">Travessas <span class="contador">3</span></a></li>
         <!-- Atalho para o passo a passo de como pedir. -->
         <li><a href="#como-pedir">Como pedir</a></li>
       </ul>
@@ -303,7 +303,8 @@
     </section>
 
     <!-- ===================== CATEGORIA: TRAVESSAS =====================
-         A travessa de uva é sazonal: encomendas até 20/12/2026. Depois dessa
+         As encomendas de Natal (travessa de uva, travessa de morango e torta
+         de limão) são sazonais: encomendas até 20/12/2026. Depois dessa
          data eu apago esta seção inteira e o atalho "Travessas" da barra de
          categorias, e ajusto o número de produtos no teste. -->
     <section id="travessas" class="categoria" aria-labelledby="titulo-travessas">
@@ -316,7 +317,7 @@
       <!-- Lista com um cartão largo (foto de um lado, informações do outro). -->
       <ul class="cartoes cartoes--largo">
 
-        <!-- Travessa de uva -->
+        <!-- Encomendas de Natal (a foto é a da travessa de uva, a única que existe por enquanto) -->
         <li class="produto">
           <!-- Foto e etiqueta de preço. -->
           <div class="produto__foto">
@@ -327,12 +328,20 @@
           </div>
           <!-- Informações. -->
           <div class="produto__corpo">
-            <!-- Prazo das encomendas, numa pílula laranja. -->
-            <p class="produto__aviso">Encomendas até 20/12/2026</p>
-            <!-- Nome do produto. -->
-            <h3>Travessa de uva</h3>
-            <!-- Ingredientes informados pela Jaciane. -->
-            <p class="produto__desc">Uva verde, creme e cobertura de chocolate meio amargo.</p>
+            <!-- Chamada das encomendas de Natal, com o prazo, no texto exato definido pela confeitaria. -->
+            <h3>Encomendas para o Natal até o dia 20/12/2026</h3>
+            <!-- Os três sabores disponíveis. Uso parágrafos (e não uma lista) para o teste
+                 automático continuar lendo o cartão inteiro até o primeiro botão de pedido. -->
+            <div class="sabores">
+              <!-- Primeiro sabor. -->
+              <p class="sabor">Travessa de Uva</p>
+              <!-- Segundo sabor. -->
+              <p class="sabor">Travessa de Morango</p>
+              <!-- Terceiro sabor. -->
+              <p class="sabor">Torta de Limão</p>
+            </div>
+            <!-- Título dos tamanhos, que valem para os três sabores. -->
+            <p class="opcoes__titulo">Disponível nos tamanhos</p>
             <!-- Os dois tamanhos, cada um com porção, preço e o próprio botão de pedido. -->
             <ul class="opcoes">
               <!-- Tamanho de 1 litro. -->
@@ -340,27 +349,28 @@
                 <!-- Tamanho e porção. -->
                 <div>
                   <!-- Tamanho em destaque. -->
-                  <p class="opcao__nome">1 litro</p>
+                  <p class="opcao__nome">1 L</p>
                   <!-- Quantas pessoas serve. -->
                   <p class="opcao__serve">Serve de 4 a 6 pessoas</p>
                 </div>
                 <!-- Preço deste tamanho. -->
                 <p class="opcao__preco">R$&nbsp;70,00</p>
-                <!-- Pedido com o tamanho já escrito na mensagem: "Olá! Quero pedir: Travessa de uva (1 litro)". -->
-                <a class="btn btn--destaque" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Travessa%20de%20uva%20%281%20litro%29" target="_blank" rel="noopener noreferrer">
-                  <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> travessa de uva de 1 litro</span>
+                <!-- Pedido com o tamanho já escrito na mensagem: "Olá! Quero encomendar para o Natal, tamanho 1 L. Sabor: ".
+                     O cliente completa o sabor (uva, morango ou limão) na conversa. -->
+                <a class="btn btn--destaque" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20para%20o%20Natal%2C%20tamanho%201%20L.%20Sabor%3A%20" target="_blank" rel="noopener noreferrer">
+                  <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> encomenda de Natal de 1 litro</span>
                 </a>
               </li>
               <!-- Tamanho de 2 litros. -->
               <li class="opcao">
                 <div>
-                  <p class="opcao__nome">2 litros</p>
+                  <p class="opcao__nome">2 L</p>
                   <p class="opcao__serve">Serve de 10 a 14 pessoas</p>
                 </div>
                 <p class="opcao__preco">R$&nbsp;140,00</p>
-                <!-- Pedido com o tamanho já escrito na mensagem: "Olá! Quero pedir: Travessa de uva (2 litros)". -->
-                <a class="btn btn--destaque" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Travessa%20de%20uva%20%282%20litros%29" target="_blank" rel="noopener noreferrer">
-                  <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> travessa de uva de 2 litros</span>
+                <!-- Pedido com o tamanho já escrito na mensagem: "Olá! Quero encomendar para o Natal, tamanho 2 L. Sabor: ". -->
+                <a class="btn btn--destaque" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20para%20o%20Natal%2C%20tamanho%202%20L.%20Sabor%3A%20" target="_blank" rel="noopener noreferrer">
+                  <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> encomenda de Natal de 2 litros</span>
                 </a>
               </li>
             <!-- Fecho a lista de tamanhos. -->

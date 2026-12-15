@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.2.2 (Revisão 11, 15/12/2026)**
+- Versão atual: **1.2.3 (Revisão 12, 15/12/2026)**
 
 ## Sumário
 
@@ -222,6 +222,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 1.2.3 (Rev. 12) | 15/12/2026 | Troquei o cartão da travessa de uva pelas encomendas de Natal, com o texto definido pela confeitaria: "Encomendas para o Natal até o dia 20/12/2026", os sabores Travessa de Uva, Travessa de Morango e Torta de Limão, e "Disponível nos tamanhos" 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). A foto continua a da travessa de uva (a única que existe). Os botões abrem o WhatsApp com "Olá! Quero encomendar para o Natal, tamanho 1 L (ou 2 L). Sabor: ", e o cliente completa o sabor. O contador da categoria Travessas passou de 1 para 3. O restante do site não mudou. Atualizei RF001, RF002, RF006, RN03, UC01, UC02, os DOCs 47, 48, 51 e 57, o guia de manutenção, os checklists e o contexto do projeto. |
 | 1.2.2 (Rev. 11) | 15/12/2026 | O site passou a ficar sempre claro: em alguns navegadores de celular, o modo escuro automático deixava o fundo marrom escuro. Declarei `color-scheme: only light` no `<head>` das duas páginas e no `:root` do CSS. O layout não mudou. Teste novo (21 no total). Conferi no Chromium com o escurecimento forçado ligado: antes o fundo ficava marrom escuro, depois ficou creme. Atualizei a ficha RNF007 (versão 1.2), o DOC-57 (versão 1.2), o DOC-55, os casos de uso UC01 e UC04 e o contexto do projeto. |
 | 1.2.1 (Rev. 10) | 14/12/2026 | Publiquei as Revisões 06, 07 e 08 por cima da 1.2.0, sem mudar o layout da página: a CSP com `default-src 'none'` (Rev. 06), o Plano de testes e o Manual da proprietária (Rev. 07) e as correções de documentação (Rev. 08). Atualizei a situação das fichas e documentos dessas revisões para "publicado em 14/12/2026" e reescrevi as linhas do contexto do projeto que tratavam de como ele é usado. |
 | 1.2.0 (Rev. 09) | 14/12/2026 | Troquei a seção "Nossos doces" pelo cardápio "Cartões por categoria", escolhido entre 3 propostas: título "Nosso cardápio", barra de categorias presa no alto da tela (Bolos, Travessas e Como pedir, só com links internos, sem JavaScript), cartões com foto retangular e o preço numa etiqueta sobre a foto, carrossel de bolos no celular, cartão largo da travessa com um botão de pedido para cada tamanho (a mensagem do WhatsApp já informa o tamanho) e passo a passo "Como pedir". Produtos, preços e porções continuam os mesmos. Feita sobre a versão 1.1.1 (commit `f2efd7c`); as Revisões 06 a 08 ainda não foram publicadas. |

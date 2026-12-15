@@ -48,8 +48,8 @@
   - Bolo de cenoura com cobertura de chocolate: R$ 24,90, serve de 4 a 6 pessoas.
   - Bolo de laranja: R$ 24,90, serve de 4 a 6 pessoas.
   - Bolo de limão: R$ 24,90, serve de 4 a 6 pessoas.
-  - Travessa de uva (uva verde, creme e cobertura de chocolate meio amargo): 1 litro R$ 70,00 (4 a 6 pessoas), 2 litros R$ 140,00 (10 a 14 pessoas). **Encomendas só até 20/12/2026.**
-- Cada botão de pedido abre o WhatsApp em nova aba com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;".
+  - Encomendas de Natal (desde a Revisão 12, 15/12/2026): Travessa de Uva, Travessa de Morango e Torta de Limão, nos tamanhos 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). **Encomendas só até 20/12/2026.** Só existe foto da travessa de uva.
+- Cada botão de pedido abre o WhatsApp em nova aba com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;". Nas encomendas de Natal, a mensagem é "Olá! Quero encomendar para o Natal, tamanho &lt;1 L ou 2 L&gt;. Sabor: " (o cliente completa o sabor).
 - Fontes servidas pelo próprio site (sem Google Fonts), para não enviar dados de visitantes a terceiros e permitir uma CSP rígida.
 - Fotos: originais tiradas pela confeitaria, fundo removido digitalmente (modelos `u2net` e `birefnet-general` da biblioteca `rembg`). As fotos de laranja, limão e travessa foram tiradas muito de perto e aparecem recortadas em círculo.
 - Documentação no modelo Volere do Spin (aprovada em 06/12/2026): 6 RF, 4 RN, 12 RNF, 4 UC, diagramas 01/03/05/11/13/14/15/16 e documentos 46/47/48/49/55/56. Em 07/12/2026 entraram o DOC-51 (Manual da proprietária) e o DOC-57 (Plano de testes). LGPD (35 a 41), 50 e MER não se aplicam. A cada revisão eu entrego a documentação inteira em PDF, num zip separado.
@@ -66,7 +66,7 @@
 
 1. Domínio no ar (06/12/2026). O redirecionamento de http para https foi conferido em 07/12/2026 (Observatory). Falta conferir o redirecionamento do www.
 2. Conferir no site publicado: página 404 e WhatsApp em nova aba. Os cabeçalhos foram conferidos em 07/12/2026, com a Revisão 05 no ar.
-3. **Travessa de uva com prazo (20/12/2026):** depois dessa data, tirar do site ou trocar o aviso.
+3. **Encomendas de Natal com prazo (20/12/2026):** depois dessa data, tirar do site ou trocar o aviso.
 4. Fotos de laranja, limão e travessa: refazer com o doce inteiro na foto, se possível.
 5. Sem CNPJ, e-mail e redes sociais por enquanto; quando existirem, acrescentar no site e no JSON-LD. Se um dia houver formulário, cadastro ou pagamento, será preciso Política de Privacidade (LGPD).
 6. Cadastro de novidades (ideia de 06/12/2026, adiada por mim): botão que abre o WhatsApp (não guarda dados) ou Google Formulários com planilha (exige consentimento e texto de privacidade).
@@ -76,11 +76,11 @@
 
 ## 7. Próximos passos
 
-1. Em 15/12/2026 enviei a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
+1. Em 15/12/2026 enviei a versão 1.2.3 (Revisão 12): encomendas de Natal na categoria Travessas. Antes, também em 15/12/2026, a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
 2. Rodo o MDN HTTP Observatory de novo, para confirmar o `default-src 'none'` no ar.
 3. Eu confiro o redirecionamento do www e o certificado (Qualys SSL Labs).
 4. Eu confiro a prévia do link no WhatsApp.
-5. Depois de 20/12/2026, tiro a travessa de uva do cardápio (RN03).
+5. Depois de 20/12/2026, tiro as encomendas de Natal do cardápio (RN03).
 
 ## 8. Documentos entregues
 
@@ -95,3 +95,4 @@
 - 14/12/2026, Revisão 09: `entregas/2026-12-14-rev09-cardapio-por-categorias/` (cardápio "Cartões por categoria", escolhido entre 3 propostas em `cardapio-layouts/`).
 - 14/12/2026, Revisão 10: `entregas/2026-12-14-rev10-publicacao-rev06-a-rev08/` (Revisões 06 a 08 publicadas sobre a 09, sem mudar o layout).
 - 15/12/2026, Revisão 11: `entregas/2026-12-15-rev11-tema-claro/` (site sempre claro, `color-scheme: only light`, sem mudar o layout).
+- 15/12/2026, Revisão 12: `entregas/2026-12-15-rev12-encomendas-de-natal/` (encomendas de Natal na categoria Travessas).

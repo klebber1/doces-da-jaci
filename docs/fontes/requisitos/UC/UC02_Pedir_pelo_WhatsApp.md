@@ -9,7 +9,7 @@ rotulo: UC02
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC02 – Pedir pelo WhatsApp |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado (mensagem das encomendas de Natal, Revisão 12, 15/12/2026) |
 | Ator principal | Cliente (visitante) |
 | Atores secundários | Confeitaria (atendimento no WhatsApp) |
 | Requisitos funcionais | RF002, RF003 |
@@ -27,7 +27,7 @@ rotulo: UC02
 ## Fluxo principal
 
 1. O cliente toca em "Pedir pelo WhatsApp" no cartão do doce.
-2. O navegador abre o link `wa.me/5519999457219` com a mensagem "Olá! Quero pedir: &lt;doce&gt;".
+2. O navegador abre o link `wa.me/5519999457219` com a mensagem "Olá! Quero pedir: &lt;doce&gt;". Nas encomendas de Natal, a mensagem é "Olá! Quero encomendar para o Natal, tamanho &lt;1 L ou 2 L&gt;. Sabor: " (o cliente completa o sabor).
 3. No computador, o WhatsApp abre em nova aba e o site continua aberto.
 4. O cliente envia a mensagem.
 5. A confeitaria responde e combina quantidade, entrega e pagamento.
@@ -68,6 +68,7 @@ rotulo: UC02
 | Nova aba (Revisão 02) | 06/12/2026 | Kleber Franzotti das Neves | `target` e `rel` |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Mudança (versão 1.2 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Mensagem própria das encomendas de Natal |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

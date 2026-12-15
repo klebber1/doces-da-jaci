@@ -10,13 +10,13 @@ rotulo: RF006
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF006 – Aviso de prazo em produto sazonal |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado (encomendas de Natal, Revisão 12, 15/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01 – Consultar doces; UC03 – Atualizar cardápio e preços |
 | Requisitos relacionados | RF001, RN03 |
 
-**Descrição:** Um doce com prazo de encomenda deverá mostrar o aviso no próprio cartão, em destaque. Hoje: travessa de uva, "Encomendas até 20/12/2026". Depois do prazo, o cartão deverá ser retirado ou o aviso trocado (RN03).
+**Descrição:** Um doce com prazo de encomenda deverá mostrar o aviso no próprio cartão, em destaque. Hoje: encomendas de Natal (travessa de uva, travessa de morango e torta de limão), com o título "Encomendas para o Natal até o dia 20/12/2026". Depois do prazo, o cartão deverá ser retirado ou o aviso trocado (RN03).
 
-**Justificativa:** Sem o aviso, clientes pediriam a travessa depois do prazo, gerando frustração e mensagens desnecessárias.
+**Justificativa:** Sem o aviso, clientes pediriam as encomendas de Natal depois do prazo, gerando frustração e mensagens desnecessárias.
 
 **Solicitante:** Doces da Jaci (Jaciane, proprietária).
 
@@ -30,7 +30,7 @@ rotulo: RF006
 
 | # | Critério | Como verificar |
 |---|---|---|
-| 1 | O cartão da travessa mostra o aviso com a data 20/12/2026. | Abrir o site; inspeção do HTML (classe `produto__aviso`). |
+| 1 | O cartão das encomendas de Natal mostra o prazo 20/12/2026 no título. | Abrir o site; inspeção do HTML (`<h3>` do cartão da categoria Travessas). |
 | 2 | Depois de 20/12/2026 o cartão sai do site ou o aviso muda. | Checklist "Datas a lembrar" em `docs/checklists.md`. |
 
 ## Regras de negócio e restrições
@@ -42,7 +42,7 @@ rotulo: RF006
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01 – Consultar doces; UC03 – Atualizar cardápio e preços |
-| Implementação | `public/index.html` (cartão da travessa), `public/css/estilo.css` (classe `produto__aviso`) |
+| Implementação | `public/index.html` (cartão das encomendas de Natal, seção `#travessas`), `public/css/estilo.css` (classes `sabores`, `sabor` e `opcoes__titulo`) |
 | Testes automatizados | `index.html: cada produto tem foto, nome, preço e botão de pedido` |
 | Documentos | `docs/checklists.md`, `docs/guia-de-manutencao.md` |
 
@@ -54,6 +54,7 @@ rotulo: RF006
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Mudança (versão 1.2 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Prazo passou para o título das encomendas de Natal |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

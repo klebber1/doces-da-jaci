@@ -9,7 +9,7 @@ rotulo: DOC-51
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-51 – Manual da Proprietária |
-| Versão / Situação | 1.1 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
+| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -48,7 +48,7 @@ Eu faço a mudança, confiro antes de publicar e aviso quando estiver no ar. O p
 
 ## 4. Datas que você precisa lembrar
 
-- **20/12/2026:** é o último dia de encomendas da travessa de uva. Depois disso eu tiro a travessa do site ou mudo o aviso, como você preferir.
+- **20/12/2026:** é o último dia das encomendas de Natal (travessa de uva, travessa de morango e torta de limão). Depois disso eu tiro esse cartão do site ou mudo o aviso, como você preferir.
 - **Quando o cardápio mudar:** me avise, para o site não mostrar um doce que não existe mais.
 
 ## 5. Se o site não abrir
@@ -78,3 +78,4 @@ Eu faço a mudança, confiro antes de publicar e aviso quando estiver no ar. O p
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 07 do projeto) |
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
+| 1.2 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |

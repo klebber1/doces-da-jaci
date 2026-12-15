@@ -35,6 +35,6 @@
 
 ## Datas a lembrar
 
-- [ ] **20/12/2026:** fim das encomendas da travessa de uva. Tiro do site ou mudo o aviso.
+- [ ] **20/12/2026:** fim das encomendas de Natal (travessa de uva, travessa de morango e torta de limão). Tiro do site ou mudo o aviso.
 - [ ] A cada mudança de cardápio: atualizo o `<lastmod>` em `public/sitemap.xml`
 - [ ] A cada 6 meses: confiro se o site abre, se o WhatsApp continua o mesmo e se os preços estão certos (veja o DOC-48)

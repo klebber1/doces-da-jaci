@@ -10,11 +10,11 @@ rotulo: RF001
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF001 – Vitrine dos doces com foto, porção e preço |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (cardápio por categorias em 14/12/2026) |
+| Versão / Situação | 1.3 / Implementado (encomendas de Natal, Revisão 12, 15/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01 – Consultar doces |
 | Requisitos relacionados | RF002, RF006, RN01, RNF004, RNF007, RNF008 |
 
-**Descrição:** O site deverá exibir, no cardápio da página inicial ("Nosso cardápio"), um cartão para cada doce à venda, agrupado por categoria (Bolos e Travessas), com foto, nome, descrição (quando houver), quantas pessoas serve e preço em reais. Uma barra de categorias, presa no alto da tela, leva a cada categoria e ao passo a passo "Como pedir". Hoje são 5 doces: bolo de fubá com cobertura de goiabada, bolo de cenoura com cobertura de chocolate, bolo de laranja e bolo de limão (R$ 24,90 cada, servem de 4 a 6 pessoas) e travessa de uva (1 litro R$ 70,00, de 4 a 6 pessoas; 2 litros R$ 140,00, de 10 a 14 pessoas). A página também tem um destaque no topo com a frase "Feitos com amor para adoçar sua vida!" e fotos dos bolos.
+**Descrição:** O site deverá exibir, no cardápio da página inicial ("Nosso cardápio"), um cartão para cada doce à venda, agrupado por categoria (Bolos e Travessas), com foto, nome, descrição (quando houver), quantas pessoas serve e preço em reais. Uma barra de categorias, presa no alto da tela, leva a cada categoria e ao passo a passo "Como pedir". Hoje são 5 doces: bolo de fubá com cobertura de goiabada, bolo de cenoura com cobertura de chocolate, bolo de laranja e bolo de limão (R$ 24,90 cada, servem de 4 a 6 pessoas) e um cartão de encomendas de Natal até 20/12/2026 (travessa de uva, travessa de morango e torta de limão; 1 L R$ 70,00, serve de 4 a 6 pessoas; 2 L R$ 140,00, serve de 10 a 14 pessoas). A página também tem um destaque no topo com a frase "Feitos com amor para adoçar sua vida!" e fotos dos bolos.
 
 **Justificativa:** A confeitaria precisa de um lugar único, fácil de compartilhar, onde o cliente vê o que existe e quanto custa antes de chamar no WhatsApp. Isso reduz perguntas repetidas e deixa o pedido mais rápido.
 
@@ -30,7 +30,7 @@ rotulo: RF001
 
 | # | Critério | Como verificar |
 |---|---|---|
-| 1 | O cardápio mostra os 5 doces nas categorias Bolos e Travessas, cada um com foto, nome, porção e preço. | Teste `index.html: cada produto tem foto, nome, preço e botão de pedido`; abrir o site. |
+| 1 | O cardápio mostra os 5 cartões (4 bolos e as encomendas de Natal) nas categorias Bolos e Travessas, cada um com foto, nome, porção e preço. | Teste `index.html: cada produto tem foto, nome, preço e botão de pedido`; abrir o site. |
 | 2 | Preços no formato R$ 00,00, iguais aos informados pela confeitaria. | Teste automático do formato; conferência visual com a lista do contexto do projeto. |
 | 3 | Toda foto tem descrição (alt), largura e altura. | Teste `toda imagem tem alt, largura e altura`. |
 | 4 | Em telas de 390, 768 e 1366 px a página não tem rolagem lateral; no celular, só a fileira de bolos rola para o lado (carrossel). | Conferência no Chromium (feita em 14/12/2026). |
@@ -59,6 +59,7 @@ rotulo: RF001
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Mudança: cardápio por categorias (versão 1.2 da ficha, Revisão 09) | 14/12/2026 | Kleber Franzotti das Neves | Layout "Cartões por categoria" |
+| Mudança (versão 1.3 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal no lugar do cartão da travessa de uva |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

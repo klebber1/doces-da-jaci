@@ -10,11 +10,11 @@ rotulo: RF002
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF002 – Pedido pelo WhatsApp com mensagem pronta |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado (mensagem das encomendas de Natal, Revisão 12, 15/12/2026) |
 | Caso(s) de uso vinculado(s) | UC02 – Pedir pelo WhatsApp |
 | Requisitos relacionados | RF001, RF003, RN02, RNF001 |
 
-**Descrição:** Cada cartão de doce deverá ter o botão "Pedir pelo WhatsApp", que abre uma conversa com o número (19) 99945-7219 já com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;". O site também deverá ter botões gerais de contato (topo, destaque, rodapé e botão flutuante). Todos os links deverão abrir em nova aba (`target="_blank"`) com `rel="noopener noreferrer"`, para o cliente não sair do site no computador.
+**Descrição:** Cada cartão de doce deverá ter o botão "Pedir pelo WhatsApp", que abre uma conversa com o número (19) 99945-7219 já com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;". No cartão das encomendas de Natal, que reúne três sabores, cada tamanho tem o seu botão, com a mensagem "Olá! Quero encomendar para o Natal, tamanho &lt;1 L ou 2 L&gt;. Sabor: " (o cliente completa o sabor). O site também deverá ter botões gerais de contato (topo, destaque, rodapé e botão flutuante). Todos os links deverão abrir em nova aba (`target="_blank"`) com `rel="noopener noreferrer"`, para o cliente não sair do site no computador.
 
 **Justificativa:** Todo pedido da confeitaria é fechado no WhatsApp. A mensagem pronta poupa digitação e já diz qual doce o cliente quer. A nova aba foi pedida por mim em 06/12/2026 (Revisão 02), depois de testar no computador.
 
@@ -58,6 +58,7 @@ rotulo: RF002
 | Nova aba (Revisão 02) | 06/12/2026 | Kleber Franzotti das Neves | `target` e `rel` em todos os links |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Mudança (versão 1.2 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Mensagem própria das encomendas de Natal |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

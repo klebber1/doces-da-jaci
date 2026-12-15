@@ -312,6 +312,16 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
 /* Ingredientes em itálico. */
 .cartoes--largo .produto__desc { font-size: 1.05rem; font-style: italic; }
 
+/* Encomendas de Natal: a chamada (h3) um pouco menor que o nome de produto, porque é uma frase longa. */
+.cartoes--largo h3 { font-size: 1.7rem; line-height: 1.25; }
+/* Os três sabores, um embaixo do outro, em Lobster marrom. */
+.sabores { display: grid; gap: .2rem; }
+/* Cada sabor com um pequeno coração laranja na frente (desenhado pelo CSS, sem imagem). */
+.sabor { font-family: Lobster, cursive; font-size: 1.35rem; line-height: 1.3; }
+.sabor::before { content: "\2665  "; color: var(--laranja-forte); font-family: Lora, Georgia, serif; font-size: 1rem; }
+/* Título "Disponível nos tamanhos", em negrito, logo acima das faixas de tamanho. */
+.opcoes__titulo { font-weight: 600; margin-top: .4rem; }
+
 /* Lista dos tamanhos da travessa, ocupando a largura do corpo. */
 .opcoes { list-style: none; padding: 0; display: grid; gap: .8rem; width: 100%; margin-top: .4rem; }
 /* Cada tamanho numa faixa creme: tamanho e porção, preço e botão na mesma linha. */

@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
+| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -107,7 +107,7 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 2. Os nomes, as descrições, as porções e os preços estão certos (RN01).
 3. As fotos são dos doces certos.
 4. Cada botão "Pedir pelo WhatsApp" abre a conversa com o nome do doce certo.
-5. Os avisos de prazo estão em dia. A travessa de uva só aceita encomendas até 20/12/2026 (RN03).
+5. Os avisos de prazo estão em dia. As encomendas de Natal só são aceitas até 20/12/2026 (RN03).
 
 ## 9. Critérios de entrada e de saída
 
@@ -136,3 +136,4 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 1.0 | 07/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 07 do projeto) |
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
 | 1.2 | 15/12/2026 | Kleber Franzotti das Neves | CT16 e CF09 (site sempre claro, Revisão 11); total de 21 testes |
+| 1.3 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |

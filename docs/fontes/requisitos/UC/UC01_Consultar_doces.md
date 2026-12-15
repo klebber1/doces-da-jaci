@@ -9,7 +9,7 @@ rotulo: UC01
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC01 – Consultar doces |
-| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (cardápio por categorias em 14/12/2026) |
+| Versão / Situação | 1.3 / Implementado (encomendas de Natal, Revisão 12, 15/12/2026) |
 | Ator principal | Cliente (visitante) |
 | Atores secundários | Nenhum |
 | Requisitos funcionais | RF001, RF004, RF005, RF006 |
@@ -29,18 +29,18 @@ rotulo: UC01
 1. O cliente abre a página inicial.
 2. O site mostra o topo (logo e botão do WhatsApp) e o destaque com a frase e as fotos.
 3. O cliente rola até "Nosso cardápio" ou toca numa categoria da barra de categorias (Bolos, Travessas ou Como pedir).
-4. O site mostra os 5 cartões com foto, nome, porção e preço, agrupados em Bolos e Travessas; a travessa mostra o prazo de encomenda e os dois tamanhos.
+4. O site mostra os 5 cartões com foto, nome, porção e preço, agrupados em Bolos e Travessas; o cartão das encomendas de Natal mostra o prazo, os três sabores e os dois tamanhos.
 5. O cliente decide pedir (UC02) ou sai do site.
 
 ## Fluxos alternativos
 
-- A1 – Celular: os bolos aparecem num carrossel que o cliente arrasta para o lado; a travessa fica embaixo, em cartão inteiro; o botão flutuante do WhatsApp fica sempre visível.
+- A1 – Celular: os bolos aparecem num carrossel que o cliente arrasta para o lado; as encomendas de Natal ficam embaixo, em cartão inteiro; o botão flutuante do WhatsApp fica sempre visível.
 - A2 – Link compartilhado: o cliente vê antes a prévia (logo e título) no WhatsApp e então abre o site.
 
 ## Fluxos de exceção
 
 - E1 – Endereço errado: o site mostra a página 404 com o botão "Ver os doces" (RF004).
-- E2 – Depois de 20/12/2026, se a travessa ainda estiver no site, o cliente veria um prazo vencido: por isso a RN03 manda retirá-la.
+- E2 – Depois de 20/12/2026, se as encomendas de Natal ainda estiverem no site, o cliente veria um prazo vencido: por isso a RN03 manda retirá-la.
 
 <div class="quebra"></div>
 
@@ -68,6 +68,7 @@ rotulo: UC01
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Mudança: cardápio por categorias (versão 1.2 da ficha, Revisão 09) | 14/12/2026 | Kleber Franzotti das Neves | Barra de categorias e carrossel no celular |
+| Mudança (versão 1.3 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal na categoria Travessas |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

@@ -10,7 +10,7 @@ rotulo: RN03
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RN03 – Produto sazonal sai do site depois do prazo |
 | Tipo de requisito | Regra de negócio |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado (encomendas de Natal, Revisão 12, 15/12/2026) |
 | Caso(s) de uso vinculado(s) | UC03 |
 | Requisitos relacionados | RF006 |
 
@@ -30,7 +30,7 @@ rotulo: RN03
 
 | # | Critério | Como verificar |
 |---|---|---|
-| 1 | Em 21/12/2026 o cartão da travessa não oferece mais encomenda. | Abrir o site nessa data. |
+| 1 | Em 21/12/2026 o cartão das encomendas de Natal não oferece mais encomenda. | Abrir o site nessa data. |
 
 ## Regras de negócio e restrições
 
@@ -53,6 +53,7 @@ rotulo: RN03
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Mudança (versão 1.2 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Regra passa a valer para as encomendas de Natal |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação
