@@ -9,7 +9,7 @@ rotulo: UC01
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC01 – Consultar doces |
-| Versão / Situação | 1.5 / Implementado (carrossel retirado, Revisão 14, 15/12/2026) |
+| Versão / Situação | 1.6 / Implementado (bolo de coco gelado, Revisão 15, 22/12/2026) |
 | Ator principal | Cliente (visitante) |
 | Atores secundários | Nenhum |
 | Requisitos funcionais | RF001, RF004, RF005, RF006 |
@@ -28,19 +28,19 @@ rotulo: UC01
 
 1. O cliente abre a página inicial.
 2. O site mostra o topo (logo e botão do WhatsApp) e o destaque com a frase e as fotos.
-3. O cliente rola até "Nosso cardápio" ou toca numa categoria da barra de categorias (Bolos, Travessas ou Como pedir).
-4. O site mostra os 5 cartões com foto, nome, porção e preço, agrupados em Bolos e Travessas; o cartão das encomendas de Natal mostra o prazo, os três sabores e os dois tamanhos.
+3. O cliente rola até "Nosso cardápio" ou toca numa categoria da barra de categorias (Bolos, Bolo gelado ou Como pedir).
+4. O site mostra os 5 cartões com foto, nome, porção e preço, agrupados em Bolos e Bolo gelado; o bolo de coco gelado mostra o preço da unidade.
 5. O cliente decide pedir (UC02) ou sai do site.
 
 ## Fluxos alternativos
 
-- A1 – Celular: os bolos aparecem num carrossel que o cliente arrasta para o lado; as encomendas de Natal ficam embaixo, em cartão inteiro; o botão flutuante do WhatsApp fica sempre visível.
+- A1 – Celular: os bolos aparecem num carrossel que o cliente arrasta para o lado; o bolo de coco gelado fica embaixo, na categoria Bolo gelado; o botão flutuante do WhatsApp fica sempre visível.
 - A2 – Link compartilhado: o cliente vê antes a prévia (logo e título) no WhatsApp e então abre o site.
 
 ## Fluxos de exceção
 
 - E1 – Endereço errado: o site mostra a página 404 com o botão "Ver os doces" (RF004).
-- E2 – Depois de 20/12/2026, se as encomendas de Natal ainda estiverem no site, o cliente veria um prazo vencido: por isso a RN03 manda retirá-la.
+- E2 – Se um produto sazonal continuar no site depois do prazo, o cliente vê um prazo vencido: por isso a RN03 manda retirá-lo (foi o que fiz com as encomendas de Natal em 22/12/2026).
 
 <div class="quebra"></div>
 
@@ -71,6 +71,7 @@ rotulo: UC01
 | Mudança (versão 1.3 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal na categoria Travessas |
 | Mudança (versão 1.4 da ficha, Revisão 13) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel das encomendas de Natal |
 | Mudança (versão 1.5 da ficha, Revisão 14) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel retirado |
+| Mudança (versão 1.6 da ficha, Revisão 15) | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas; bolo de coco gelado incluído |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.5 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
+| Versão / Situação | 1.6 / Em vigor (aprovado por Kleber Franzotti das Neves em 22/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -107,7 +107,7 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 2. Os nomes, as descrições, as porções e os preços estão certos (RN01).
 3. As fotos são dos doces certos.
 4. Cada botão "Pedir pelo WhatsApp" abre a conversa com o nome do doce certo.
-5. Os avisos de prazo estão em dia. As encomendas de Natal só são aceitas até 20/12/2026 (RN03).
+5. Os avisos de prazo estão em dia (RN03). Desde 22/12/2026 não há produto com prazo no site.
 
 ## 9. Critérios de entrada e de saída
 
@@ -142,3 +142,4 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 1.3 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |
 | 1.4 | 15/12/2026 | Kleber Franzotti das Neves | CT17 (carrossel das encomendas de Natal, Revisão 13); total de 22 testes |
 | 1.5 | 15/12/2026 | Kleber Franzotti das Neves | CT17 retirado com o carrossel (Revisão 14); total de 21 testes |
+| 1.6 | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas e bolo de coco gelado incluído (Revisão 15); total de 21 testes |

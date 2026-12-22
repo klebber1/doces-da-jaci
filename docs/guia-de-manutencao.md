@@ -7,7 +7,7 @@ Depois de cada mudança eu rodo os testes, confiro no navegador e só então fa�
 
 1. Abro a pasta do projeto no VS Code.
 2. Abro `public/index.html`. O cardápio fica entre os comentários `PRODUTOS (CARDÁPIO)` e `RODAPÉ`.
-   Ele tem a barra de categorias (`<nav class="categorias">`), a categoria Bolos (`id="bolos"`), a categoria Travessas (`id="travessas"`) e o passo a passo "Como pedir".
+   Ele tem a barra de categorias (`<nav class="categorias">`), a categoria Bolos (`id="bolos"`), a categoria Bolo gelado (`id="bolo-gelado"`) e o passo a passo "Como pedir".
 3. Cada produto é um bloco como este (os comentários explicam cada linha):
 
 ```html
@@ -40,14 +40,14 @@ A porção dos bolos ("Todos servem de 4 a 6 pessoas.") fica uma vez só, no cab
 2. Troco o valor em `<p class="produto__preco">R$&nbsp;24,90</p>`.
    - Mantenho o `R$&nbsp;`: é um espaço que não deixa o "R$" se separar do número numa quebra de linha.
    - Uso vírgula e dois centavos, por exemplo `27,90`. O teste reprova outro formato.
-3. Nas encomendas de Natal (categoria Travessas), o preço aparece em três lugares: na etiqueta da foto (`a partir de ...`) e em cada tamanho (`<p class="opcao__preco">`). Troco em todos.
+3. No bolo de coco gelado, o preço é da unidade; a frase "Vendido por unidade." fica no cabeçalho da categoria Bolo gelado.
 4. Atualizo também o `<lastmod>` em `public/sitemap.xml` com a data do dia.
 
 ## Mudar um texto
 
 - Nome: dentro de `<h3>...</h3>`. Se eu mudo o nome, mudo também o `alt` da foto e o nome no link do WhatsApp (próxima seção).
 - Descrição: `<p class="produto__desc">...</p>`. Se o produto não tem descrição, apago a linha inteira.
-- Quantas pessoas serve: nos bolos, no cabeçalho da categoria (veja acima); nas encomendas de Natal, em `<p class="opcao__serve">...</p>` de cada tamanho. Os sabores ficam em `<p class="sabor">...</p>`.
+- Quantas pessoas serve: nos bolos, no cabeçalho da categoria (veja acima); no bolo gelado, o cabeçalho diz "Vendido por unidade." (não há porção informada pela confeitaria).
 - O texto "Pedir" do botão vem acompanhado de `<span class="so-leitor"> nome do doce</span>`, que só o leitor de tela lê. Se eu mudo o nome, mudo também esse trecho.
 
 ## Mudar o nome no link do WhatsApp
@@ -72,7 +72,7 @@ Copio o resultado para o `href="..."` do botão. Mantenho o `target="_blank" rel
 4. Foto com fundo removido e o doce inteiro: uso `<div class="produto__foto produto__foto--recorte">`, que mostra o doce inteiro sobre o fundo creme.
    Foto normal ou tirada de perto: uso `<div class="produto__foto">`, que preenche a área da foto e recorta as sobras.
 5. Apago a foto antiga de `public/img/` se nenhum outro lugar a usa.
-6. No celular, a foto do cartão largo (encomendas de Natal) usa `object-position: 50% 32%` no `estilo.css`, para mostrar a parte de cima da travessa. Se a foto nova tiver o destaque em outra altura, ajusto esse valor.
+6. O cartão largo (`cartoes--largo`, usado pelas encomendas de Natal até 20/12/2026) continua no `estilo.css` para um próximo produto com vários tamanhos. No celular, a foto dele usa `object-position: 50% 32%`.
 
 ## Incluir um produto novo
 
@@ -81,9 +81,9 @@ Copio o resultado para o `href="..."` do botão. Mantenho o `target="_blank" rel
 3. Na barra de categorias, aumento o número da categoria em `<span class="contador">`.
 4. Abro `tests/site.test.js`, acho `assert.equal(produtos.length, 5` e troco o 5 pelo novo total.
 
-## Tirar um produto (por exemplo, as encomendas de Natal depois de 20/12/2026)
+## Tirar um produto (por exemplo, um produto sazonal depois do prazo)
 
-1. Apago o bloco inteiro do produto (do comentário até o `</li>` do produto). No caso das encomendas de Natal, que formam o único cartão da categoria Travessas, apago a seção inteira (`<section id="travessas">` até o `</section>`) e o atalho `<li><a href="#travessas">...</a></li>` da barra de categorias.
+1. Apago o bloco inteiro do produto (do comentário até o `</li>` do produto). Se for o único cartão da categoria, apago a seção inteira (`<section id="...">` até o `</section>`) e o atalho dela na barra de categorias, como fiz com as Travessas em 22/12/2026.
 2. Se a categoria continua existindo, diminuo o número dela em `<span class="contador">`.
 3. Em `tests/site.test.js`, diminuo o número em `assert.equal(produtos.length, 5`.
 4. Se o produto é sazonal e vai voltar, guardo o bloco num arquivo de texto à parte.

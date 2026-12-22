@@ -9,7 +9,7 @@ rotulo: DOC-51
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-51 – Manual da Proprietária |
-| Versão / Situação | 1.4 / Em vigor (aprovado por Kleber Franzotti das Neves em 15/12/2026) |
+| Versão / Situação | 1.5 / Em vigor (aprovado por Kleber Franzotti das Neves em 22/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -48,7 +48,7 @@ Eu faço a mudança, confiro antes de publicar e aviso quando estiver no ar. O p
 
 ## 4. Datas que você precisa lembrar
 
-- **20/12/2026:** é o último dia das encomendas de Natal (travessa de uva, travessa de morango e torta de limão). Depois disso eu tiro esse cartão do site ou mudo o aviso, como você preferir.
+- **Produtos com prazo:** quando houver um doce com data limite de encomenda, eu tiro o cartão do site no dia seguinte ao prazo. As encomendas de Natal saíram em 22/12/2026.
 - **Quando o cardápio mudar:** me avise, para o site não mostrar um doce que não existe mais.
 
 ## 5. Se o site não abrir
@@ -81,3 +81,4 @@ Eu faço a mudança, confiro antes de publicar e aviso quando estiver no ar. O p
 | 1.2 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |
 | 1.3 | 15/12/2026 | Kleber Franzotti das Neves | Carrossel das encomendas de Natal, com ilustrações até existirem as fotos reais (Revisão 13) |
 | 1.4 | 15/12/2026 | Kleber Franzotti das Neves | Carrossel retirado; só a foto da travessa de uva (Revisão 14) |
+| 1.5 | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas e bolo de coco gelado incluído (Revisão 15) |

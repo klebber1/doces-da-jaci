@@ -10,11 +10,11 @@ rotulo: RN03
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RN03 – Produto sazonal sai do site depois do prazo |
 | Tipo de requisito | Regra de negócio |
-| Versão / Situação | 1.2 / Implementado (encomendas de Natal, Revisão 12, 15/12/2026) |
+| Versão / Situação | 1.3 / Aplicada (encomendas de Natal retiradas, Revisão 15, 22/12/2026) |
 | Caso(s) de uso vinculado(s) | UC03 |
 | Requisitos relacionados | RF006 |
 
-**Descrição:** Um doce com prazo de encomenda deverá ser retirado do site, ou ter o aviso trocado, no dia seguinte ao fim do prazo. Caso atual: travessa de uva, encomendas até 20/12/2026.
+**Descrição:** Um doce com prazo de encomenda deverá ser retirado do site, ou ter o aviso trocado, no dia seguinte ao fim do prazo. Último caso: encomendas de Natal até 20/12/2026, retiradas na Revisão 15 (22/12/2026).
 
 **Justificativa:** O site não tem como esconder o doce sozinho (não tem JavaScript nem servidor). A retirada depende de mim.
 
@@ -54,6 +54,7 @@ rotulo: RN03
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Mudança (versão 1.2 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Regra passa a valer para as encomendas de Natal |
+| Mudança (versão 1.3 da ficha, Revisão 15) | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas do site |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

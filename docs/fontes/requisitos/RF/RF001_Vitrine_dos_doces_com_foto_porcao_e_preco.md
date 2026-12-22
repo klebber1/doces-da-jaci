@@ -10,11 +10,11 @@ rotulo: RF001
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF001 – Vitrine dos doces com foto, porção e preço |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.5 / Implementado (carrossel retirado, Revisão 14, 15/12/2026) |
+| Versão / Situação | 1.6 / Implementado (bolo de coco gelado, Revisão 15, 22/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01 – Consultar doces |
 | Requisitos relacionados | RF002, RF006, RN01, RNF004, RNF007, RNF008 |
 
-**Descrição:** O site deverá exibir, no cardápio da página inicial ("Nosso cardápio"), um cartão para cada doce à venda, agrupado por categoria (Bolos e Travessas), com foto, nome, descrição (quando houver), quantas pessoas serve e preço em reais. Uma barra de categorias, presa no alto da tela, leva a cada categoria e ao passo a passo "Como pedir". Hoje são 5 doces: bolo de fubá com cobertura de goiabada, bolo de cenoura com cobertura de chocolate, bolo de laranja e bolo de limão (R$ 24,90 cada, servem de 4 a 6 pessoas) e um cartão de encomendas de Natal até 20/12/2026 (travessa de uva, travessa de morango e torta de limão; 1 L R$ 70,00, serve de 4 a 6 pessoas; 2 L R$ 140,00, serve de 10 a 14 pessoas). A página também tem um destaque no topo com a frase "Feitos com amor para adoçar sua vida!" e fotos dos bolos.
+**Descrição:** O site deverá exibir, no cardápio da página inicial ("Nosso cardápio"), um cartão para cada doce à venda, agrupado por categoria (Bolos e Bolo gelado), com foto, nome, descrição (quando houver), quantas pessoas serve e preço em reais. Uma barra de categorias, presa no alto da tela, leva a cada categoria e ao passo a passo "Como pedir". Hoje são 5 doces: bolo de fubá com cobertura de goiabada, bolo de cenoura com cobertura de chocolate, bolo de laranja e bolo de limão (R$ 24,90 cada, servem de 4 a 6 pessoas) e o bolo de coco gelado (R$ 10,00 a unidade, na categoria Bolo gelado). As encomendas de Natal saíram do site na Revisão 15 (22/12/2026), depois do prazo de 20/12/2026. A página também tem um destaque no topo com a frase "Feitos com amor para adoçar sua vida!" e fotos dos bolos.
 
 **Justificativa:** A confeitaria precisa de um lugar único, fácil de compartilhar, onde o cliente vê o que existe e quanto custa antes de chamar no WhatsApp. Isso reduz perguntas repetidas e deixa o pedido mais rápido.
 
@@ -30,7 +30,7 @@ rotulo: RF001
 
 | # | Critério | Como verificar |
 |---|---|---|
-| 1 | O cardápio mostra os 5 cartões (4 bolos e as encomendas de Natal) nas categorias Bolos e Travessas, cada um com foto, nome, porção e preço. | Teste `index.html: cada produto tem foto, nome, preço e botão de pedido`; abrir o site. |
+| 1 | O cardápio mostra os 5 cartões (4 bolos e o bolo de coco gelado) nas categorias Bolos e Bolo gelado, cada um com foto, nome, porção ou forma de venda e preço. | Teste `index.html: cada produto tem foto, nome, preço e botão de pedido`; abrir o site. |
 | 2 | Preços no formato R$ 00,00, iguais aos informados pela confeitaria. | Teste automático do formato; conferência visual com a lista do contexto do projeto. |
 | 3 | Toda foto tem descrição (alt), largura e altura. | Teste `toda imagem tem alt, largura e altura`. |
 | 4 | Em telas de 390, 768 e 1366 px a página não tem rolagem lateral; no celular, só a fileira de bolos rola para o lado (carrossel). | Conferência no Chromium (feita em 14/12/2026). |
@@ -46,7 +46,7 @@ rotulo: RF001
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01 – Consultar doces |
-| Implementação | `public/index.html` (seções `#bolos`, `#travessas` e `#como-pedir`), `public/css/estilo.css` (classes `categorias`, `categoria`, `cartoes`, `produto`, `opcao` e `passos`), `public/img/` |
+| Implementação | `public/index.html` (seções `#bolos`, `#bolo-gelado` e `#como-pedir`), `public/css/estilo.css` (classes `categorias`, `categoria`, `cartoes`, `produto`, `opcao` e `passos`), `public/img/` |
 | Testes automatizados | `index.html: cada produto tem foto, nome, preço e botão de pedido`; `toda imagem tem alt, largura e altura` |
 | Documentos | README (seção 6), `docs/guia-de-manutencao.md` |
 
@@ -62,6 +62,7 @@ rotulo: RF001
 | Mudança (versão 1.3 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal no lugar do cartão da travessa de uva |
 | Mudança (versão 1.4 da ficha, Revisão 13) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel das encomendas de Natal |
 | Mudança (versão 1.5 da ficha, Revisão 14) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel retirado; só a foto da travessa de uva |
+| Mudança (versão 1.6 da ficha, Revisão 15) | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas; bolo de coco gelado incluído |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação
