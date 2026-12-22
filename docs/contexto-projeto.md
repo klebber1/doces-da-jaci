@@ -77,7 +77,7 @@
 
 ## 7. Próximos passos
 
-1. Em 22/12/2026 enviei a versão 1.2.6 (Revisão 15): tirei as encomendas de Natal (categoria Travessas) e incluí o bolo de coco gelado, R$ 10,00 a unidade, na categoria Bolo gelado. Antes, em 15/12/2026, a versão 1.2.5 (Revisão 14): tirei o carrossel e o cartão das encomendas de Natal voltou a ter só a foto da travessa de uva, com o enquadramento mais alto no celular para as uvas aparecerem. Antes, a versão 1.2.4 (Revisão 13): carrossel no cartão das encomendas de Natal. Antes, a versão 1.2.3 (Revisão 12): encomendas de Natal na categoria Travessas. Antes, também em 15/12/2026, a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
+1. Em 22/12/2026 enviei a versão 1.2.7 (Revisão 16): a borda de baixo dos botões da barra de categorias não aparece mais cortada (folga de `.25rem` na lista). Antes, no mesmo dia, a versão 1.2.6 (Revisão 15): tirei as encomendas de Natal (categoria Travessas) e incluí o bolo de coco gelado, R$ 10,00 a unidade, na categoria Bolo gelado. Antes, em 15/12/2026, a versão 1.2.5 (Revisão 14): tirei o carrossel e o cartão das encomendas de Natal voltou a ter só a foto da travessa de uva, com o enquadramento mais alto no celular para as uvas aparecerem. Antes, a versão 1.2.4 (Revisão 13): carrossel no cartão das encomendas de Natal. Antes, a versão 1.2.3 (Revisão 12): encomendas de Natal na categoria Travessas. Antes, também em 15/12/2026, a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
 2. Rodo o MDN HTTP Observatory de novo, para confirmar o `default-src 'none'` no ar.
 3. Eu confiro o redirecionamento do www e o certificado (Qualys SSL Labs).
 4. Eu confiro a prévia do link no WhatsApp.
@@ -100,3 +100,4 @@
 - 15/12/2026, Revisão 13: `entregas/2026-12-15-rev13-carrossel-das-travessas/` (carrossel das encomendas de Natal).
 - 15/12/2026, Revisão 14: `entregas/2026-12-15-rev14-sem-carrossel/` (carrossel retirado; só a foto da travessa de uva).
 - 22/12/2026, Revisão 15: `entregas/2026-12-22-rev15-bolo-de-coco-gelado/` (encomendas de Natal retiradas; bolo de coco gelado).
+- 22/12/2026, Revisão 16: `entregas/2026-12-22-rev16-barra-de-categorias/` (borda dos botões da barra de categorias).

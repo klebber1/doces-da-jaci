@@ -205,11 +205,16 @@ a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
   background: rgba(255, 243, 227, .95);
   /* Linha pêssego embaixo. */
   border-bottom: 1px solid var(--pessego);
-  /* Espaço interno. */
-  padding: .7rem var(--margem);
+  /* Espaço interno. Em cima e embaixo é .45rem (e não .7rem) porque a lista
+     abaixo ganhou .25rem de folga: a altura total da barra continua a mesma. */
+  padding: .45rem var(--margem);
 }
-/* Lista de atalhos em fileira centralizada; se não couber (celular), rola para o lado. */
-.categorias ul { list-style: none; padding: 0; display: flex; justify-content: center; gap: .6rem; overflow-x: auto; }
+/* Lista de atalhos em fileira centralizada; se não couber (celular), rola para o lado.
+   Correção de 22/12/2026: com overflow-x: auto, o navegador também recorta o
+   que passa da altura da lista. Sem folga, a borda de baixo das pílulas ficava
+   encostada no limite e, em algumas telas e níveis de zoom, aparecia cortada.
+   A folga de .25rem em cima e embaixo (padding) deixa a borda inteira à vista. */
+.categorias ul { list-style: none; padding: .25rem 0; display: flex; justify-content: center; gap: .6rem; overflow-x: auto; }
 /* Cada atalho é uma pílula com contorno marrom. */
 .categorias a {
   /* Texto e contador lado a lado, alinhados pelo meio. */

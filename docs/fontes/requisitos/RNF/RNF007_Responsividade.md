@@ -10,7 +10,7 @@ rotulo: RNF007
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF007 – Responsividade e exibição sempre clara |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.2 / Implementado (Revisão 11, 15/12/2026); itens 1 e 2 publicados em 06/12/2026 |
+| Versão / Situação | 1.3 / Implementado (barra de categorias com folga, Revisão 16, 22/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | — |
 
@@ -57,6 +57,7 @@ rotulo: RNF007
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Solicitação de mudança (site sempre claro) | 15/12/2026 | Kleber Franzotti das Neves | Fundo marrom escuro em alguns navegadores de celular |
 | Implementação (versão 1.2 da ficha, Revisão 11) | 15/12/2026 | Kleber Franzotti das Neves | `color-scheme: only light` nas páginas e no CSS |
+| Mudança (versão 1.3 da ficha, Revisão 16) | 22/12/2026 | Kleber Franzotti das Neves | Borda de baixo dos botões da barra de categorias não é mais cortada |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação
