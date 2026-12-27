@@ -10,11 +10,11 @@ rotulo: RF002
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF002 – Pedido pelo WhatsApp com mensagem pronta |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.5 / Implementado (Revisão 19, 27/12/2026) |
+| Versão / Situação | 1.6 / Implementado (Revisão 20, 27/12/2026) |
 | Caso(s) de uso vinculado(s) | UC02 – Pedir pelo WhatsApp |
 | Requisitos relacionados | RF001, RF003, RN02, RNF001 |
 
-**Descrição:** Cada cartão de doce deverá ter o botão "Pedir pelo WhatsApp", que abre uma conversa com o número (19) 99945-7219 já com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;". Nas travessas, feitas sob encomenda, o botão se chama "Encomendar" e a mensagem é "Olá! Quero encomendar: &lt;nome do doce&gt;". O site também deverá ter botões gerais de contato (topo, destaque, rodapé e botão flutuante). Todos os links deverão abrir em nova aba (`target="_blank"`) com `rel="noopener noreferrer"`, para o cliente não sair do site no computador.
+**Descrição:** Cada cartão de doce deverá ter o botão "Pedir pelo WhatsApp", que abre uma conversa com o número (19) 99945-7219 já com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;". Nos bolos que têm versões (desde a Revisão 20), a mensagem já termina com a pergunta: "Olá! Quero pedir: Bolo de fubá. Versão: ", "Olá! Quero pedir: Bolo de cenoura. Versão: " e "Olá! Quero pedir: Bolo de laranja. Com ou sem calda? ". Nas travessas, feitas sob encomenda, o botão se chama "Encomendar" e a mensagem é "Olá! Quero encomendar: &lt;nome do doce&gt;". O site também deverá ter botões gerais de contato (topo, destaque, rodapé e botão flutuante). Todos os links deverão abrir em nova aba (`target="_blank"`) com `rel="noopener noreferrer"`, para o cliente não sair do site no computador.
 
 **Justificativa:** Todo pedido da confeitaria é fechado no WhatsApp. A mensagem pronta poupa digitação e já diz qual doce o cliente quer. A nova aba foi pedida por mim em 06/12/2026 (Revisão 02), depois de testar no computador.
 
@@ -62,6 +62,7 @@ rotulo: RF002
 | Mudança (versão 1.3 da ficha, Revisão 15) | 22/12/2026 | Kleber Franzotti das Neves | Mensagem das encomendas de Natal retirada com a seção |
 | Mudança (versão 1.4 da ficha, Revisão 18) | 27/12/2026 | Kleber Franzotti das Neves | Mensagem de consulta de preço nas travessas |
 | Mudança (versão 1.5 da ficha, Revisão 19) | 27/12/2026 | Kleber Franzotti das Neves | Botão "Encomendar" nas travessas |
+| Mudança (versão 1.6 da ficha, Revisão 20) | 27/12/2026 | Kleber Franzotti das Neves | Mensagem dos bolos com versões pergunta a versão |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

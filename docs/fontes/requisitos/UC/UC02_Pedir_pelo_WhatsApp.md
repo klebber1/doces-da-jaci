@@ -9,7 +9,7 @@ rotulo: UC02
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC02 – Pedir pelo WhatsApp |
-| Versão / Situação | 1.5 / Implementado (Revisão 19, 27/12/2026) |
+| Versão / Situação | 1.6 / Implementado (Revisão 20, 27/12/2026) |
 | Ator principal | Cliente (visitante) |
 | Atores secundários | Confeitaria (atendimento no WhatsApp) |
 | Requisitos funcionais | RF002, RF003 |
@@ -27,7 +27,7 @@ rotulo: UC02
 ## Fluxo principal
 
 1. O cliente toca em "Pedir pelo WhatsApp" no cartão do doce.
-2. O navegador abre o link `wa.me/5519999457219` com a mensagem "Olá! Quero pedir: &lt;doce&gt;". Nas travessas (sob encomenda), a mensagem é "Olá! Quero encomendar: &lt;doce&gt;".
+2. O navegador abre o link `wa.me/5519999457219` com a mensagem "Olá! Quero pedir: &lt;doce&gt;". Nos bolos de fubá e de cenoura, a mensagem termina com "Versão: " e, no bolo de laranja, com "Com ou sem calda? ", para o cliente completar. Nas travessas (sob encomenda), a mensagem é "Olá! Quero encomendar: &lt;doce&gt;".
 3. No computador, o WhatsApp abre em nova aba e o site continua aberto.
 4. O cliente envia a mensagem.
 5. A confeitaria responde e combina quantidade, entrega e pagamento.
@@ -72,6 +72,7 @@ rotulo: UC02
 | Mudança (versão 1.3 da ficha, Revisão 15) | 22/12/2026 | Kleber Franzotti das Neves | Mensagem das encomendas de Natal retirada com a seção |
 | Mudança (versão 1.4 da ficha, Revisão 18) | 27/12/2026 | Kleber Franzotti das Neves | Mensagem de consulta de preço nas travessas |
 | Mudança (versão 1.5 da ficha, Revisão 19) | 27/12/2026 | Kleber Franzotti das Neves | Botão "Encomendar" nas travessas |
+| Mudança (versão 1.6 da ficha, Revisão 20) | 27/12/2026 | Kleber Franzotti das Neves | Mensagem dos bolos com versões pergunta a versão |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

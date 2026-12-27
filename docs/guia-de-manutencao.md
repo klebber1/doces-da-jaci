@@ -11,21 +11,23 @@ Depois de cada mudança eu rodo os testes, confiro no navegador e só então fa�
 3. Cada produto é um bloco como este (os comentários explicam cada linha):
 
 ```html
-<!-- Bolo de laranja (foto tirada de perto: sem a variação recorte, a foto preenche a área inteira) -->
+<!-- Bolo de laranja (foto com o fundo removido: a variação recorte mostra o bolo e o prato inteiros) -->
 <li class="produto">
   <!-- Foto e etiqueta de preço. -->
-  <div class="produto__foto">
+  <div class="produto__foto produto__foto--recorte">
     <!-- Foto com descrição. -->
-    <img src="img/laranja.webp" alt="Bolo de laranja" width="497" height="900" loading="lazy">
+    <img src="img/laranja-v2.webp" alt="Bolo de laranja sobre prato de vidro com pé dourado" width="760" height="733" loading="lazy">
     <!-- Preço. -->
     <p class="produto__preco">R$&nbsp;25,00</p>
   </div>
-  <!-- Textos e botão (este produto não tem descrição). -->
+  <!-- Textos e botão. -->
   <div class="produto__corpo">
     <!-- Nome do produto. -->
     <h3>Bolo de laranja</h3>
-    <!-- Botão de pedido com a mensagem pronta para este bolo. -->
-    <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20laranja" target="_blank" rel="noopener noreferrer">
+    <!-- Descrição (opcional: se o produto não tiver, apago esta linha). -->
+    <p class="produto__desc">Com ou sem calda.</p>
+    <!-- Botão de pedido com a mensagem pronta: "Olá! Quero pedir: Bolo de laranja. Com ou sem calda? ". -->
+    <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20pedir%3A%20Bolo%20de%20laranja.%20Com%20ou%20sem%20calda%3F%20" target="_blank" rel="noopener noreferrer">
       <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir<span class="so-leitor"> bolo de laranja</span>
     </a>
   </div>
@@ -61,6 +63,8 @@ O jeito mais fácil: no navegador, aperto F12, vou na aba *Console* e digito (tr
 ```js
 'https://wa.me/5519999457219?text=' + encodeURIComponent('Olá! Quero pedir: Bolo de chocolate')
 ```
+
+Quando o bolo tem versões (por exemplo, com ou sem calda), termino a mensagem com a pergunta, como `Bolo de fubá. Versão: `, para o cliente só completar.
 
 Copio o resultado para o `href="..."` do botão. Mantenho o `target="_blank" rel="noopener noreferrer"`: o teste reprova o link sem eles.
 

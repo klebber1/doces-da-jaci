@@ -10,11 +10,11 @@ rotulo: RF001
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF001 – Vitrine dos doces com foto, porção e preço |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.9 / Implementado (travessas a partir de R$ 50,00, Revisão 19, 27/12/2026) |
+| Versão / Situação | 1.10 / Implementado (fotos e textos dos bolos, Revisão 20, 27/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01 – Consultar doces |
 | Requisitos relacionados | RF002, RF006, RN01, RNF004, RNF007, RNF008 |
 
-**Descrição:** O site deverá exibir, no cardápio da página inicial ("Nosso cardápio"), um cartão para cada doce à venda, agrupado por categoria (Bolos, Bolo gelado e Travessas), com foto, nome, descrição (quando houver), quantas pessoas serve e preço em reais. Uma barra de categorias, presa no alto da tela, leva a cada categoria e ao passo a passo "Como pedir". Hoje são 5 doces: bolo de fubá com cobertura de goiabada, bolo de cenoura com cobertura de chocolate, bolo de laranja e bolo de limão (R$ 25,00 cada, servem de 4 a 6 pessoas) e o bolo de coco gelado (R$ 12,00 a unidade, na categoria Bolo gelado). A categoria Travessas (desde a Revisão 18, 27/12/2026) mostra a travessa de uva, a travessa de morango e a torta de limão, sob encomenda, com a etiqueta "a partir de R$ 50,00" junto da foto (desde a Revisão 19, para atender à Lei 10.962/2004, que pede o preço junto da imagem do produto); o valor final é combinado pelo WhatsApp. As encomendas de Natal saíram do site na Revisão 15 (22/12/2026), depois do prazo de 20/12/2026. A página também tem um destaque no topo com a frase "Feitos com amor para adoçar sua vida!" e fotos dos bolos.
+**Descrição:** O site deverá exibir, no cardápio da página inicial ("Nosso cardápio"), um cartão para cada doce à venda, agrupado por categoria (Bolos, Bolo gelado e Travessas), com foto, nome, descrição (quando houver), quantas pessoas serve e preço em reais. Uma barra de categorias, presa no alto da tela, leva a cada categoria e ao passo a passo "Como pedir". Hoje são 5 doces: bolo de fubá ("Simples, com erva-doce ou com calda de goiabada."), bolo de cenoura ("Cobertura de brigadeiro ou casquinha durinha. Também na versão formigueiro."), bolo de laranja ("Com ou sem calda.") e bolo mousse de limão ("Com raspas de limão."), a R$ 25,00 cada, servem de 4 a 6 pessoas (nomes e descrições desde a Revisão 20, 27/12/2026) e o bolo de coco gelado (R$ 12,00 a unidade, na categoria Bolo gelado). A categoria Travessas (desde a Revisão 18, 27/12/2026) mostra a travessa de uva, a travessa de morango e a torta de limão, sob encomenda, com a etiqueta "a partir de R$ 50,00" junto da foto (desde a Revisão 19, para atender à Lei 10.962/2004, que pede o preço junto da imagem do produto); o valor final é combinado pelo WhatsApp. As encomendas de Natal saíram do site na Revisão 15 (22/12/2026), depois do prazo de 20/12/2026. A página também tem um destaque no topo com a frase "Feitos com amor para adoçar sua vida!" e fotos dos bolos.
 
 **Justificativa:** A confeitaria precisa de um lugar único, fácil de compartilhar, onde o cliente vê o que existe e quanto custa antes de chamar no WhatsApp. Isso reduz perguntas repetidas e deixa o pedido mais rápido.
 
@@ -66,6 +66,7 @@ rotulo: RF001
 | Mudança (versão 1.7 da ficha, Revisão 17) | 27/12/2026 | Kleber Franzotti das Neves | Bolos a R$ 25,00 e bolo de coco gelado a R$ 12,00 |
 | Mudança (versão 1.8 da ficha, Revisão 18) | 27/12/2026 | Kleber Franzotti das Neves | Travessas só por encomenda, com preço sob consulta |
 | Mudança (versão 1.9 da ficha, Revisão 19) | 27/12/2026 | Kleber Franzotti das Neves | Travessas com preço a partir de R$ 50,00 (Lei 10.962/2004) |
+| Mudança (versão 1.10 da ficha, Revisão 20) | 27/12/2026 | Kleber Franzotti das Neves | Fotos novas de laranja e limão; nomes e descrições dos bolos |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação
