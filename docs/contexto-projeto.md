@@ -44,11 +44,11 @@
 - Estilo: alegre, profissional e clean. Layout **"Vitrine" (A)**, escolhido em 06/12/2026 entre 3 opções (A Vitrine, B Telefone em destaque, C Cardápio). Em 14/12/2026 a seção de produtos virou o cardápio **"Cartões por categoria"** (escolhido entre 3 propostas: Menu de mesa, Cartões por categoria e Editorial).
 - Frases: "Feitos com amor para adoçar sua vida!" e "Peça já! Doces à pronta entrega e sob encomenda."
 - Produtos e preços (informados em 05 e 06/12/2026):
-  - Bolo de fubá com cobertura de goiabada: R$ 24,90, serve de 4 a 6 pessoas.
-  - Bolo de cenoura com cobertura de chocolate: R$ 24,90, serve de 4 a 6 pessoas.
-  - Bolo de laranja: R$ 24,90, serve de 4 a 6 pessoas.
-  - Bolo de limão: R$ 24,90, serve de 4 a 6 pessoas.
-  - Bolo de coco gelado (desde a Revisão 15, 22/12/2026): R$ 10,00 a unidade, na categoria própria "Bolo gelado", com a descrição "Super molhadinho e cremoso" (da arte de divulgação da confeitaria). A confeitaria não informou quantas pessoas serve.
+  - Bolo de fubá com cobertura de goiabada: R$ 25,00, serve de 4 a 6 pessoas.
+  - Bolo de cenoura com cobertura de chocolate: R$ 25,00, serve de 4 a 6 pessoas.
+  - Bolo de laranja: R$ 25,00, serve de 4 a 6 pessoas.
+  - Bolo de limão: R$ 25,00, serve de 4 a 6 pessoas.
+  - Bolo de coco gelado (desde a Revisão 15, 22/12/2026): R$ 12,00 a unidade (era R$ 10,00 até a Revisão 16), na categoria própria "Bolo gelado", com a descrição "Super molhadinho e cremoso" (da arte de divulgação da confeitaria). A confeitaria não informou quantas pessoas serve.
   - Encomendas de Natal (Revisões 12 a 14): saíram do site na Revisão 15, depois do prazo de 20/12/2026.
 - Cada botão de pedido abre o WhatsApp em nova aba com a mensagem "Olá! Quero pedir: &lt;nome do doce&gt;".
 - Fontes servidas pelo próprio site (sem Google Fonts), para não enviar dados de visitantes a terceiros e permitir uma CSP rígida.
@@ -77,7 +77,7 @@
 
 ## 7. Próximos passos
 
-1. Em 22/12/2026 enviei a versão 1.2.7 (Revisão 16): a borda de baixo dos botões da barra de categorias não aparece mais cortada (folga de `.25rem` na lista). Antes, no mesmo dia, a versão 1.2.6 (Revisão 15): tirei as encomendas de Natal (categoria Travessas) e incluí o bolo de coco gelado, R$ 10,00 a unidade, na categoria Bolo gelado. Antes, em 15/12/2026, a versão 1.2.5 (Revisão 14): tirei o carrossel e o cartão das encomendas de Natal voltou a ter só a foto da travessa de uva, com o enquadramento mais alto no celular para as uvas aparecerem. Antes, a versão 1.2.4 (Revisão 13): carrossel no cartão das encomendas de Natal. Antes, a versão 1.2.3 (Revisão 12): encomendas de Natal na categoria Travessas. Antes, também em 15/12/2026, a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
+1. Em 27/12/2026 enviei a versão 1.2.8 (Revisão 17): os quatro bolos passaram de R$ 24,90 para R$ 25,00, e o bolo de coco gelado, de R$ 10,00 para R$ 12,00 a unidade. Antes, em 22/12/2026, a versão 1.2.7 (Revisão 16): a borda de baixo dos botões da barra de categorias não aparece mais cortada (folga de `.25rem` na lista). Antes, no mesmo dia, a versão 1.2.6 (Revisão 15): tirei as encomendas de Natal (categoria Travessas) e incluí o bolo de coco gelado, R$ 10,00 a unidade, na categoria Bolo gelado. Antes, em 15/12/2026, a versão 1.2.5 (Revisão 14): tirei o carrossel e o cartão das encomendas de Natal voltou a ter só a foto da travessa de uva, com o enquadramento mais alto no celular para as uvas aparecerem. Antes, a versão 1.2.4 (Revisão 13): carrossel no cartão das encomendas de Natal. Antes, a versão 1.2.3 (Revisão 12): encomendas de Natal na categoria Travessas. Antes, também em 15/12/2026, a versão 1.2.2 (Revisão 11): o site fica sempre claro (`color-scheme: only light`), sobre a 1.2.1 (Revisão 10). Limite conhecido: o modo escuro do Samsung Internet pode ignorar a declaração.
 2. Rodo o MDN HTTP Observatory de novo, para confirmar o `default-src 'none'` no ar.
 3. Eu confiro o redirecionamento do www e o certificado (Qualys SSL Labs).
 4. Eu confiro a prévia do link no WhatsApp.
@@ -101,3 +101,4 @@
 - 15/12/2026, Revisão 14: `entregas/2026-12-15-rev14-sem-carrossel/` (carrossel retirado; só a foto da travessa de uva).
 - 22/12/2026, Revisão 15: `entregas/2026-12-22-rev15-bolo-de-coco-gelado/` (encomendas de Natal retiradas; bolo de coco gelado).
 - 22/12/2026, Revisão 16: `entregas/2026-12-22-rev16-barra-de-categorias/` (borda dos botões da barra de categorias).
+- 27/12/2026, Revisão 17: `entregas/2026-12-27-rev17-novos-precos/` (bolos a R$ 25,00 e bolo de coco gelado a R$ 12,00).

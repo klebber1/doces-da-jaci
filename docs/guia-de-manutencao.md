@@ -18,7 +18,7 @@ Depois de cada mudança eu rodo os testes, confiro no navegador e só então fa�
     <!-- Foto com descrição. -->
     <img src="img/laranja.webp" alt="Bolo de laranja" width="497" height="900" loading="lazy">
     <!-- Preço. -->
-    <p class="produto__preco">R$&nbsp;24,90</p>
+    <p class="produto__preco">R$&nbsp;25,00</p>
   </div>
   <!-- Textos e botão (este produto não tem descrição). -->
   <div class="produto__corpo">
@@ -37,7 +37,7 @@ A porção dos bolos ("Todos servem de 4 a 6 pessoas.") fica uma vez só, no cab
 ## Mudar um preço
 
 1. Acho o bloco do produto.
-2. Troco o valor em `<p class="produto__preco">R$&nbsp;24,90</p>`.
+2. Troco o valor em `<p class="produto__preco">R$&nbsp;25,00</p>`.
    - Mantenho o `R$&nbsp;`: é um espaço que não deixa o "R$" se separar do número numa quebra de linha.
    - Uso vírgula e dois centavos, por exemplo `27,90`. O teste reprova outro formato.
 3. No bolo de coco gelado, o preço é da unidade; a frase "Vendido por unidade." fica no cabeçalho da categoria Bolo gelado.
