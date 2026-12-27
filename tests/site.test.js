@@ -171,8 +171,8 @@ test('index.html: cada produto tem foto, nome, preço e botão de pedido', () =>
     assert.match(p, /<img /);
     // ...tem nome...
     assert.match(p, /<h3>[^<]+<\/h3>/);
-    // ...tem preço no formato R$ 00,00 ou, nos doces só por encomenda, o aviso "Sob consulta"...
-    assert.match(p, /class="produto__preco">(?:[^<]*R\$&nbsp;\d+,\d{2}|Sob consulta)</);
+    // ...tem preço no formato R$ 00,00 (nas travessas, "a partir de R$ 00,00")...
+    assert.match(p, /class="produto__preco">[^<]*R\$&nbsp;\d+,\d{2}</);
     // ...e tem botão de pedido com mensagem pronta.
     assert.match(p, /href="https:\/\/wa\.me\/5519999457219\?text=/);
   }

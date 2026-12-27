@@ -352,16 +352,17 @@
 
     <!-- ===================== CATEGORIA: TRAVESSAS =====================
          Voltaram em 27/12/2026, agora sem data limite e sem relação com o
-         Natal: são feitas só por encomenda e o preço é combinado pelo
-         WhatsApp. Por isso a etiqueta mostra "Sob consulta" no lugar do
-         valor, e o botão abre uma mensagem pedindo o orçamento do doce. -->
+         Natal: são feitas só por encomenda. Desde 27/12/2026 a etiqueta
+         mostra o preço mínimo ("a partir de R$ 50,00"), porque a Lei
+         10.962/2004 pede o preço junto da imagem do produto; o valor final
+         é combinado na conversa do WhatsApp. -->
     <section id="travessas" class="categoria" aria-labelledby="titulo-travessas">
       <!-- Cabeçalho da categoria: título e a condição de venda, dita uma vez só. -->
       <div class="categoria__cabeca">
         <!-- Título da categoria. -->
         <h2 id="titulo-travessas">Travessas</h2>
-        <!-- Condição que vale para as três travessas. -->
-        <p>Só por encomenda. Preço sob consulta pelo WhatsApp.</p>
+        <!-- Condição e preço mínimo que valem para as três travessas. -->
+        <p>Sob encomenda, a partir de R$&nbsp;50,00.</p>
       </div>
 
       <!-- Lista de cartões, igual à dos Bolos (no celular vira carrossel). -->
@@ -373,8 +374,8 @@
           <div class="produto__foto">
             <!-- Foto com descrição. loading lazy: só baixa quando a pessoa rola perto. -->
             <img src="img/travessa-uva.webp" alt="Travessa de uva com cobertura de chocolate e raspas de chocolate" width="603" height="900" loading="lazy">
-            <!-- No lugar do preço, a etiqueta avisa que o valor é combinado na conversa. -->
-            <p class="produto__preco">Sob consulta</p>
+            <!-- Preço mínimo, junto da foto. O nbsp não deixa o "R$" separar do número. -->
+            <p class="produto__preco">a partir de R$&nbsp;50,00</p>
           </div>
           <!-- Textos e botão do cartão. -->
           <div class="produto__corpo">
@@ -382,10 +383,10 @@
             <h3>Travessa de uva</h3>
             <!-- Descrição: os ingredientes informados pela confeitaria em 06/12/2026. -->
             <p class="produto__desc">Uva verde, creme e cobertura de chocolate meio amargo.</p>
-            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar e saber o preço: Travessa de uva". -->
-            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20e%20saber%20o%20pre%C3%A7o%3A%20Travessa%20de%20uva" target="_blank" rel="noopener noreferrer">
+            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar: Travessa de uva". -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%3A%20Travessa%20de%20uva" target="_blank" rel="noopener noreferrer">
               <!-- Ícone (decorativo) e texto. O texto escondido completa o nome do doce para o leitor de tela. -->
-              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar<span class="so-leitor"> preço da travessa de uva</span>
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Encomendar<span class="so-leitor"> travessa de uva</span>
             </a>
           </div>
         </li>
@@ -394,15 +395,15 @@
         <li class="produto">
           <div class="produto__foto produto__foto--recorte">
             <img src="img/travessa-morango.webp" alt="Travessa de morango com raspas de chocolate e morangos por cima, vista de lado" width="900" height="473" loading="lazy">
-            <p class="produto__preco">Sob consulta</p>
+            <p class="produto__preco">a partir de R$&nbsp;50,00</p>
           </div>
           <div class="produto__corpo">
             <h3>Travessa de morango</h3>
             <!-- Descrição aprovada pela confeitaria em 27/12/2026 (a mesma do carrossel do Instagram). -->
             <p class="produto__desc">Creme e morango por dentro, raspas de chocolate por cima.</p>
-            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar e saber o preço: Travessa de morango". -->
-            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20e%20saber%20o%20pre%C3%A7o%3A%20Travessa%20de%20morango" target="_blank" rel="noopener noreferrer">
-              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar<span class="so-leitor"> preço da travessa de morango</span>
+            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar: Travessa de morango". -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%3A%20Travessa%20de%20morango" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Encomendar<span class="so-leitor"> travessa de morango</span>
             </a>
           </div>
         </li>
@@ -411,15 +412,15 @@
         <li class="produto">
           <div class="produto__foto produto__foto--recorte">
             <img src="img/torta-limao.webp" alt="Torta de limão com chantilly e raspas de limão, vista de cima" width="900" height="660" loading="lazy">
-            <p class="produto__preco">Sob consulta</p>
+            <p class="produto__preco">a partir de R$&nbsp;50,00</p>
           </div>
           <div class="produto__corpo">
             <h3>Torta de limão</h3>
             <!-- Descrição aprovada pela confeitaria em 27/12/2026 (a mesma do carrossel do Instagram). -->
             <p class="produto__desc">Finalizada com raspas de limão.</p>
-            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar e saber o preço: Torta de limão". -->
-            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20e%20saber%20o%20pre%C3%A7o%3A%20Torta%20de%20lim%C3%A3o" target="_blank" rel="noopener noreferrer">
-              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar<span class="so-leitor"> preço da torta de limão</span>
+            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar: Torta de limão". -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%3A%20Torta%20de%20lim%C3%A3o" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Encomendar<span class="so-leitor"> torta de limão</span>
             </a>
           </div>
         </li>

@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.2.9 (Revisão 18, 27/12/2026)**
+- Versão atual: **1.2.10 (Revisão 19, 27/12/2026)**
 
 ## Sumário
 
@@ -87,7 +87,7 @@ O que os meus testes conferem (`tests/site.test.js`):
 - nada é carregado de outro site (fontes e imagens são locais);
 - título, descrição, endereço canônico, Open Graph e dados para o Google (JSON-LD válido);
 - todos os links de WhatsApp vão para **5519999457219** e abrem em nova aba com `rel="noopener noreferrer"`;
-- os 8 produtos têm foto, nome, preço (ou "Sob consulta") e botão de pedido;
+- os 8 produtos têm foto, nome, preço em reais e botão de pedido;
 - os cabeçalhos de segurança estão no `render.yaml`;
 - `robots.txt` e `sitemap.xml` apontam para o domínio;
 - as duas páginas e o `:root` do CSS declaram `color-scheme: only light` (o site fica sempre claro).
@@ -224,6 +224,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 |---|---|---|
 | 1.2.3 (Rev. 12) | 15/12/2026 | Troquei o cartão da travessa de uva pelas encomendas de Natal, com o texto definido pela confeitaria: "Encomendas para o Natal até o dia 20/12/2026", os sabores Travessa de Uva, Travessa de Morango e Torta de Limão, e "Disponível nos tamanhos" 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). A foto continua a da travessa de uva (a única que existe). Os botões abrem o WhatsApp com "Olá! Quero encomendar para o Natal, tamanho 1 L (ou 2 L). Sabor: ", e o cliente completa o sabor. O contador da categoria Travessas passou de 1 para 3. O restante do site não mudou. Atualizei RF001, RF002, RF006, RN03, UC01, UC02, os DOCs 47, 48, 51 e 57, o guia de manutenção, os checklists e o contexto do projeto. |
 | 1.2.4 (Rev. 13) | 15/12/2026 | No cartão das encomendas de Natal, troquei a foto única por um carrossel só com CSS: a foto da travessa de uva e as ilustrações da travessa de morango e da torta de limão (`travessa-morango.webp` e `torta-limao.webp`, imagens ilustrativas até existirem fotos reais) deslizam para o lado a cada 1 segundo. Com o mouse em cima, o carrossel para; com "reduzir movimento", fica parado na foto da uva. No celular, subi o enquadramento das imagens (`object-position: 50% 32%`) para as frutas aparecerem. Teste novo CT17 (22 testes). Atualizei RF001, RNF008, UC01, os DOCs 51 e 57, o guia de manutenção e o contexto do projeto. |
+| 1.2.10 (Rev. 19) | 27/12/2026 | Travessas com o preço mínimo junto da foto: etiqueta "a partir de R$ 50,00" e cabeçalho "Sob encomenda, a partir de R$ 50,00." no lugar de "Sob consulta", para atender à Lei 10.962/2004. O botão passou a "Encomendar", com a mensagem "Olá! Quero encomendar: &lt;doce&gt;". O teste de produtos voltou a exigir valor em reais. |
 | 1.2.9 (Rev. 18) | 27/12/2026 | Categoria Travessas de volta, sem data limite: travessa de uva, travessa de morango e torta de limão, só por encomenda, com a etiqueta "Sob consulta" no lugar do preço e o botão "Consultar", que abre o WhatsApp com "Olá! Quero encomendar e saber o preço: &lt;doce&gt;". Fotos novas `travessa-uva.webp`, `travessa-morango.webp` e `torta-limao.webp`. O teste de produtos passou a contar 8 e a aceitar "Sob consulta". |
 | 1.2.8 (Rev. 17) | 27/12/2026 | Novos preços informados pela confeitaria: bolos de fubá com goiabada, cenoura com chocolate, laranja e limão de R$ 24,90 para R$ 25,00; bolo de coco gelado de R$ 10,00 para R$ 12,00 a unidade. |
 | 1.2.7 (Rev. 16) | 22/12/2026 | Corrigi a barra de categorias: a borda de baixo dos botões aparecia cortada em algumas telas, porque a lista (que rola para o lado no celular) recorta o que passa da sua altura. Dei `.25rem` de folga em cima e embaixo da lista e tirei o mesmo valor do espaço interno da barra, que continua com a mesma altura. |
