@@ -1,5 +1,5 @@
 %% Diagrama 15: mapa do site. É uma página só, dividida em seções.
-%% Eu agrupei os 5 doces dentro do "Nosso cardápio", separados nas categorias Bolos e Bolo gelado, para as linhas não se cruzarem.
+%% Eu agrupei os 8 doces dentro do "Nosso cardápio", separados nas categorias Bolos, Bolo gelado e Travessas, para as linhas não se cruzarem.
 flowchart LR
   %% Entradas: o endereço principal, a página 404 e os arquivos para o Google.
   erro["/qualquer-outro-endereço<br/>(404.html)"] -- "botão 'Ver os doces'" --> home["/ (index.html)"]
@@ -18,6 +18,11 @@ flowchart LR
     end
     subgraph gel["Bolo gelado (#bolo-gelado)"]
       p5["Bolo de coco gelado<br/>R$ 12,00 a unidade"]
+    end
+    subgraph trav["Travessas (#travessas)"]
+      p6["Travessa de uva<br/>sob consulta"]
+      p7["Travessa de morango<br/>sob consulta"]
+      p8["Torta de limão<br/>sob consulta"]
     end
     passos["Como pedir (#como-pedir)<br/>3 passos"]
   end

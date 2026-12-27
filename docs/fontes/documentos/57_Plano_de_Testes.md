@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.6 / Em vigor (aprovado por Kleber Franzotti das Neves em 22/12/2026) |
+| Versão / Situação | 1.7 / Em vigor (aprovado por Kleber Franzotti das Neves em 27/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -63,7 +63,7 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT07 | idioma, título, descrição, canonical e Open Graph | RF005 |
 | CT08 | dados estruturados (JSON-LD) são JSON válido | RF005 |
 | CT09 | todos os links de WhatsApp vão para o número certo | RF002, RF003, RN02 |
-| CT10 | cada produto tem foto, nome, preço e botão de pedido | RF001, RN01 |
+| CT10 | cada produto tem foto, nome, preço (ou "Sob consulta") e botão de pedido; são 8 produtos | RF001, RN01 |
 | CT11 | cabeçalhos de segurança presentes, com `default-src 'none'`, `script-src 'none'` e `frame-ancestors 'none'` | RNF001, RNF002, RNF011 |
 | CT12 | fontes locais e sem endereços externos | RNF003 |
 | CT13 | `robots.txt` e `sitemap.xml` apontam para o domínio | RF005 |
@@ -143,3 +143,4 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 1.4 | 15/12/2026 | Kleber Franzotti das Neves | CT17 (carrossel das encomendas de Natal, Revisão 13); total de 22 testes |
 | 1.5 | 15/12/2026 | Kleber Franzotti das Neves | CT17 retirado com o carrossel (Revisão 14); total de 21 testes |
 | 1.6 | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas e bolo de coco gelado incluído (Revisão 15); total de 21 testes |
+| 1.7 | 27/12/2026 | Kleber Franzotti das Neves | CT10 passa a contar 8 produtos e aceita "Sob consulta" no lugar do preço (Revisão 18); total de 21 testes |

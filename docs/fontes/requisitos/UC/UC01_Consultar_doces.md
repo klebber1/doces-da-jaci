@@ -9,7 +9,7 @@ rotulo: UC01
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do caso de uso | UC01 – Consultar doces |
-| Versão / Situação | 1.6 / Implementado (bolo de coco gelado, Revisão 15, 22/12/2026) |
+| Versão / Situação | 1.7 / Implementado (travessas sob consulta, Revisão 18, 27/12/2026) |
 | Ator principal | Cliente (visitante) |
 | Atores secundários | Nenhum |
 | Requisitos funcionais | RF001, RF004, RF005, RF006 |
@@ -28,13 +28,13 @@ rotulo: UC01
 
 1. O cliente abre a página inicial.
 2. O site mostra o topo (logo e botão do WhatsApp) e o destaque com a frase e as fotos.
-3. O cliente rola até "Nosso cardápio" ou toca numa categoria da barra de categorias (Bolos, Bolo gelado ou Como pedir).
-4. O site mostra os 5 cartões com foto, nome, porção e preço, agrupados em Bolos e Bolo gelado; o bolo de coco gelado mostra o preço da unidade.
+3. O cliente rola até "Nosso cardápio" ou toca numa categoria da barra de categorias (Bolos, Bolo gelado, Travessas ou Como pedir).
+4. O site mostra os 8 cartões com foto, nome e preço, agrupados em Bolos, Bolo gelado e Travessas; o bolo de coco gelado mostra o preço da unidade e as travessas mostram "Sob consulta".
 5. O cliente decide pedir (UC02) ou sai do site.
 
 ## Fluxos alternativos
 
-- A1 – Celular: os bolos aparecem num carrossel que o cliente arrasta para o lado; o bolo de coco gelado fica embaixo, na categoria Bolo gelado; o botão flutuante do WhatsApp fica sempre visível.
+- A1 – Celular: os bolos aparecem num carrossel que o cliente arrasta para o lado; o bolo de coco gelado fica embaixo, na categoria Bolo gelado, e as travessas também aparecem num carrossel; o botão flutuante do WhatsApp fica sempre visível.
 - A2 – Link compartilhado: o cliente vê antes a prévia (logo e título) no WhatsApp e então abre o site.
 
 ## Fluxos de exceção
@@ -72,6 +72,7 @@ rotulo: UC01
 | Mudança (versão 1.4 da ficha, Revisão 13) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel das encomendas de Natal |
 | Mudança (versão 1.5 da ficha, Revisão 14) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel retirado |
 | Mudança (versão 1.6 da ficha, Revisão 15) | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas; bolo de coco gelado incluído |
+| Mudança (versão 1.7 da ficha, Revisão 18) | 27/12/2026 | Kleber Franzotti das Neves | Travessas só por encomenda, com preço sob consulta |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

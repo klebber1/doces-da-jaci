@@ -163,16 +163,16 @@ test('index.html: cada produto tem foto, nome, preço e botão de pedido', () =>
   const html = ler('index.html');
   // Pego o conteúdo de cada cartão de produto.
   const produtos = [...html.matchAll(/<li class="produto">([\s\S]*?)<\/li>/g)].map(m => m[1]);
-  // Hoje são 5 produtos. Quando eu acrescentar ou tirar um, mudo este número.
-  assert.equal(produtos.length, 5, 'esperados 5 produtos');
+  // Hoje são 8 produtos (4 bolos, 1 bolo gelado e 3 travessas). Quando eu acrescentar ou tirar um, mudo este número.
+  assert.equal(produtos.length, 8, 'esperados 8 produtos');
   // Para cada produto...
   for (const p of produtos) {
     // ...tem foto...
     assert.match(p, /<img /);
     // ...tem nome...
     assert.match(p, /<h3>[^<]+<\/h3>/);
-    // ...tem preço no formato R$ 00,00...
-    assert.match(p, /class="produto__preco">[^<]*R\$&nbsp;\d+,\d{2}/);
+    // ...tem preço no formato R$ 00,00 ou, nos doces só por encomenda, o aviso "Sob consulta"...
+    assert.match(p, /class="produto__preco">(?:[^<]*R\$&nbsp;\d+,\d{2}|Sob consulta)</);
     // ...e tem botão de pedido com mensagem pronta.
     assert.match(p, /href="https:\/\/wa\.me\/5519999457219\?text=/);
   }

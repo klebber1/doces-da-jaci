@@ -163,7 +163,7 @@
     <!-- ===================== PRODUTOS (CARDÁPIO) =====================
          Layout "Cartões por categoria", escolhido em 14/12/2026.
          Cada produto é um bloco li com a classe produto, dentro da
-         categoria dele (Bolos ou Bolo gelado).
+         categoria dele (Bolos, Bolo gelado ou Travessas).
          Para mudar preço ou texto, edito só o bloco do produto.
          Para um produto novo, copio um bloco inteiro da mesma categoria e
          troco foto, nome, textos, preço e o nome do doce no link do WhatsApp.
@@ -191,6 +191,8 @@
         <li><a href="#bolos">Bolos <span class="contador">4</span></a></li>
         <!-- Atalho para o bolo gelado (vendido por unidade). O contador mostra quantos produtos a categoria tem. -->
         <li><a href="#bolo-gelado">Bolo gelado <span class="contador">1</span></a></li>
+        <!-- Atalho para as travessas (só por encomenda). O contador mostra os 3 doces. -->
+        <li><a href="#travessas">Travessas <span class="contador">3</span></a></li>
         <!-- Atalho para o passo a passo de como pedir. -->
         <li><a href="#como-pedir">Como pedir</a></li>
       </ul>
@@ -346,6 +348,87 @@
       <!-- Fecho a lista do bolo gelado. -->
       </ul>
     <!-- Fecho a categoria Bolo gelado. -->
+    </section>
+
+    <!-- ===================== CATEGORIA: TRAVESSAS =====================
+         Voltaram em 27/12/2026, agora sem data limite e sem relação com o
+         Natal: são feitas só por encomenda e o preço é combinado pelo
+         WhatsApp. Por isso a etiqueta mostra "Sob consulta" no lugar do
+         valor, e o botão abre uma mensagem pedindo o orçamento do doce. -->
+    <section id="travessas" class="categoria" aria-labelledby="titulo-travessas">
+      <!-- Cabeçalho da categoria: título e a condição de venda, dita uma vez só. -->
+      <div class="categoria__cabeca">
+        <!-- Título da categoria. -->
+        <h2 id="titulo-travessas">Travessas</h2>
+        <!-- Condição que vale para as três travessas. -->
+        <p>Só por encomenda. Preço sob consulta pelo WhatsApp.</p>
+      </div>
+
+      <!-- Lista de cartões, igual à dos Bolos (no celular vira carrossel). -->
+      <ul class="cartoes">
+
+        <!-- Travessa de uva (foto da travessa de vidro tirada de perto: sem a variação recorte, a foto preenche a área inteira, como nos bolos de laranja e limão). -->
+        <li class="produto">
+          <!-- Área da foto, com a etiqueta por cima. -->
+          <div class="produto__foto">
+            <!-- Foto com descrição. loading lazy: só baixa quando a pessoa rola perto. -->
+            <img src="img/travessa-uva.webp" alt="Travessa de uva com cobertura de chocolate e raspas de chocolate" width="603" height="900" loading="lazy">
+            <!-- No lugar do preço, a etiqueta avisa que o valor é combinado na conversa. -->
+            <p class="produto__preco">Sob consulta</p>
+          </div>
+          <!-- Textos e botão do cartão. -->
+          <div class="produto__corpo">
+            <!-- Nome do produto. -->
+            <h3>Travessa de uva</h3>
+            <!-- Descrição: os ingredientes informados pela confeitaria em 06/12/2026. -->
+            <p class="produto__desc">Uva verde, creme e cobertura de chocolate meio amargo.</p>
+            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar e saber o preço: Travessa de uva". -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20e%20saber%20o%20pre%C3%A7o%3A%20Travessa%20de%20uva" target="_blank" rel="noopener noreferrer">
+              <!-- Ícone (decorativo) e texto. O texto escondido completa o nome do doce para o leitor de tela. -->
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar<span class="so-leitor"> preço da travessa de uva</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Travessa de morango (foto de lado, que mostra o recheio). -->
+        <li class="produto">
+          <div class="produto__foto produto__foto--recorte">
+            <img src="img/travessa-morango.webp" alt="Travessa de morango com raspas de chocolate e morangos por cima, vista de lado" width="900" height="473" loading="lazy">
+            <p class="produto__preco">Sob consulta</p>
+          </div>
+          <div class="produto__corpo">
+            <h3>Travessa de morango</h3>
+            <!-- Descrição aprovada pela confeitaria em 27/12/2026 (a mesma do carrossel do Instagram). -->
+            <p class="produto__desc">Creme e morango por dentro, raspas de chocolate por cima.</p>
+            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar e saber o preço: Travessa de morango". -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20e%20saber%20o%20pre%C3%A7o%3A%20Travessa%20de%20morango" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar<span class="so-leitor"> preço da travessa de morango</span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Torta de limão (foto de cima). -->
+        <li class="produto">
+          <div class="produto__foto produto__foto--recorte">
+            <img src="img/torta-limao.webp" alt="Torta de limão com chantilly e raspas de limão, vista de cima" width="900" height="660" loading="lazy">
+            <p class="produto__preco">Sob consulta</p>
+          </div>
+          <div class="produto__corpo">
+            <h3>Torta de limão</h3>
+            <!-- Descrição aprovada pela confeitaria em 27/12/2026 (a mesma do carrossel do Instagram). -->
+            <p class="produto__desc">Finalizada com raspas de limão.</p>
+            <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar e saber o preço: Torta de limão". -->
+            <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%20e%20saber%20o%20pre%C3%A7o%3A%20Torta%20de%20lim%C3%A3o" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar<span class="so-leitor"> preço da torta de limão</span>
+            </a>
+          </div>
+        </li>
+
+      <!-- Fecho a lista de travessas. -->
+      </ul>
+      <!-- Dica que só aparece no celular, avisando que dá para arrastar os cartões. -->
+      <p class="dica-arrastar" aria-hidden="true">Arraste para o lado para ver todas as travessas →</p>
+    <!-- Fecho a categoria Travessas. -->
     </section>
 
     <!-- ===================== COMO PEDIR =====================
