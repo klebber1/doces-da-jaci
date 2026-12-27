@@ -36,10 +36,10 @@
        Limite conhecido: o modo escuro do Samsung Internet pode ignorar esta declaração. -->
   <meta name="color-scheme" content="only light">
 
-  <!-- Ícone pequeno que aparece na aba do navegador. -->
-  <link rel="icon" type="image/png" href="img/favicon.png">
+  <!-- Ícone pequeno que aparece na aba do navegador. Desde 27/12/2026 uso o selo do logo novo sem os textos (com o coração no centro), porque em 16 ou 32 px o texto não daria para ler. Arquivo com nome novo por causa do cache. -->
+  <link rel="icon" type="image/png" href="img/favicon-v2.png">
   <!-- Ícone usado quando alguém salva o site na tela inicial do iPhone. -->
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon-v2.png">
 
   <!-- ===== Prévia ao compartilhar o link (Open Graph) =====
        Quando alguém cola o endereço do site no WhatsApp ou no Facebook,
@@ -54,8 +54,8 @@
   <meta property="og:title" content="Doces da Jaci">
   <!-- Texto embaixo do título no cartão. -->
   <meta property="og:description" content="Feitos com amor para adoçar sua vida! Peça pelo WhatsApp (19) 99945-7219.">
-  <!-- Imagem do cartão (1200 x 630 px, com o selo do logo). Precisa ser o endereço completo. -->
-  <meta property="og:image" content="https://docesdajaci.com.br/img/og.jpg">
+  <!-- Imagem do cartão (1200 x 630 px, com o selo do logo novo "Bolos e Doces da Jaci"). Precisa ser o endereço completo. O nome novo (og-v2) faz o WhatsApp e o Facebook buscarem a imagem nova. -->
+  <meta property="og:image" content="https://docesdajaci.com.br/img/og-v2.jpg">
 
   <!-- ===== Fontes =====
        Uso as fontes do logo: Lobster nos títulos e Lora nos textos.
@@ -80,8 +80,8 @@
     "@type": "Bakery",
     "name": "Doces da Jaci",
     "url": "https://docesdajaci.com.br/",
-    "logo": "https://docesdajaci.com.br/img/logo-selo.png",
-    "image": "https://docesdajaci.com.br/img/og.jpg",
+    "logo": "https://docesdajaci.com.br/img/logo-selo-v3.png",
+    "image": "https://docesdajaci.com.br/img/og-v2.jpg",
     "telephone": "+55 19 99945-7219",
     "address": {
       "@type": "PostalAddress",
@@ -114,8 +114,8 @@
   <!-- ===================== CABEÇALHO =====================
        Faixa do topo: logo à esquerda e botão do WhatsApp à direita. -->
   <header class="topo">
-    <!-- Logo horizontal. O alt é o texto lido por quem não enxerga a imagem. Largura e altura evitam que a página "pule" enquanto a imagem carrega. -->
-    <img class="topo__logo" src="img/logo-horizontal-v3.png" alt="Doces da Jaci" width="528" height="220">
+    <!-- Logo horizontal novo (27/12/2026, o mesmo do Instagram). Só o logo diz "Bolos e Doces da Jaci"; o resto do site continua "Doces da Jaci". O alt é o texto lido por quem não enxerga a imagem. Largura e altura evitam que a página "pule" enquanto a imagem carrega. -->
+    <img class="topo__logo" src="img/logo-horizontal-v4.png" alt="Bolos e Doces da Jaci" width="495" height="220">
     <!-- Botão escuro com o número. Abre o WhatsApp em outra aba (target blank) e, por segurança, a outra aba não consegue mexer nesta (noopener) nem fica sabendo de onde veio (noreferrer). -->
     <a class="btn btn--escuro" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer">
       <!-- Chamo o desenho do ícone. aria-hidden: o leitor de tela ignora o ícone, porque o texto já diz tudo. -->
@@ -420,8 +420,8 @@
           </div>
           <div class="produto__corpo">
             <h3>Torta de limão</h3>
-            <!-- Descrição aprovada pela confeitaria em 27/12/2026 (a mesma do carrossel do Instagram). -->
-            <p class="produto__desc">Finalizada com raspas de limão.</p>
+            <!-- Descrição informada pela confeitaria em 27/12/2026. -->
+            <p class="produto__desc">Base crocante, mousse cremosa de limão com chantilly e raspas de limão para decorar.</p>
             <!-- Botão: abre o WhatsApp com "Olá! Quero encomendar: Torta de limão". -->
             <a class="btn btn--contorno" href="https://wa.me/5519999457219?text=Ol%C3%A1%21%20Quero%20encomendar%3A%20Torta%20de%20lim%C3%A3o" target="_blank" rel="noopener noreferrer">
               <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Encomendar<span class="so-leitor"> torta de limão</span>
@@ -461,7 +461,7 @@
        Faixa marrom no fim da página com o selo, o telefone e a cidade. -->
   <footer class="rodape">
     <!-- Selo do logo. alt vazio porque o nome da confeitaria já aparece logo acima na página. -->
-    <img src="img/logo-selo-v2.png" alt="" width="260" height="260" loading="lazy">
+    <img src="img/logo-selo-v3.png" alt="" width="260" height="260" loading="lazy">
     <!-- Chamada curta. -->
     <p>Pedidos pelo WhatsApp</p>
     <!-- Número grande, que também é link para o WhatsApp em nova aba. -->

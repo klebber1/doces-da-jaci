@@ -31,7 +31,7 @@ const DOMINIO = 'https://docesdajaci.com.br/';
 // Teste 1: os arquivos que o site precisa existem.
 test('arquivos obrigatórios existem', () => {
   // Para cada arquivo da lista...
-  for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'css/estilo.css', 'css/fontes.css', 'img/og.jpg', 'img/favicon.png']) {
+  for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'css/estilo.css', 'css/fontes.css', 'img/og-v2.jpg', 'img/favicon-v2.png']) {
     // ...confiro se ele está em public/; se não estiver, mostro qual falta.
     assert.ok(fs.existsSync(path.join(PUB, f)), `falta public/${f}`);
   }
@@ -111,8 +111,8 @@ test('index.html: idioma, título, descrição, canonical e Open Graph', () => {
   assert.match(html, /<meta name="description" content="[^"]{50,}"/);
   // Endereço oficial da página (canonical).
   assert.match(html, new RegExp(`<link rel="canonical" href="${DOMINIO}">`));
-  // Imagem de compartilhamento (prévia do link no WhatsApp e nas redes).
-  assert.match(html, /<meta property="og:image" content="https:\/\/docesdajaci\.com\.br\/img\/og\.jpg">/);
+  // Imagem de compartilhamento (prévia do link no WhatsApp e nas redes). O nome og-v2 veio com o logo novo, em 27/12/2026.
+  assert.match(html, /<meta property="og:image" content="https:\/\/docesdajaci\.com\.br\/img\/og-v2\.jpg">/);
   // Ajuste para celular.
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });

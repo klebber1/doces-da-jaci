@@ -10,11 +10,11 @@ rotulo: RF005
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RF005 – Busca no Google e prévia de link no WhatsApp |
 | Tipo de requisito | Funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado (imagem de compartilhamento com o logo novo, Revisão 21, 27/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01 – Consultar doces |
 | Requisitos relacionados | RNF003 |
 
-**Descrição:** O site deverá informar ao Google e às redes o que ele é: título, descrição, endereço canônico `https://docesdajaci.com.br/`, dados estruturados JSON-LD do tipo `Bakery` (nome, telefone, cidade), Open Graph com a imagem `og.jpg` (1200 x 630) para a prévia do link no WhatsApp, `robots.txt` liberando o site e `sitemap.xml` com a página.
+**Descrição:** O site deverá informar ao Google e às redes o que ele é: título, descrição, endereço canônico `https://docesdajaci.com.br/`, dados estruturados JSON-LD do tipo `Bakery` (nome, telefone, cidade), Open Graph com a imagem `og-v2.jpg` (1200 x 630, com o selo do logo novo "Bolos e Doces da Jaci" desde a Revisão 21) para a prévia do link no WhatsApp, `robots.txt` liberando o site e `sitemap.xml` com a página.
 
 **Justificativa:** A confeitaria vai divulgar o link no WhatsApp e quer ser encontrada por quem procura doces em Mogi Mirim. A prévia com logo e título deixa o link mais confiável.
 
@@ -45,7 +45,7 @@ rotulo: RF005
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01 – Consultar doces |
-| Implementação | `public/index.html` (cabeçalho), `public/robots.txt`, `public/sitemap.xml`, `public/img/og.jpg` |
+| Implementação | `public/index.html` (cabeçalho), `public/robots.txt`, `public/sitemap.xml`, `public/img/og-v2.jpg` |
 | Testes automatizados | 3 testes citados acima |
 | Documentos | `docs/checklists.md` (domínio) |
 
@@ -57,6 +57,7 @@ rotulo: RF005
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Mudança (versão 1.2 da ficha, Revisão 21) | 27/12/2026 | Kleber Franzotti das Neves | Imagem de compartilhamento og-v2.jpg e logo do JSON-LD com o logo novo |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação
