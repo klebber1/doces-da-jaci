@@ -80,7 +80,7 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT24 | contador: `goatcounter-v5.js` igual ao original (SHA-384) e um nome de clique único em cada um dos 12 botões do WhatsApp | RNF002, RNF009 |
 | CT25 | aviso de privacidade publicado, ligado no rodapé e no sitemap | RNF009, RN04 |
 | CT26 | ícone do Instagram no rodapé: endereço certo, nova aba, `noopener noreferrer` e nome no contador | RF002, RNF009 |
-| CT27 | "Como pedir": entrega (Mogi Mirim e Mogi Guaçu), retirada no Jd. Silvania, horário de atendimento e pagamento | RF001 |
+| CT27 | "Como pedir": entrega (Mogi Mirim e Mogi Guaçu), retirada no Jd. Silvania, taxa de entrega "a consultar pelo WhatsApp", horário de atendimento e pagamento | RF001 |
 
 Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 28.
 

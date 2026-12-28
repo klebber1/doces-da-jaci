@@ -265,6 +265,7 @@ test('como pedir: informações de entrega, retirada, horário e pagamento', () 
   assert.match(html, /<dt>Entrega ou retirada<\/dt>/);
   assert.match(html, /Jd\. Silvania/);
   assert.match(html, /Mogi Mirim e Mogi Guaçu/);
+  assert.match(html, /Taxa de entrega: a consultar pelo WhatsApp, informada antes de fechar o pedido\./);
   assert.match(html, /<dt>Horário de atendimento<\/dt>\s*<dd>Todos os dias, das 8h às 18h\.<\/dd>/);
   assert.match(html, /<dt>Pagamento<\/dt>\s*<dd>Dinheiro, Pix ou cartão\.<\/dd>/);
 });

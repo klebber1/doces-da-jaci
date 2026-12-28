@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.5.0 (Revisão 27, 28/12/2026)**
+- Versão atual: **1.5.1 (Revisão 28, 28/12/2026)**
 
 ## Sumário
 
@@ -229,6 +229,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 |---|---|---|
 | 1.2.3 (Rev. 12) | 15/12/2026 | Troquei o cartão da travessa de uva pelas encomendas de Natal, com o texto definido pela confeitaria: "Encomendas para o Natal até o dia 20/12/2026", os sabores Travessa de Uva, Travessa de Morango e Torta de Limão, e "Disponível nos tamanhos" 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). A foto continua a da travessa de uva (a única que existe). Os botões abrem o WhatsApp com "Olá! Quero encomendar para o Natal, tamanho 1 L (ou 2 L). Sabor: ", e o cliente completa o sabor. O contador da categoria Travessas passou de 1 para 3. O restante do site não mudou. Atualizei RF001, RF002, RF006, RN03, UC01, UC02, os DOCs 47, 48, 51 e 57, o guia de manutenção, os checklists e o contexto do projeto. |
 | 1.2.4 (Rev. 13) | 15/12/2026 | No cartão das encomendas de Natal, troquei a foto única por um carrossel só com CSS: a foto da travessa de uva e as ilustrações da travessa de morango e da torta de limão (`travessa-morango.webp` e `torta-limao.webp`, imagens ilustrativas até existirem fotos reais) deslizam para o lado a cada 1 segundo. Com o mouse em cima, o carrossel para; com "reduzir movimento", fica parado na foto da uva. No celular, subi o enquadramento das imagens (`object-position: 50% 32%`) para as frutas aparecerem. Teste novo CT17 (22 testes). Atualizei RF001, RNF008, UC01, os DOCs 51 e 57, o guia de manutenção e o contexto do projeto. |
+| 1.5.1 (Rev. 28) | 28/12/2026 | Taxa de entrega no quadro "Entrega ou retirada": "a consultar pelo WhatsApp, informada antes de fechar o pedido". |
 | 1.5.0 (Rev. 27) | 28/12/2026 | Informações do pedido em "Como pedir": entrega em Mogi Mirim e Mogi Guaçu no horário combinado, retirada no Jd. Silvania, atendimento todos os dias das 8h às 18h e pagamento em dinheiro, Pix ou cartão. Ícone do Instagram no rodapé, com os cliques contados (`instagram-rodape`) e citado no aviso de privacidade. 37 testes de unidade e 12 no navegador. |
 | 1.4.2 (Rev. 26) | 28/12/2026 | Só documentação: tirei os nomes de outros projetos; onde eu reaproveitei modelos, o texto diz apenas que vieram de um projeto anterior. O site não mudou. |
 | 1.4.1 (Rev. 25) | 28/12/2026 | Só documentação: os DOC-46, 47, 48, 49 e 51, que têm dados das contas, saíram do repositório (continuam no histórico do Git) e ficam com a documentação privada do projeto. O site não mudou. |
