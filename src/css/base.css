@@ -1,0 +1,75 @@
+/* Base: cores (variáveis do :root, tiradas do logo), texto, imagens, links
+   e recursos de acessibilidade usados em todas as páginas. */
+
+:root {
+  /* Esquema de cores: o site só tem a versão clara. O "only" proíbe o navegador
+     de aplicar o modo escuro automático (por exemplo, o do Chrome no Android),
+     que deixava o fundo marrom escuro. As páginas HTML têm a mesma declaração
+     numa <meta name="color-scheme">, que vale antes de este arquivo carregar. */
+  color-scheme: only light;
+  --creme: #F8D7AE;
+  --claro: #FFF3E3;
+  /* Laranja do logo: só em detalhes, porque com texto branco não dá leitura (2,7:1). */
+  --laranja: #E8804F;
+  /* Laranja forte: botões e preços, mais escuro para leitura fácil (contraste 4,6:1 com branco). */
+  --laranja-forte: #B85A2C;
+  /* Marrom do logo: textos e rodapé (contraste 9,2:1 com o creme claro). */
+  --marrom: #5B3A29;
+  --pessego: #F4B98A;
+  --branco: #FFFCF7;
+  --sombra: rgba(91, 58, 41, .25);
+  --margem: clamp(1rem, 4vw, 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: Lora, Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--marrom);
+  background: var(--claro);
+}
+
+html { scroll-behavior: smooth; }
+
+/* Imagens: sem espaço fantasma embaixo, nunca mais largas que a caixa, e altura proporcional. */
+/* O height: auto é importante: sem ele, a altura escrita no HTML deixaria a foto esticada. */
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: Lobster, cursive;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Contorno bem visível quando alguém navega pelo teclado (tecla Tab). */
+a:focus-visible { outline: 3px solid var(--marrom); outline-offset: 3px; }
+
+.icone { width: 22px; height: 22px; flex: none; }
+
+/* Texto só para leitores de tela: existe para quem não enxerga, mas fica invisível na tela. */
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Link "Pular para o cardápio" (primeiro item da página, para quem usa o teclado).
+   Fica fora da tela e só aparece no canto de cima quando recebe o foco (tecla Tab). */
+.pular {
+  position: absolute; left: 1rem; top: 1rem;
+  z-index: 20;
+  padding: .6rem 1.2rem; border-radius: 999px; background: var(--marrom); color: var(--claro);
+  font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+/* Quando recebe o foco, o link volta para a tela. */
+.pular:focus { transform: none; }
+
+/* Para quem pediu "reduzir movimento" no sistema, eu desligo animações e transições. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

@@ -44,7 +44,7 @@ rotulo: RF003
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC02 – Pedir pelo WhatsApp |
-| Implementação | `public/index.html` (classe `flutuante`), `public/css/estilo.css` (regra `@media (max-width: 760px)`) |
+| Implementação | `src/index.html` (classe `flutuante`), `src/css/` (regra `@media (max-width: 760px)`) |
 | Testes automatizados | `index.html: todos os links de WhatsApp vão para o número certo` |
 | Documentos | README (seção 8) |
 

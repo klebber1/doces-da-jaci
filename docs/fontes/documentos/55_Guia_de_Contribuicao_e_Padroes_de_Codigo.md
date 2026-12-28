@@ -9,7 +9,7 @@ rotulo: DOC-55
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-55 – Guia de Contribuição e Padrões de Código |
-| Versão / Situação | 1.1 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
+| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -37,25 +37,28 @@ Eu reuni aqui as regras que sigo para alterar o código, as páginas e a documen
 | Node.js | Versão 22 (arquivo `.node-version`) |
 | Instalação | Nenhuma: o site não tem dependências |
 | Ver o site | `npm start` (PowerShell: `npm.cmd start`) e abrir http://localhost:3000 |
-| Testes | `npm test` (PowerShell: `npm.cmd test`) |
+| Construção | `npm run construir` monta o site em `dist/` (o `npm start` e o `npm test` já constroem) |
+| Testes | `npm test` (PowerShell: `npm.cmd test`); no navegador, `npm run teste:navegador` |
 | Documentação | Em `ferramentas/documentacao/`: `npm install` uma vez e depois `npm run tudo` (gera diagramas e PDFs). No Windows, também `npx playwright install chromium` na primeira vez [A CONFIRMAR no meu computador] |
 
 ## 4. Estrutura do repositório
 
 | Pasta / arquivo | Conteúdo |
 |---|---|
-| `public/` | Tudo o que vai para a internet: páginas, CSS, fontes e imagens |
-| `tests/site.test.js` | Os 21 testes automáticos |
-| `scripts/` | Servidor local e leitor dos cabeçalhos |
-| `render.yaml` | Build, publicação e cabeçalhos do Render |
-| `docs/` | Guias, fontes da documentação (`fontes/`), diagramas, PDFs e prévias |
+| `src/` | Código-fonte do site: páginas, `dados/cardapio.json`, CSS em partes, fontes e imagens (`img/marca/`, `img/produtos/`) |
+| `dist/` | Site construído, que o Render publica. Gerado; não vai para o Git |
+| `tests/unidade/` | Os 28 testes que o Render roda antes de publicar |
+| `tests/navegador/` | Os 9 testes no navegador (Playwright e axe-core), com `package.json` próprio |
+| `scripts/` | Construção, servidor local e leitor dos cabeçalhos |
+| `render.yaml` | Build, pasta publicada, redirecionamentos e cabeçalhos do Render |
+| `docs/` | Guias, fontes da documentação (`fontes/`), diagramas (`.mmd` e `.svg`) e prévias. PDFs e PNGs são gerados e ficam fora do Git |
 | `ferramentas/documentacao/` | Gerador de diagramas e PDFs (tem `package.json` próprio) |
 
 ## 5. Padrões de código
 
 | Tema | Regra |
 |---|---|
-| Comentários | **Toda linha de código é explicada por um comentário em primeira pessoa**, como se eu mesmo tivesse escrito ("aqui eu...", "eu uso..."). |
+| Comentários | **Só os comentários necessários e pertinentes**, em primeira pessoa: o porquê de uma decisão, um cuidado que não é óbvio, uma exigência de lei ou de acessibilidade. Desde 27/12/2026; antes eu comentava cada linha. O site publicado sai sem comentários. |
 | HTML | Idioma `pt-BR`; toda imagem com `alt`, `width` e `height`; links do WhatsApp com `target="_blank"` e `rel="noopener noreferrer"`. |
 | Comentários no HTML | Não escrever trechos de atributos de verdade dentro de comentários (por exemplo um estilo ou um evento escritos por extenso), porque os testes procuram esses padrões no arquivo inteiro e reprovariam. |
 | CSS | Cores só por variáveis do `:root`; contraste mínimo 4,5:1; nada de endereço externo. |
@@ -88,3 +91,4 @@ Está em `docs/checklists.md`, seção "Antes de cada commit".
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 04 do projeto) |
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
+| 1.2 | 28/12/2026 | Kleber Franzotti das Neves | Nova estrutura (`src/`, `dist/`, `tests/unidade/`, `tests/navegador/`), construção e regra de comentários pertinentes (Revisão 22) |

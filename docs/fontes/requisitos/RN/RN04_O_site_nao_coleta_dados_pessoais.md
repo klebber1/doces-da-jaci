@@ -42,7 +42,7 @@ rotulo: RN04
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `public/`, `render.yaml` |
+| Implementação | `src/` (publicado como `dist/`), `render.yaml` |
 | Testes automatizados | `nada carregado de outro site`; `sem JavaScript` |
 | Documentos | `docs/seguranca.md` |
 

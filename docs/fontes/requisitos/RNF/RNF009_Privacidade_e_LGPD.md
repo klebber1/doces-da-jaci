@@ -42,7 +42,7 @@ rotulo: RNF009
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `public/`, `render.yaml` |
+| Implementação | `src/` (publicado como `dist/`), `render.yaml` |
 | Testes automatizados | 3 testes citados |
 | Documentos | `docs/contexto-projeto.md` (pendências) |
 

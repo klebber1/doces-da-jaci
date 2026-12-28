@@ -42,7 +42,7 @@ rotulo: RNF003
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `public/fontes/`, `public/css/fontes.css` |
+| Implementação | `src/fontes/`, `src/css/fontes.css` |
 | Testes automatizados | 2 testes citados |
 | Documentos | `docs/seguranca.md` |
 

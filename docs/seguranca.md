@@ -26,7 +26,7 @@ A CSP diz ao navegador de onde a página pode carregar coisas. O valor atual (no
 | `default-src` | `'none'` | Por padrão, tudo é bloqueado; só carrega o que eu liberei nas linhas abaixo (Revisão 06) |
 | `script-src` | `'none'` | Nenhum JavaScript roda (o site não usa) |
 | `style-src` | `'self'` | Só o CSS da pasta `css/` (nada de estilo dentro do HTML) |
-| `img-src` | `'self' data:` | Só imagens do próprio site |
+| `img-src` | `'self'` | Só imagens do próprio site (imagens `data:` deixaram de ser liberadas na versão 1.3.0, porque o site não usa) |
 | `font-src` | `'self'` | Só as fontes da pasta `fontes/` |
 | `connect-src` | `'none'` | A página não se conecta a nenhum serviço |
 | `object-src` | `'none'` | Sem plugins antigos (Flash e parecidos) |
@@ -52,7 +52,7 @@ O bloco de dados para o Google (`<script type="application/ld+json">`) não é c
 | `Cross-Origin-Opener-Policy` | `same-origin` | Isola a aba do site de janelas abertas por outros sites |
 
 ### 4. Fontes locais
-As fontes Lobster e Lora ficam na pasta `public/fontes/` (a licença SIL Open Font License 1.1 permite isso). Assim, o endereço IP dos visitantes **não** é enviado ao Google Fonts.
+As fontes Lobster e Lora ficam na pasta `src/fontes/` (publicada em `dist/fontes/`) (a licença SIL Open Font License 1.1 permite isso). Assim, o endereço IP dos visitantes **não** é enviado ao Google Fonts.
 
 ### 5. Links do WhatsApp
 Todos os botões vão para `https://wa.me/5519999457219` e abrem em nova aba com `rel="noopener noreferrer"`. Os testes conferem o número e esses atributos em cada link, para que um erro de digitação não mande clientes para outra pessoa.
@@ -66,7 +66,7 @@ Todos os botões vão para `https://wa.me/5519999457219` e abrem em nova aba com
 **Fonte única: `render.yaml`**, na seção `headers`.
 - O Render aplica esses cabeçalhos no site publicado.
 - O `scripts/servidor.js` (o `npm start`) lê o mesmo arquivo e aplica os mesmos cabeçalhos no meu computador, sem o `upgrade-insecure-requests`, que quebraria o `http://localhost`.
-- O `tests/site.test.js` reprova se algum cabeçalho importante sumir.
+- O `tests/unidade/site.test.js` reprova se algum cabeçalho importante sumir.
 
 ## Como eu confiro depois de publicar
 

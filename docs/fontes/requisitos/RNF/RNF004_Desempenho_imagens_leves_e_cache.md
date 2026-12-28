@@ -42,7 +42,7 @@ rotulo: RNF004
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `public/img/`, `render.yaml` |
+| Implementação | `src/img/`, `render.yaml` |
 | Testes automatizados | `toda imagem tem alt, largura e altura` |
 | Documentos | `docs/guia-de-manutencao.md` |
 
@@ -54,6 +54,7 @@ rotulo: RNF004
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br; CSS passou a `no-cache` (Revisão 05) |
+| Revisão 22 (versão 1.3.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Site publicado sem comentários; favicon.ico; redirecionamento das imagens antigas |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

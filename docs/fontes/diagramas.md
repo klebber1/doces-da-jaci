@@ -9,11 +9,11 @@ rotulo: DIAGRAMAS
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | Diagramas 01, 03, 05, 11, 13, 14, 15 e 16 |
-| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026). Na versão 1.1 o diagrama 13 passou a mostrar `default-src 'none'` |
+| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026). Na versão 1.1 o diagrama 13 passou a mostrar `default-src 'none'`; na 1.3, os diagramas 03, 11, 14, 16 e os fluxos do UC03 e do UC04 passaram a mostrar a construção (src/ para dist/) |
 | Data de elaboração | 06/12/2026 |
 | Elaboração | Kleber Franzotti das Neves |
 
-Eu desenhei os diagramas em Mermaid. As fontes editáveis ficam em `docs/diagramas/fontes/` e as imagens em `docs/diagramas/svg/` e `docs/diagramas/png/`. A numeração segue a do modelo do Spin; os números que faltam (MER, estados, webhook e outros) não se aplicam a um site estático sem banco de dados.
+Eu desenhei os diagramas em Mermaid. As fontes editáveis ficam em `docs/diagramas/fontes/` e as imagens em `docs/diagramas/svg/` e `docs/diagramas/png/` (os PNG são gerados e ficam fora do Git). A numeração segue a do modelo do Spin; os números que faltam (MER, estados, webhook e outros) não se aplicam a um site estático sem banco de dados.
 
 | Nº | Diagrama | Arquivo |
 |---|---|---|
@@ -42,7 +42,7 @@ Quem usa o site e para quê: o cliente consulta e pede; eu atualizo e publico.
 
 ## Diagrama 03 – Componentes
 
-Arquivos publicados, arquivos de apoio e serviços externos.
+Código-fonte, construção, arquivos publicados, testes e serviços externos (desde a versão 1.3.0).
 
 ![Diagrama 03 – Componentes](../diagramas/png/03_componentes.png)
 

@@ -45,7 +45,7 @@ rotulo: RF005
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01 – Consultar doces |
-| Implementação | `public/index.html` (cabeçalho), `public/robots.txt`, `public/sitemap.xml`, `public/img/og-v2.jpg` |
+| Implementação | `src/index.html` (cabeçalho), `src/robots.txt`, `src/sitemap.xml`, `src/img/marca/og-v2.jpg` |
 | Testes automatizados | 3 testes citados acima |
 | Documentos | `docs/checklists.md` (domínio) |
 

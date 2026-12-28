@@ -1,82 +1,105 @@
-# ============================================================================
-# Blueprint do Render da Doces da Jaci (site estático).
-# Este arquivo diz ao Render como montar e publicar o meu site.
-# Para usar: Render -> New -> Blueprint -> escolho o repositório.
-# Site estático no Render: plano gratuito, servido por CDN, com HTTPS automático.
-# Atenção: o meu scripts/cabecalhos.js lê este arquivo. Por isso eu só escrevo
-# comentários em linhas próprias (começando com #), nunca no fim de uma linha.
-# ============================================================================
-# Lista de serviços que o Render vai criar a partir deste arquivo.
+# Blueprint do Render (site estático). O scripts/cabecalhos.js lê este arquivo:
+# comentários só em linhas próprias, nunca no fim de uma linha.
 services:
-  # Tipo "web" com runtime "static" = site estático (só arquivos, sem servidor).
   - type: web
     runtime: static
-    # Nome do serviço no painel do Render (vira o endereço doces-da-jaci.onrender.com).
     name: doces-da-jaci
-    # O "build" roda os testes automáticos. Se algum falhar, o Render NÃO publica
-    # e a versão anterior continua no ar.
-    buildCommand: node --test
-    # Só a pasta public/ vai para a internet; o resto (testes, docs) fica de fora.
-    staticPublishPath: public
-    # A cada push na branch main, o Render publica sozinho.
+    # Constrói src/ -> dist/ e testa o resultado. Se algo falhar, o Render não
+    # publica e a versão anterior continua no ar.
+    buildCommand: node scripts/construir.js && node --test tests/unidade/*.test.js
+    # Até a versão 1.2.12 a pasta publicada era public/; para voltar atrás, git revert.
+    staticPublishPath: dist
     autoDeploy: true
-    # Cabeçalhos HTTP que o Render envia junto com cada arquivo.
+    # Endereços antigos das imagens (até a 1.2.12 tudo ficava em /img/). O
+    # redirecionamento permanente (301) mantém funcionando a prévia já guardada
+    # pelo WhatsApp e pelo Facebook e as fotos já indexadas pelo Google.
+    routes:
+      - type: redirect
+        source: /img/apple-touch-icon-v2.png
+        destination: /img/marca/apple-touch-icon-v2.png
+      - type: redirect
+        source: /img/favicon-v2.png
+        destination: /img/marca/favicon-v2.png
+      - type: redirect
+        source: /img/logo-horizontal-v4.png
+        destination: /img/marca/logo-horizontal-v4.png
+      - type: redirect
+        source: /img/logo-selo-v3.png
+        destination: /img/marca/logo-selo-v3.png
+      - type: redirect
+        source: /img/og-v2.jpg
+        destination: /img/marca/og-v2.jpg
+      - type: redirect
+        source: /img/cenoura.webp
+        destination: /img/produtos/cenoura.webp
+      - type: redirect
+        source: /img/coco-gelado.webp
+        destination: /img/produtos/coco-gelado.webp
+      - type: redirect
+        source: /img/fuba-goiabada.webp
+        destination: /img/produtos/fuba-goiabada.webp
+      - type: redirect
+        source: /img/laranja-v2.webp
+        destination: /img/produtos/laranja-v2.webp
+      - type: redirect
+        source: /img/limao-v2.webp
+        destination: /img/produtos/limao-v2.webp
+      - type: redirect
+        source: /img/torta-limao.webp
+        destination: /img/produtos/torta-limao.webp
+      - type: redirect
+        source: /img/travessa-morango.webp
+        destination: /img/produtos/travessa-morango.webp
+      - type: redirect
+        source: /img/travessa-uva.webp
+        destination: /img/produtos/travessa-uva.webp
     headers:
-      # ---- Segurança (valem para todas as páginas: path /*) ----
-      # CSP (política de segurança de conteúdo): por padrão eu bloqueio tudo
-      # (default-src 'none') e libero item a item só o que o site usa: CSS,
-      # imagens e fontes do próprio site (Revisão 06, recomendação do MDN HTTP
-      # Observatory). Como o site não tem JavaScript, eu proíbo scripts
-      # (script-src 'none'). Não há formulário (form-action 'none') e ninguém
-      # pode colocar o site dentro de outro (frame-ancestors 'none').
-      # Se um dia eu incluir um serviço externo, acrescento o endereço dele aqui
-      # (veja docs/seguranca.md).
+      # ---- Segurança (todas as páginas) ----
+      # CSP: bloqueio tudo e libero só CSS, imagens e fontes do próprio site.
+      # Sem JavaScript, sem formulário e sem moldura de outro site. Imagens
+      # "data:" deixaram de ser liberadas na 1.3.0, porque o site não usa.
+      # Um serviço externo novo precisa entrar aqui (veja docs/seguranca.md).
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-      # HSTS: o navegador passa a usar sempre HTTPS neste domínio por 1 ano.
-      # Eu não incluí subdomínios porque ainda não sei se haverá outros.
+        value: "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+      # HSTS de 1 ano, sem subdomínios (ainda não sei se haverá outros).
       - path: /*
         name: Strict-Transport-Security
         value: "max-age=31536000"
-      # Impede o navegador de "adivinhar" o tipo do arquivo.
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
-      # Proíbe abrir o site dentro de uma moldura (iframe) de outro site.
       - path: /*
         name: X-Frame-Options
         value: DENY
-      # Ao clicar num link para fora, só o domínio é informado, não o endereço completo.
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
-      # Desligo câmera, microfone, localização, pagamento e USB: o site não usa nada disso.
       - path: /*
         name: Permissions-Policy
         value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-      # Isola a janela do site de janelas abertas por outros sites.
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin
-      # ---- Cache (quanto tempo o navegador guarda cada arquivo) ----
-      # Página: o navegador sempre confere se há versão nova (preço novo aparece na hora).
+      # ---- Cache ----
+      # Página e CSS: o navegador confere sempre se há versão nova.
       - path: /
         name: Cache-Control
         value: no-cache
       - path: /index.html
         name: Cache-Control
         value: no-cache
-      # Fotos: 7 dias. Quando eu troco uma foto, troco também o nome do arquivo.
-      - path: /img/*
-        name: Cache-Control
-        value: "public, max-age=604800"
-      # Estilos: o navegador confere a cada visita se há versão nova (Revisão 05).
-      # Antes eram 7 dias, e uma mudança no CSS demorava a aparecer para quem já tinha visitado.
       - path: /css/*
         name: Cache-Control
         value: no-cache
-      # Fontes não mudam: 1 ano, marcadas como imutáveis.
+      # Imagens: 7 dias. Ao trocar uma foto, troco também o nome do arquivo.
+      - path: /img/*
+        name: Cache-Control
+        value: "public, max-age=604800"
+      - path: /favicon.ico
+        name: Cache-Control
+        value: "public, max-age=604800"
+      # Fontes não mudam: 1 ano, imutáveis.
       - path: /fontes/*
         name: Cache-Control
         value: "public, max-age=31536000, immutable"

@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.8 / Em vigor (aprovado por Kleber Franzotti das Neves em 27/12/2026) |
+| Versão / Situação | 1.9 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -42,12 +42,12 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 
 | Nível (ISTQB) | O que é no meu site | Ferramenta | Situação |
 |---|---|---|---|
-| Componente | Cada arquivo conferido isoladamente: HTML, CSS, `render.yaml`, `robots.txt`, `sitemap.xml` | `node --test` (21 testes) | Situação atual |
-| Sistema | O site inteiro aberto num navegador, com os mesmos cabeçalhos do Render | Chromium pelo Playwright, com `npm start` | Situação atual (manual, com roteiro) |
+| Componente | O site construído em `dist/`, arquivo por arquivo: HTML, CSS, `render.yaml`, `robots.txt`, `sitemap.xml`, e a própria construção (`cardapio.json`) | `node --test tests/unidade/*.test.js` (28 testes) | Situação atual |
+| Sistema | O site inteiro aberto num navegador, com os mesmos cabeçalhos do Render, em 6 tamanhos de tela | `npm run teste:navegador` (Playwright e axe-core, 9 testes), mais o roteiro manual | Situação atual (desde a versão 1.3.0) |
 | Integração de sistemas | O link abre o WhatsApp; a prévia do link aparece; o domínio aponta para o Render | Aparelho de verdade e ferramentas externas | Situação atual (manual) |
 | Aceitação | A confeitaria confere textos, preços e fotos num celular | Roteiro da seção 8 | Proposta |
 
-**Regressão:** os 21 testes rodam sozinhos a cada push, no build do Render. Se um falhar, o Render não publica e o site antigo continua no ar (RNF005).
+**Regressão:** os 28 testes de componente rodam sozinhos a cada push, no build do Render, logo depois da construção. Os 9 testes no navegador rodam no meu computador antes do commit, quando a mudança mexe no layout. Se um falhar, o Render não publica e o site antigo continua no ar (RNF005).
 **Confirmação:** depois de cada correção, eu rodo de novo o teste que tinha falhado e confiro no navegador o ponto corrigido.
 
 ## 5. Testes automáticos (componente e regressão)
@@ -70,8 +70,24 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT14 | nenhum segredo nem `.env` no projeto publicado | RNF009 |
 | CT15 | imagens mantêm a proporção (`height: auto`) | RNF007 |
 | CT16 | tema claro: `color-scheme: only light` nas duas páginas e no `:root` do CSS | RNF007 |
+| CT17 | construção: `dist/` sem comentários no HTML, no CSS e no SVG, marcas do cardápio trocadas e CSS junto | RNF004, RNF012 |
+| CT18 | construção: mensagem do WhatsApp codificada como antes, preço no formato "R$ 25,00" e texto do cardápio sem virar código | RF002, RN01 |
+| CT19 | construção: atalhos, contadores e seções batem com o `cardapio.json` | RF001 |
+| CT20 | construção: `sitemap.xml` com a data do dia | RF005 |
+| CT21 | `cardapio.json` válido e completo (foto existente, preço maior que zero, número do WhatsApp) | RF001, RN01 |
+| CT22 | acessibilidade: o celular não esconde o nome do botão do WhatsApp do topo | RNF008 |
+| CT23 | `render.yaml`: cada endereço antigo de imagem redireciona para um arquivo que existe | RF005, RNF004 |
 
-Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 21.
+Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 28.
+
+### Testes no navegador (`tests/navegador/navegador.js`)
+
+| ID | Teste | Requisitos |
+|---|---|---|
+| CN01 a CN06 | Em 320 x 568, 390 x 844, 844 x 390, 740 x 360, 1280 x 800 e 2560 x 1440: sem rolagem lateral, todas as fotos carregadas, nenhum erro no console (inclusive bloqueio da CSP), botão do topo com nome, axe-core sem falhas WCAG 2.0, 2.1 e 2.2 A e AA. Nos dois celulares deitados, logo com até 80 px de altura e foto do destaque dentro da tela | RNF002, RNF007, RNF008 |
+| CN07 | Teclado: o primeiro Tab mostra "Pular para o cardápio" e o Enter leva ao cardápio | RNF008 |
+| CN08 | Links: toda âncora tem destino, todo endereço interno responde 200, todo link do WhatsApp vai para o número certo em nova aba com `noopener` | RF002, RF003 |
+| CN09 | Página 404 sem erros no console e sem falhas no axe-core | RF004, RNF008 |
 
 ## 6. Testes de segurança
 
@@ -79,10 +95,10 @@ Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 21
 |---|---|---|---|---|
 | CS01 | Cabeçalhos no site publicado (CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, COOP), cookies e redirecionamento para HTTPS | MDN HTTP Observatory em docesdajaci.com.br | WSTG 4.2.7, 4.2.12, 4.2.14 | Situação atual |
 | CS02 | Certificado válido, versões de TLS e cifras | Qualys SSL Labs em docesdajaci.com.br | WSTG 4.9; Top 10 A04 | Proposta |
-| CS03 | Nenhum arquivo esquecido em `public/` (`.zip`, `.bak`, `.md`, `.yaml`, `.env`) | Hoje, o CT14 cobre `.env`. Proponho ampliar para os outros tipos | WSTG 4.2.4 | Proposta |
+| CS03 | Nenhum arquivo esquecido em `dist/` (`.zip`, `.bak`, `.md`, `.yaml`, `.env`) | O CT14 cobre `.env`, o cardápio em JSON e as partes do CSS. Como `dist/` é gerada só com o que a construção copia, o risco ficou menor | WSTG 4.2.4 | Situação atual (parcial) |
 | CS04 | Nenhum registro DNS antigo apontando para serviço desativado | Leitura da zona DNS na Hostinger | WSTG 4.2.10 | Proposta |
 | CS05 | O servidor só responde a GET e HEAD | `curl -X OPTIONS` e `curl -X POST` no endereço do site | WSTG 4.2.6 | Proposta |
-| CS06 | Dependências das ferramentas de documentação sem vulnerabilidade conhecida | `npm audit` em `ferramentas/documentacao` (o site em si não tem dependências) | Top 10 A03 | Proposta |
+| CS06 | Dependências das ferramentas de documentação sem vulnerabilidade conhecida | `npm audit` em `ferramentas/documentacao`, agora com `package-lock.json` (o site em si não tem dependências) | Top 10 A03 | Situação atual: 2 alertas de gravidade baixa no `katex`, usado pelo `mermaid` 11; a correção exige o `mermaid` 13 e não vai para o site |
 | CS07 | Verificação em duas etapas nas contas | Painel de cada serviço (GitHub, Render, Hostinger) | DOC-49 | Situação atual (confirmado em 06/12/2026) |
 
 ## 7. Testes de funcionalidade (sistema e integração)
@@ -96,7 +112,7 @@ Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 21
 | CF05 | Abrir um endereço inexistente (por exemplo `/teste`) | Página "Esta página não existe", com código 404 | Situação atual (manual) |
 | CF06 | Compartilhar o link do site numa conversa do WhatsApp | A prévia mostra o logo e o título | Proposta (num celular de verdade) |
 | CF07 | Abrir `www.docesdajaci.com.br` | Redireciona para `docesdajaci.com.br` | Proposta |
-| CF08 | Automatizar CF01 a CF05 com o Playwright | Os mesmos resultados, sem depender de conferência manual | Proposta [A DEFINIR] |
+| CF08 | Automatizar CF01 a CF05 com o Playwright | Os mesmos resultados, sem depender de conferência manual | Situação atual: CN01 a CN09, desde a versão 1.3.0. O clique que abre o WhatsApp de verdade continua manual |
 | CF09 | Abrir o site com o modo escuro automático do navegador ligado | O fundo continua creme e os textos continuam marrons | Situação atual (Chromium com escurecimento forçado, 15/12/2026). Samsung Internet: pode ignorar a declaração |
 
 ## 8. Roteiro de aceitação (para a confeitaria)
@@ -111,8 +127,8 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 
 ## 9. Critérios de entrada e de saída
 
-- **Entrada:** a mudança está comentada em primeira pessoa (DOC-55) e o histórico do `README.md` está atualizado.
-- **Saída, antes do commit:** 21 de 21 testes automáticos aprovados e CF01 a CF05 conferidos no servidor local.
+- **Entrada:** a mudança tem os comentários pertinentes, em primeira pessoa (DOC-55), e o histórico do `README.md` está atualizado.
+- **Saída, antes do commit:** 28 de 28 testes de componente aprovados; se a mudança mexe no layout, 9 de 9 testes no navegador; e o clique no WhatsApp conferido no servidor local.
 - **Saída, depois da publicação:** CS01 sem nenhum item reprovado, sempre que o `render.yaml` mudar.
 - **Defeito encontrado:** eu corrijo, faço o teste de confirmação e registro no histórico do `README.md`.
 
@@ -130,6 +146,8 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 15/12/2026 | CT01 a CT17 (22 testes), Revisão 13 | Local | 22 aprovados, 0 falhas |
 | 15/12/2026 | Carrossel no Chromium (1280 px e 390 px) e com `reducedMotion: reduce` | Servidor local, com os cabeçalhos do `render.yaml` | Imagens deslizam a cada 1 segundo; com "reduzir movimento", fica parado na foto da uva. Aprovado |
 | 15/12/2026 | CT01 a CT16 (21 testes), Revisão 14 (carrossel retirado) | Local | 21 aprovados, 0 falhas |
+| 27/12/2026 | CT01 a CT23 (28 testes), Revisão 22 | Local e cópia limpa do projeto com o mesmo comando do Render | 28 aprovados, 0 falhas |
+| 27/12/2026 | CN01 a CN09 (9 testes), Revisão 22 | Chromium no servidor local | 9 aprovados. No site anterior (1.2.12), o axe-core reprovou o botão do topo no celular (link-name) |
 | __/__/____ | CS01 depois de publicar a Revisão 06 |  |  |
 
 ## Histórico de revisões
@@ -145,3 +163,4 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 1.6 | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas e bolo de coco gelado incluído (Revisão 15); total de 21 testes |
 | 1.7 | 27/12/2026 | Kleber Franzotti das Neves | CT10 passa a contar 8 produtos e aceita "Sob consulta" no lugar do preço (Revisão 18); total de 21 testes |
 | 1.8 | 27/12/2026 | Kleber Franzotti das Neves | CT10 volta a exigir valor em reais em todos os produtos (Revisão 19); total de 21 testes |
+| 1.9 | 28/12/2026 | Kleber Franzotti das Neves | Testes sobre o site construído, CT17 a CT23 (28 testes) e testes no navegador CN01 a CN09; CF08, CS03 e CS06 atualizados (Revisão 22) |

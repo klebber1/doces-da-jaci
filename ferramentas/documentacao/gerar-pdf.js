@@ -26,7 +26,7 @@ const FONTES = path.join(RAIZ, 'docs', 'fontes');
 // Onde eu gravo os PDFs.
 const SAIDA = path.join(RAIZ, 'docs', 'pdf');
 // Pasta das fontes do site, usada no estilo do PDF.
-const PASTA_FONTES = pathToFileURL(path.join(RAIZ, 'public', 'fontes')).href;
+const PASTA_FONTES = pathToFileURL(path.join(RAIZ, 'src', 'fontes')).href;
 // Leio o meu estilo e troco {{FONTES}} pelo endereço da pasta de fontes.
 const CSS = fs.readFileSync(path.join(__dirname, 'doces-pdf.css'), 'utf8').split('{{FONTES}}').join(PASTA_FONTES);
 // Rótulos pedidos na linha de comando (se vazio, eu gero todos).

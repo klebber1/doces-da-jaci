@@ -1,0 +1,110 @@
+{
+  "_leia-me": [
+    "Cardápio do site: a construção monta daqui a barra de categorias e os cartões.",
+    "Preço é número com ponto (25.00). Fotos em src/img/produtos/.",
+    "Campos que começam com _ são anotações e são ignorados. Guia: docs/guia-de-manutencao.md."
+  ],
+  "whatsapp": "5519999457219",
+  "categorias": [
+    {
+      "id": "bolos",
+      "titulo": "Bolos",
+      "nota": "Todos servem de 4 a 6 pessoas.",
+      "dicaArrastar": "Arraste para o lado para ver todos os bolos →",
+      "produtos": [
+        {
+          "nome": "Bolo de fubá",
+          "descricao": "Simples, com erva-doce ou com calda de goiabada.",
+          "preco": 25.00,
+          "botao": "Pedir",
+          "mensagem": "Olá! Quero pedir: Bolo de fubá. Versão: ",
+          "foto": { "arquivo": "fuba-goiabada.webp", "largura": 654, "altura": 900, "alt": "Bolo de fubá com cobertura de goiabada", "recorte": true },
+          "_nota": "Descrição nas palavras da confeitaria (27/12/2026). A mensagem termina em 'Versão: ' para o cliente completar com a versão que quer."
+        },
+        {
+          "nome": "Bolo de cenoura",
+          "descricao": "Cobertura de brigadeiro ou casquinha durinha. Também na versão formigueiro.",
+          "preco": 25.00,
+          "botao": "Pedir",
+          "mensagem": "Olá! Quero pedir: Bolo de cenoura. Versão: ",
+          "foto": { "arquivo": "cenoura.webp", "largura": 900, "altura": 699, "alt": "Bolo de cenoura com cobertura de brigadeiro e granulado", "recorte": true },
+          "_nota": "A foto mostra a cobertura de brigadeiro."
+        },
+        {
+          "nome": "Bolo de laranja",
+          "descricao": "Com ou sem calda.",
+          "preco": 25.00,
+          "botao": "Pedir",
+          "mensagem": "Olá! Quero pedir: Bolo de laranja. Com ou sem calda? ",
+          "foto": { "arquivo": "laranja-v2.webp", "largura": 760, "altura": 733, "alt": "Bolo de laranja sobre prato de vidro com pé dourado", "recorte": true },
+          "_nota": "Foto nova de 27/12/2026; o nome laranja-v2 mudou por causa do cache de 7 dias das imagens."
+        },
+        {
+          "nome": "Bolo mousse de limão",
+          "descricao": "Com raspas de limão.",
+          "preco": 25.00,
+          "botao": "Pedir",
+          "mensagem": "Olá! Quero pedir: Bolo mousse de limão",
+          "foto": { "arquivo": "limao-v2.webp", "largura": 651, "altura": 760, "alt": "Bolo mousse de limão com cobertura branca e raspas de limão, sobre prato de vidro", "recorte": true },
+          "_nota": "Foto nova de 27/12/2026 (limao-v2, pelo mesmo motivo do cache)."
+        }
+      ]
+    },
+    {
+      "id": "bolo-gelado",
+      "titulo": "Bolo gelado",
+      "nota": "Vendido por unidade.",
+      "_nota": "Categoria própria desde 22/12/2026, porque o bolo gelado é vendido por unidade e a frase dos Bolos (4 a 6 pessoas) não vale para ele. Com um produto só, não há dica de arrastar.",
+      "produtos": [
+        {
+          "nome": "Bolo de coco gelado",
+          "descricao": "Super molhadinho e cremoso. Preço por unidade.",
+          "preco": 12.00,
+          "botao": "Pedir",
+          "mensagem": "Olá! Quero pedir: Bolo de coco gelado",
+          "foto": { "arquivo": "coco-gelado.webp", "largura": 790, "altura": 900, "alt": "Bolo de coco gelado com coco ralado por cima, na embalagem de alumínio com tampa", "recorte": true },
+          "_nota": "Descrição com as palavras da arte de divulgação da confeitaria. Preço desde 27/12/2026."
+        }
+      ]
+    },
+    {
+      "id": "travessas",
+      "titulo": "Travessas",
+      "nota": "Sob encomenda, a partir de R$ 50,00.",
+      "dicaArrastar": "Arraste para o lado para ver todas as travessas →",
+      "_nota": "Só por encomenda e sem data limite (desde 27/12/2026). A etiqueta mostra o preço mínimo porque a Lei 10.962/2004 pede o preço junto da imagem do produto; o valor final é combinado no WhatsApp.",
+      "produtos": [
+        {
+          "nome": "Travessa de uva",
+          "descricao": "Uva verde, creme e cobertura de chocolate meio amargo.",
+          "preco": 50.00,
+          "precoPrefixo": "a partir de",
+          "botao": "Encomendar",
+          "mensagem": "Olá! Quero encomendar: Travessa de uva",
+          "foto": { "arquivo": "travessa-uva.webp", "largura": 603, "altura": 900, "alt": "Travessa de uva com cobertura de chocolate e raspas de chocolate", "recorte": false },
+          "_nota": "Foto da travessa de vidro tirada de perto: sem recorte, a foto preenche a área inteira."
+        },
+        {
+          "nome": "Travessa de morango",
+          "descricao": "Creme e morango por dentro, raspas de chocolate por cima.",
+          "preco": 50.00,
+          "precoPrefixo": "a partir de",
+          "botao": "Encomendar",
+          "mensagem": "Olá! Quero encomendar: Travessa de morango",
+          "foto": { "arquivo": "travessa-morango.webp", "largura": 900, "altura": 473, "alt": "Travessa de morango com raspas de chocolate e morangos por cima, vista de lado", "recorte": true },
+          "_nota": "Foto de lado, que mostra o recheio."
+        },
+        {
+          "nome": "Torta de limão",
+          "descricao": "Base crocante, mousse cremosa de limão com chantilly e raspas de limão para decorar.",
+          "preco": 50.00,
+          "precoPrefixo": "a partir de",
+          "botao": "Encomendar",
+          "mensagem": "Olá! Quero encomendar: Torta de limão",
+          "foto": { "arquivo": "torta-limao.webp", "largura": 900, "altura": 660, "alt": "Torta de limão com chantilly e raspas de limão, vista de cima", "recorte": true },
+          "_nota": "Foto de cima. Descrição informada pela confeitaria em 27/12/2026."
+        }
+      ]
+    }
+  ]
+}

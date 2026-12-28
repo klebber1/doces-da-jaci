@@ -42,7 +42,7 @@ rotulo: RF006
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01 – Consultar doces; UC03 – Atualizar cardápio e preços |
-| Implementação | `public/index.html` (nenhum cartão sazonal desde a Revisão 15); `public/css/estilo.css` mantém as classes `sabores`, `sabor` e `opcoes__titulo` para o próximo produto sazonal |
+| Implementação | `src/dados/cardapio.json` (nenhum produto sazonal desde a Revisão 15). As classes `sabores`, `sabor` e `opcoes` saíram do CSS na versão 1.3.0, por falta de uso; um próximo produto sazonal ganha estilo próprio |
 | Testes automatizados | `index.html: cada produto tem foto, nome, preço e botão de pedido` |
 | Documentos | `docs/checklists.md`, `docs/guia-de-manutencao.md` |
 
@@ -56,6 +56,7 @@ rotulo: RF006
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Mudança (versão 1.2 da ficha, Revisão 12) | 15/12/2026 | Kleber Franzotti das Neves | Prazo passou para o título das encomendas de Natal |
 | Mudança (versão 1.3 da ficha, Revisão 15) | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas depois do prazo |
+| Revisão 22 (versão 1.3.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Classes de CSS sem uso retiradas |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

@@ -1,0 +1,5 @@
+# Sem nada privado no site: os robôs de busca podem ler tudo.
+User-agent: *
+Allow: /
+
+Sitemap: https://docesdajaci.com.br/sitemap.xml

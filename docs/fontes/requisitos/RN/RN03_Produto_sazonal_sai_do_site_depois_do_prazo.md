@@ -41,7 +41,7 @@ rotulo: RN03
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC03 |
-| Implementação | `public/index.html`, `tests/site.test.js` |
+| Implementação | `src/index.html`, `tests/unidade/site.test.js` |
 | Testes automatizados | `index.html: cada produto tem foto, nome, preço e botão de pedido` |
 | Documentos | `docs/guia-de-manutencao.md` |
 

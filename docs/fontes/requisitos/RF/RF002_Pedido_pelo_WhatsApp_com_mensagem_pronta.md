@@ -45,7 +45,7 @@ rotulo: RF002
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC02 – Pedir pelo WhatsApp |
-| Implementação | `public/index.html` (links `wa.me`) |
+| Implementação | `src/dados/cardapio.json` (campo `mensagem`) e `scripts/construir.js` (monta os links `wa.me`); `src/index.html` (botões gerais) |
 | Testes automatizados | `index.html: todos os links de WhatsApp vão para o número certo` |
 | Documentos | `docs/seguranca.md` (seção 5), diagrama 05 |
 

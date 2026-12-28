@@ -41,7 +41,7 @@ rotulo: RN01
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC03 |
-| Implementação | `public/index.html` |
+| Implementação | `src/index.html` |
 | Testes automatizados | `index.html: cada produto tem foto, nome, preço e botão de pedido` (formato) |
 | Documentos | `docs/contexto-projeto.md` (seção 4) |
 

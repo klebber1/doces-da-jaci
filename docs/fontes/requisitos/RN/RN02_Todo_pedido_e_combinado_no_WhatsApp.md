@@ -41,7 +41,7 @@ rotulo: RN02
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC02 |
-| Implementação | `public/index.html`, `render.yaml` (CSP) |
+| Implementação | `src/index.html`, `render.yaml` (CSP) |
 | Testes automatizados | `sem JavaScript`; `render.yaml: cabeçalhos de segurança presentes` |
 | Documentos | `docs/seguranca.md` |
 

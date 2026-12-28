@@ -56,8 +56,8 @@ rotulo: UC01
 |---|---|
 | Telas | Página inicial, página 404 |
 | Frequência de uso | Alta (porta de entrada do site) |
-| Observações | Os dados vêm direto do `public/index.html`; não há banco. |
-| Testes | `tests/site.test.js` (21 testes) |
+| Observações | Os dados vêm do `src/dados/cardapio.json`, montados na construção; não há banco. |
+| Testes | `tests/unidade/site.test.js` (28 testes) e `tests/navegador/navegador.js` (9) |
 
 ## Histórico
 

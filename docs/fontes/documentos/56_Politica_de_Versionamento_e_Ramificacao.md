@@ -9,7 +9,7 @@ rotulo: DOC-56
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-56 – Política de Versionamento e Ramificação |
-| Versão / Situação | 1.1 / Em vigor (aprovado por Kleber Franzotti das Neves em 07/12/2026) |
+| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -28,7 +28,7 @@ Eu defino aqui como cada versão do site é numerada, registrada e publicada, pa
 | Repositório | GitHub `klebber1/doces-da-jaci`, ramo único `main` |
 | Quem faz commit e push | Só eu, pelo VS Code |
 | Publicação | Render com `autoDeploy: true`: cada push na `main` vai ao ar se os testes passarem |
-| Proteção | O build roda `node --test`; com falha, nada é publicado |
+| Proteção | O build constrói o site e roda os testes de `tests/unidade/`; com falha, nada é publicado |
 | Versão | Campo `version` do `package.json` e tabela "Histórico de versões" do README |
 | Revisões | Cada entrega tem número (Revisão 01, 02...) e pasta datada em `entregas/` |
 
@@ -71,3 +71,4 @@ Se uma versão no ar tiver problema, eu faço *Revert* do commit no VS Code e pu
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 04 do projeto) |
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
+| 1.2 | 28/12/2026 | Kleber Franzotti das Neves | Build com construção do site antes dos testes (Revisão 22) |

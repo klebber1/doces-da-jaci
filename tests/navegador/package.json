@@ -1,0 +1,9 @@
+{
+  "name": "doces-da-jaci-testes-navegador",
+  "private": true,
+  "description": "Testes do site num navegador de verdade (celular, monitor, acessibilidade e links). Rodam só no meu computador, não no Render.",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}

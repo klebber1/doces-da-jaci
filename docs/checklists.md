@@ -8,7 +8,7 @@
 - [ ] Foto nova com nome novo, em `.webp`, até 900 px, com `width` e `height` corretos
 - [ ] Nenhum `.env`, zip ou arquivo pessoal na lista de arquivos do commit
 - [ ] Atualizei o histórico de versões do `README.md`
-- [ ] Código novo comentado linha a linha, em primeira pessoa (veja o DOC-55)
+- [ ] Código novo só com comentários necessários e pertinentes, em primeira pessoa (veja o DOC-55)
 
 ## Primeira publicação no Render
 
@@ -36,5 +36,4 @@
 ## Datas a lembrar
 
 - [x] **20/12/2026:** fim das encomendas de Natal. Retiradas do site em 22/12/2026 (Revisão 15).
-- [ ] A cada mudança de cardápio: atualizo o `<lastmod>` em `public/sitemap.xml`
 - [ ] A cada 6 meses: confiro se o site abre, se o WhatsApp continua o mesmo e se os preços estão certos (veja o DOC-48)

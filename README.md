@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.2.12 (Revisão 21, 27/12/2026)**
+- Versão atual: **1.3.0 (Revisão 22, 28/12/2026)**
 
 ## Sumário
 
@@ -27,38 +27,39 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 
 ```
 doces-da-jaci/
-├── public/                  ← tudo o que vai para a internet (o Render publica só esta pasta)
-│   ├── index.html           ← a página do site (produtos, preços, links)
+├── src/                     ← código-fonte do site (é aqui que eu edito)
+│   ├── index.html           ← modelo da página; o cardápio entra nas marcas @categorias e @cardapio
 │   ├── 404.html             ← página de "endereço não encontrado"
-│   ├── robots.txt           ← orientação para o Google
-│   ├── sitemap.xml          ← lista de páginas para o Google
-│   ├── css/estilo.css       ← cores, tamanhos e layout
-│   ├── css/fontes.css       ← fontes Lobster e Lora (arquivos locais)
+│   ├── robots.txt, sitemap.xml, favicon.ico
+│   ├── dados/cardapio.json  ← preços, nomes, descrições, fotos e mensagens do WhatsApp
+│   ├── css/                 ← estilo.css (índice) + base, layout, componentes, responsivo e fontes
 │   ├── fontes/              ← arquivos das fontes (.woff2)
-│   └── img/                 ← fotos, logos, ícone e imagem de compartilhamento
-├── tests/site.test.js       ← testes automáticos (npm test)
+│   └── img/                 ← marca/ (logos e ícones), produtos/ (fotos) e icones.svg
+├── scripts/construir.js     ← monta o site em dist/ (cardápio, CSS junto, sem comentários)
 ├── scripts/servidor.js      ← servidor local para ver o site (npm start)
 ├── scripts/cabecalhos.js    ← lê os cabeçalhos de segurança do render.yaml
+├── tests/unidade/           ← testes que o Render roda antes de publicar (npm test)
+├── tests/navegador/         ← testes num navegador real: celular, monitor e acessibilidade
+├── dist/                    ← site pronto, gerado pela construção (não vai para o Git)
 ├── docs/
 │   ├── *.md                 ← guias: contexto, manutenção, segurança, checklists
 │   ├── fontes/              ← textos editáveis da documentação (Markdown)
 │   │   ├── requisitos/      ← fichas Volere: RF, RN, RNF e UC
 │   │   ├── documentos/      ← DOC-46, 47, 48, 49, 51, 55, 56 e 57
-│   │   └── diagramas.md     ← caderno com os 8 diagramas
-│   ├── diagramas/           ← fontes Mermaid (.mmd), SVG e PNG
-│   ├── pdf/                 ← PDFs gerados (não edito à mão)
+│   │   └── diagramas.md     ← caderno com os diagramas
+│   ├── diagramas/           ← fontes Mermaid (.mmd) e SVG (os PNG são gerados e não vão para o Git)
 │   └── previas/             ← imagens do site em computador, tablet e celular
 ├── ferramentas/documentacao/ ← gera os diagramas e os PDFs (tem package.json próprio)
-├── render.yaml              ← configuração do Render (build, cabeçalhos de segurança, cache)
+├── render.yaml              ← configuração do Render (build, pasta publicada, redirecionamentos, cabeçalhos, cache)
 ├── package.json             ← comandos npm (sem dependências)
 ├── .node-version            ← Node.js 22
-├── .gitignore / .gitattributes
+├── .editorconfig, .gitignore, .gitattributes
 └── README.md                ← este arquivo
 ```
 
-Não há etapa de "build": eu escrevo o HTML e o CSS à mão e eles são publicados como estão.
+Desde a versão 1.3.0 existe uma etapa de construção: `npm run construir` (ou `npm start` e `npm test`, que já constroem) lê o `src/` e grava o site pronto em `dist/`, sem comentários. O Render faz o mesmo antes de publicar.
 **Não preciso instalar nada** além do Node.js 22 para o site (nenhuma dependência no `package.json`).
-Todo o código está comentado linha a linha, em primeira pessoa.
+O código leva só os comentários necessários e pertinentes, em primeira pessoa.
 
 ## 2. Ver o site no computador
 
@@ -67,10 +68,10 @@ Todo o código está comentado linha a linha, em primeira pessoa.
 3. Rodo:
    - Prompt de Comando (cmd), Linux ou Mac: `npm start`
    - PowerShell: `npm.cmd start` (o PowerShell bloqueia o `npm`)
-4. Abro **http://localhost:3000** no navegador. Para parar: `Ctrl+C`.
+4. Abro **http://localhost:3000** no navegador. Para parar: `Ctrl+C`. O `npm start` constrói o site antes de ligar o servidor.
 
 O servidor local usa os **mesmos cabeçalhos de segurança** do `render.yaml`, então o que funciona aqui funciona no Render.
-Abrir o `index.html` com duplo clique também mostra o site, mas sem os cabeçalhos.
+O servidor só aceita conexões do próprio computador. Ele não simula os redirecionamentos do `render.yaml`.
 
 ## 3. Testes
 
@@ -78,22 +79,24 @@ Abrir o `index.html` com duplo clique também mostra o site, mas sem os cabeçal
 npm test          (no PowerShell: npm.cmd test)
 ```
 
-Resultado esperado no final: `# pass 21` e `# fail 0`.
+Resultado esperado no final: `# pass 28` e `# fail 0`.
 
-O que os meus testes conferem (`tests/site.test.js`):
+O que os testes de `tests/unidade/site.test.js` conferem no site construído (`dist/`):
 - todo arquivo citado no HTML existe (foto, CSS, fonte, ícone);
 - nenhum estilo ou JavaScript dentro do HTML (senão a política de segurança bloquearia);
 - toda imagem tem texto alternativo (`alt`), largura e altura;
 - nada é carregado de outro site (fontes e imagens são locais);
 - título, descrição, endereço canônico, Open Graph e dados para o Google (JSON-LD válido);
 - todos os links de WhatsApp vão para **5519999457219** e abrem em nova aba com `rel="noopener noreferrer"`;
-- os 8 produtos têm foto, nome, preço em reais e botão de pedido;
-- os cabeçalhos de segurança estão no `render.yaml`;
-- `robots.txt` e `sitemap.xml` apontam para o domínio;
-- as duas páginas e o `:root` do CSS declaram `color-scheme: only light` (o site fica sempre claro).
+- os 8 produtos têm foto, nome, preço em reais (também para o leitor de tela) e botão de pedido;
+- os cabeçalhos de segurança e os redirecionamentos das imagens antigas estão no `render.yaml`;
+- `robots.txt` e `sitemap.xml` apontam para o domínio, e o sitemap tem a data do dia;
+- as duas páginas e o CSS declaram `color-scheme: only light` (o site fica sempre claro);
+- a construção: `cardapio.json` válido, nenhum comentário publicado, mensagens do WhatsApp e preços no formato certo.
 
-**O Render roda os testes antes de publicar** (`buildCommand: node --test` no `render.yaml`). Se algum falhar, o site novo não sobe e o antigo continua no ar.
-Quando eu acrescento ou tiro produtos, ajusto o número esperado no teste "cada produto tem foto, nome, preço e botão de pedido".
+**O Render constrói e roda esses testes antes de publicar** (`buildCommand` no `render.yaml`). Se algo falhar, o site novo não sobe e o antigo continua no ar.
+
+**Testes no navegador** (só no meu computador, não no Render): `npm run teste:navegador`. Eles abrem o site no Chromium em 6 tamanhos de tela (celular pequeno, celular em pé, iPhone e Android deitados, notebook e monitor grande) e conferem que não há rolagem para o lado, que o logo e a foto cabem no celular deitado, que o axe-core não acha falhas de acessibilidade (WCAG A e AA), que fotos e links funcionam, que a CSP não bloqueia nada e que o link "Pular para o cardápio" funciona pelo teclado. Na primeira vez: `cd tests/navegador`, `npm install` e `npx playwright install chromium`.
 
 ## 4. Publicar no Render
 
@@ -133,9 +136,9 @@ Se houver registro **CAA** na Hostinger, ele precisa liberar `letsencrypt.org` e
 
 Passo a passo completo em [docs/guia-de-manutencao.md](docs/guia-de-manutencao.md). Resumo:
 
-- **Preço ou texto:** edito o bloco do produto em `public/index.html` (cada produto começa com um comentário com o nome dele).
-- **Produto novo:** copio um bloco `<li class="produto">...</li>` inteiro da mesma categoria (Bolos, Bolo gelado ou Travessas) e troco foto, nome, textos, preço e o nome no link do WhatsApp. Depois atualizo o número da categoria na barra de categorias (`<span class="contador">`).
-- **Foto nova:** salvo em `public/img/` em `.webp`, com até 900 px no lado maior e **nome novo** (o navegador guarda as fotos por 7 dias).
+- **Preço, texto ou mensagem do WhatsApp:** edito o produto em `src/dados/cardapio.json`.
+- **Produto novo:** copio um produto inteiro no `cardapio.json`, na categoria certa, e troco os campos. A barra de categorias e o número de cada categoria se atualizam sozinhos; só ajusto o total esperado no teste.
+- **Foto nova:** salvo em `src/img/produtos/` em `.webp`, com até 900 px no lado maior e **nome novo** (o navegador guarda as fotos por 7 dias).
 - Depois de qualquer mudança: `npm test` → 0 falhas → commit → push.
 
 ## 7. Segurança
@@ -172,7 +175,7 @@ Detalhes em [docs/seguranca.md](docs/seguranca.md). Resumo:
 | Marrom | `#5B3A29` |
 | Pêssego | `#F4B98A` |
 
-Para trocar uma cor, altero só a variável no topo de `public/css/estilo.css`.
+Para trocar uma cor, altero só a variável no `:root` de `src/css/base.css`.
 Logos originais (SVG e PNG): pasta `logos/` dos arquivos do projeto.
 
 ## 10. Documentação (Volere, diagramas e PDFs)
@@ -185,8 +188,8 @@ Logos originais (SVG e PNG): pasta `logos/` dos arquivos do projeto.
 | [docs/checklists.md](docs/checklists.md) | Listas de conferência: commit, publicação, domínio, datas |
 | `docs/fontes/requisitos/` | Fichas no modelo Volere: **6 RF**, **4 RN**, **12 RNF** e **4 UC** |
 | `docs/fontes/documentos/` | DOC-46 Backup e recuperação, DOC-47 Continuidade, DOC-48 Monitoramento, DOC-49 Inventário de contas e acessos, DOC-51 Manual da proprietária, DOC-55 Guia de contribuição, DOC-56 Versionamento, DOC-57 Plano de testes |
-| `docs/diagramas/` | Diagramas 01, 03, 05, 11, 13, 14, 15, 16 e o fluxo de cada caso de uso (`.mmd`, `.svg`, `.png`) |
-| `docs/pdf/` | Todos os documentos acima em PDF, com o rodapé "RÓTULO — Doces da Jaci — página/total" |
+| `docs/diagramas/` | Diagramas 01, 03, 05, 11, 13, 14, 15, 16 e o fluxo de cada caso de uso (`.mmd` e `.svg`) |
+| `docs/pdf/` | PDFs gerados pela ferramenta. Desde a versão 1.3.0 ficam fora do Git (estão no `.gitignore`) e vão só nas entregas |
 | [docs/previas/](docs/previas/) | Imagens do site em computador, tablet e celular |
 
 Os documentos do modelo Spin sobre LGPD (35 a 41), rotação de chaves (50) e o modelo de dados (MER) **não se aplicam**: o site não coleta dados, não tem segredos nem banco. O manual do usuário (51) virou o **Manual da proprietária**, para a Jaciane. O modelo do Spin não tem plano de testes numerado, então eu criei o **DOC-57**.
@@ -214,8 +217,10 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 | `version` | Versão atual (veja o histórico abaixo) |
 | `private` | `true` impede publicar o projeto no npm por engano |
 | `description` | Uma linha dizendo o que é o projeto |
-| `scripts.start` | `npm start` liga o servidor local (`scripts/servidor.js`) |
-| `scripts.test` | `npm test` roda os testes (`node --test`) |
+| `scripts.construir` | `npm run construir` monta o site em `dist/` (`scripts/construir.js`) |
+| `scripts.start` | `npm start` constrói e liga o servidor local (`scripts/servidor.js`) |
+| `scripts.test` | `npm test` constrói e roda os testes de `tests/unidade/` |
+| `scripts.teste:navegador` | `npm run teste:navegador` constrói e roda os testes no navegador |
 | `engines.node` | Avisa que o projeto precisa do Node.js 22 ou mais novo |
 
 ## 12. Histórico de versões
@@ -224,6 +229,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 |---|---|---|
 | 1.2.3 (Rev. 12) | 15/12/2026 | Troquei o cartão da travessa de uva pelas encomendas de Natal, com o texto definido pela confeitaria: "Encomendas para o Natal até o dia 20/12/2026", os sabores Travessa de Uva, Travessa de Morango e Torta de Limão, e "Disponível nos tamanhos" 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). A foto continua a da travessa de uva (a única que existe). Os botões abrem o WhatsApp com "Olá! Quero encomendar para o Natal, tamanho 1 L (ou 2 L). Sabor: ", e o cliente completa o sabor. O contador da categoria Travessas passou de 1 para 3. O restante do site não mudou. Atualizei RF001, RF002, RF006, RN03, UC01, UC02, os DOCs 47, 48, 51 e 57, o guia de manutenção, os checklists e o contexto do projeto. |
 | 1.2.4 (Rev. 13) | 15/12/2026 | No cartão das encomendas de Natal, troquei a foto única por um carrossel só com CSS: a foto da travessa de uva e as ilustrações da travessa de morango e da torta de limão (`travessa-morango.webp` e `torta-limao.webp`, imagens ilustrativas até existirem fotos reais) deslizam para o lado a cada 1 segundo. Com o mouse em cima, o carrossel para; com "reduzir movimento", fica parado na foto da uva. No celular, subi o enquadramento das imagens (`object-position: 50% 32%`) para as frutas aparecerem. Teste novo CT17 (22 testes). Atualizei RF001, RNF008, UC01, os DOCs 51 e 57, o guia de manutenção e o contexto do projeto. |
+| 1.3.0 (Rev. 22) | 28/12/2026 | Reorganização do projeto depois da varredura de 27/12/2026, sem mudar textos, fotos nem links. Código-fonte em `src/` e site construído em `dist/` por `scripts/construir.js`, que monta o cardápio a partir de `src/dados/cardapio.json` e publica sem comentários (index.html de 29,8 KB para 15,4 KB, CSS de 22,9 KB para 8,4 KB). CSS dividido em base, layout, componentes e responsivo; CSS sem uso retirado; ícone do WhatsApp em `img/icones.svg`; `favicon.ico`; data do sitemap automática. Imagens em `img/marca/` e `img/produtos/`, com redirecionamento permanente dos endereços antigos. Celular deitado: o cardápio começa logo depois da primeira tela (antes 1,9 tela no iPhone e 3,3 no Android). Acessibilidade: nome do botão do topo no celular, link "Pular para o cardápio", preço lido depois do nome, aviso de nova aba, botão redondo dentro do rodapé e visível no alto contraste. Barra de categorias opaca, topo alinhado no monitor grande, prévia de compartilhamento completa. Segurança: CSP sem `data:`, servidor local mais robusto e só local, `package-lock.json` na ferramenta de documentação. PDFs e PNGs da documentação fora do Git. Comentários só os pertinentes. 28 testes de unidade e 9 no navegador (Playwright e axe-core). |
 | 1.2.12 (Rev. 21) | 27/12/2026 | Logo novo, o mesmo do Instagram, que diz "Bolos e Doces da Jaci" (só o logo; os textos do site seguem "Doces da Jaci"): `logo-horizontal-v4.png` no topo e `logo-selo-v3.png` no rodapé, na página 404 e no JSON-LD. Ícones `favicon-v2.png` e `apple-touch-icon-v2.png` com o selo sem texto, e imagem de compartilhamento `og-v2.jpg`. Apaguei `logo-horizontal-v3.png`, `logo-selo-v2.png`, `logo-selo.png`, `favicon.png`, `apple-touch-icon.png` e `og.jpg`; os testes passaram a conferir os nomes novos. Descrição nova da torta de limão: "Base crocante, mousse cremosa de limão com chantilly e raspas de limão para decorar." |
 | 1.2.11 (Rev. 20) | 27/12/2026 | Fotos novas dos bolos de laranja e de limão, com o prato inteiro e o fundo removido (`laranja-v2.webp` e `limao-v2.webp`; as antigas foram apagadas). Novos nomes e descrições dos bolos, nas palavras da confeitaria: "Bolo de fubá" (simples, com erva-doce ou com calda de goiabada), "Bolo de cenoura" (cobertura de brigadeiro ou casquinha durinha, também na versão formigueiro), "Bolo de laranja" (com ou sem calda) e "Bolo mousse de limão" (com raspas de limão), todos a R$ 25,00. A mensagem do WhatsApp dos bolos com versões já pergunta a versão. |
 | 1.2.10 (Rev. 19) | 27/12/2026 | Travessas com o preço mínimo junto da foto: etiqueta "a partir de R$ 50,00" e cabeçalho "Sob encomenda, a partir de R$ 50,00." no lugar de "Sob consulta", para atender à Lei 10.962/2004. O botão passou a "Encomendar", com a mensagem "Olá! Quero encomendar: &lt;doce&gt;". O teste de produtos voltou a exigir valor em reais. |

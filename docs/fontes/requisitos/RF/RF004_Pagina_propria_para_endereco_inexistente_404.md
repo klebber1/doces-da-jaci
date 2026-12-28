@@ -24,7 +24,7 @@ rotulo: RF004
 
 <small>Alta:  deve ter prioridade sobre as outras. Média: deve ser feita depois das de prioridade maior. Baixa: as últimas a serem feitas.</small>
 
-**Material de apoio:** Arquivo `public/404.html`.
+**Material de apoio:** Arquivo `src/404.html`.
 
 ## Critérios de aceitação (Fit Criterion)
 
@@ -43,7 +43,7 @@ rotulo: RF004
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01 – Consultar doces |
-| Implementação | `public/404.html`, `scripts/servidor.js` (servidor local) |
+| Implementação | `src/404.html`, `scripts/servidor.js` (servidor local) |
 | Testes automatizados | `404.html: ...` (5 testes) |
 | Documentos | `docs/checklists.md` (primeira publicação) |
 

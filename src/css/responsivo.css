@@ -1,0 +1,69 @@
+/* Ajustes por tela: 1. até 760 px (celular em pé); 2. até 360 px;
+   3. celular deitado (pouca altura); 4. alto contraste do sistema. */
+
+@media (max-width: 760px) {
+  .topo__logo { height: 96px; }
+  /* No botão do topo, eu escondo só o número e deixo o ícone.
+     O :not(.so-leitor) mantém o texto "WhatsApp (abre em nova aba)" para o leitor de tela:
+     antes a regra escondia todos os span, e o botão ficava sem nome no celular (correção de 27/12/2026). */
+  .topo .btn span:not(.so-leitor) { display: none; }
+  .destaque { grid-template-columns: 1fr; text-align: center; padding-bottom: 2rem; }
+  .destaque p { margin-inline: auto; }
+  .palco { width: min(100%, 300px); margin-inline: auto; }
+  .categorias ul { justify-content: flex-start; }
+  .cartoes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem .2rem 1rem; }
+  /* Cada cartão ocupa 78% da tela (no máximo 320 px), deixando o próximo aparecer na beirada (convida a arrastar).
+     O limite de 320 px evita cartões enormes no celular deitado. */
+  .produto { flex: 0 0 min(78%, 320px); scroll-snap-align: start; }
+  .dica-arrastar { display: block; text-align: center; font-size: .85rem; font-style: italic; }
+  /* Espaço extra embaixo para o botão flutuante não cobrir o fim do rodapé. */
+  .rodape { padding-bottom: 88px; }
+  .flutuante {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--laranja-forte);
+    color: #fff;
+    box-shadow: 0 6px 16px var(--sombra);
+    /* Borda transparente: não aparece normalmente, mas vira um círculo visível
+       no modo de alto contraste, que apaga o fundo laranja (correção de 27/12/2026). */
+    border: 2px solid transparent;
+  }
+  .flutuante .icone { width: 28px; height: 28px; }
+}
+
+@media (max-width: 360px) {
+  /* Botão flutuante um pouco menor e mais perto do canto, para cobrir menos o conteúdo
+     (em 320 px ele cobria a ponta do botão "Peça já"). 52 px continua confortável para o dedo. */
+  .flutuante { width: 52px; height: 52px; right: .6rem; bottom: .6rem; }
+  .btn--destaque { padding-inline: 1.2rem; font-size: 1.05rem; }
+}
+
+/* Vale para qualquer largura, porque o iPhone deitado tem 844 px de largura e ficava
+   fora da regra do celular: o logo de 220 px ocupava mais da metade da tela.
+   No Android deitado (740 px), o destaque virava uma coluna só e a foto ocupava duas telas. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .topo { padding-block: .5rem; }
+  .topo__logo { height: 72px; }
+  /* No topo, o número volta a aparecer, porque há largura de sobra. */
+  .topo .btn span:not(.so-leitor) { display: inline; }
+  .destaque { grid-template-columns: 1.4fr 1fr; text-align: left; padding-block: 1rem 2rem; }
+  .destaque h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+  .destaque p { margin: .6rem 0 1.2rem; font-size: 1.1rem; }
+  /* Fotos do destaque limitadas a 70 % da altura da tela, para não passar de uma tela. */
+  .palco { width: min(100%, 70vh); }
+}
+
+/* ---------- 4. Modo de alto contraste do sistema ---------- */
+/* No alto contraste (forced-colors), o sistema troca as cores da página pelas dele.
+   Os botões em pílula ganham contorno, para continuarem com cara de botão sem o fundo colorido. */
+@media (forced-colors: active) {
+  .btn, .categorias a, .produto__preco { border: 2px solid; }
+}

@@ -9,7 +9,7 @@ rotulo: DOC-47
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-47 – Plano de Continuidade e Contingência |
-| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 22/12/2026) |
+| Versão / Situação | 1.4 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -37,7 +37,7 @@ Eu escrevi este plano para que a confeitaria continue recebendo pedidos mesmo se
 | Site fora do ar | Eu ou um cliente não consegue abrir | Confiro o status do Render (status.render.com). A confeitaria avisa nos status do WhatsApp que os pedidos seguem pelo número. |
 | Domínio fora do ar | O `.com.br` não abre, mas o `.onrender.com` abre | Confiro na Hostinger se o domínio venceu ou se os registros DNS mudaram (DOC-46, DOC-49). Enquanto isso, divulgo o endereço `.onrender.com`. |
 | Deploy com erro | O Render mostra falha na aba *Events* | Nada sai do ar: com teste falhando, o Render não publica. Eu corrijo e publico de novo. |
-| Preço ou produto errado no ar | Aviso da confeitaria ou de cliente | Corrijo no `index.html` (UC03) e publico (UC04). Até lá, a confeitaria confirma o preço certo na conversa. |
+| Preço ou produto errado no ar | Aviso da confeitaria ou de cliente | Corrijo no `src/dados/cardapio.json` (UC03) e publico (UC04). Até lá, a confeitaria confirma o preço certo na conversa. |
 | Produto sazonal vencido | Data da RN03 (nenhum produto sazonal no ar desde 22/12/2026) | Retiro o produto do site (guia de manutenção). |
 | Render encerra o plano gratuito ou muda as regras | Aviso por e-mail do Render | Avalio outro serviço de site estático. O site não depende de nada do Render além dos cabeçalhos do `render.yaml` [A DEFINIR quando acontecer]. |
 
@@ -59,3 +59,4 @@ Eu não coloquei aqui telefones pessoais nem e-mails: eles ficam na agenda de ca
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
 | 1.2 | 15/12/2026 | Kleber Franzotti das Neves | Prazo de 20/12/2026 passou a valer para as encomendas de Natal (Revisão 12) |
 | 1.3 | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas depois do prazo (Revisão 15) |
+| 1.4 | 28/12/2026 | Kleber Franzotti das Neves | Correção de preço e produto passa a ser feita no `cardapio.json` (Revisão 22) |

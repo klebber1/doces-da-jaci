@@ -46,7 +46,7 @@ rotulo: RF001
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01 – Consultar doces |
-| Implementação | `public/index.html` (seções `#bolos`, `#bolo-gelado`, `#travessas` e `#como-pedir`), `public/css/estilo.css` (classes `categorias`, `categoria`, `cartoes`, `produto`, `opcao` e `passos`), `public/img/` |
+| Implementação | `src/index.html` e `src/dados/cardapio.json` (seções `#bolos`, `#bolo-gelado`, `#travessas` e `#como-pedir`), `src/css/` (classes `categorias`, `categoria`, `cartoes`, `produto`, `opcao` e `passos`), `src/img/` |
 | Testes automatizados | `index.html: cada produto tem foto, nome, preço e botão de pedido`; `toda imagem tem alt, largura e altura` |
 | Documentos | README (seção 6), `docs/guia-de-manutencao.md` |
 

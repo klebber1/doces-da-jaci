@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lista de páginas para o Google; a construção troca @data pela data do dia. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://docesdajaci.com.br/</loc>
+    <lastmod>@data</lastmod>
+  </url>
+</urlset>

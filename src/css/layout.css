@@ -1,0 +1,100 @@
+/* Grandes áreas da página: topo, destaque, cardápio, "Como pedir",
+   rodapé e a página 404. */
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--margem);
+  max-width: 1200px; margin-inline: auto;
+}
+/* Logo do topo: 220 px de altura no computador, largura proporcional.
+   Começou com 72 px (ilegível), passou a 136 px na Revisão 03 e a 220 px na Revisão 05. */
+.topo__logo { height: 220px; width: auto; }
+
+.destaque {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  /* Largura máxima, para não espalhar demais em telas grandes. */
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem var(--margem) 4rem;
+}
+
+.destaque h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+
+.destaque p { font-size: 1.25rem; max-width: 30ch; margin: 1rem 0 2rem; }
+
+.palco { position: relative; aspect-ratio: 1; }
+
+.palco::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: var(--creme);
+  border: 10px dotted var(--pessego);
+}
+
+.palco img { position: absolute; filter: drop-shadow(0 18px 18px var(--sombra)); }
+
+.palco__a { width: 62%; left: 2%; top: 30%; }
+
+.palco__b { width: 46%; right: 0; top: 6%; }
+
+.cardapio { text-align: center; padding: 3rem var(--margem) 1.5rem; border-top: 1px solid var(--pessego); }
+
+.cardapio h2 { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+
+.cardapio p { margin-top: .4rem; font-size: 1.1rem; }
+
+.categoria {
+  max-width: 1200px; margin: auto;
+  padding: 2.5rem var(--margem) 1rem;
+  scroll-margin-top: 4rem;
+}
+
+.categoria__cabeca { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.4rem; }
+
+.categoria__cabeca h2 { font-size: 2.4rem; }
+
+.categoria__cabeca p { font-style: italic; }
+
+.passos { max-width: 1200px; margin: 2.5rem auto 4rem; padding: 0 var(--margem); text-align: center; scroll-margin-top: 4rem; }
+
+.passos h2 { font-size: 2.2rem; margin-bottom: 1.6rem; }
+
+.passos ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6rem 1.2rem; counter-reset: passo; }
+
+.passos li { counter-increment: passo; position: relative; padding: 2.2rem 1.2rem 1.3rem; border: 2px dashed var(--pessego); border-radius: 16px; }
+
+.passos li::before {
+  content: counter(passo);
+  position: absolute; top: -1.2rem; left: 50%; transform: translateX(-50%);
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--laranja-forte); color: #fff; font-family: Lobster, cursive; font-size: 1.3rem;
+}
+
+.rodape { background: var(--marrom); color: var(--claro); text-align: center; padding: 3rem 1rem; }
+/* Selo do rodapé: 260 px (era 140 px até a Revisão 04), centralizado, com espaço embaixo. */
+.rodape img { width: 260px; margin: 0 auto 1rem; }
+
+.rodape__tel {
+  display: block;
+  margin: .3rem 0 1rem;
+  font-family: Lobster, cursive;
+  font-size: 2.2rem;
+  text-decoration: none;
+  /* Referência de posição para o texto só para leitor de tela que fica dentro do link. */
+  position: relative;
+}
+
+.erro { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 3rem 1rem; }
+
+.erro img { width: 180px; margin: 0 auto 1.5rem; }
+
+.erro h1 { font-size: 2.6rem; margin-bottom: .5rem; }
+
+.erro p { margin-bottom: 1.5rem; }

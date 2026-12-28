@@ -10,7 +10,7 @@ rotulo: RNF007
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF007 – Responsividade e exibição sempre clara |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.3 / Implementado (barra de categorias com folga, Revisão 16, 22/12/2026) |
+| Versão / Situação | 1.4 / Implementado (celular deitado e telas estreitas, Revisão 22, 28/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | — |
 
@@ -43,8 +43,8 @@ rotulo: RNF007
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `public/css/estilo.css` (inclusive `color-scheme: only light` no `:root`); `<meta name="color-scheme">` em `public/index.html` e `public/404.html` |
-| Testes automatizados | `css: imagens ... mantêm a proporção (height: auto)`; `tema claro: color-scheme "only light" nas páginas e no :root do CSS` |
+| Implementação | `src/css/` (inclusive `color-scheme: only light` no `:root`); `<meta name="color-scheme">` em `src/index.html` e `src/404.html` |
+| Testes automatizados | CN01 a CN06 (sem rolagem lateral em 6 telas); `css: imagens ... mantêm a proporção (height: auto)`; `tema claro: color-scheme "only light" nas páginas e no :root do CSS` |
 | Documentos | README (seção 8) |
 
 ## Histórico
@@ -58,6 +58,7 @@ rotulo: RNF007
 | Solicitação de mudança (site sempre claro) | 15/12/2026 | Kleber Franzotti das Neves | Fundo marrom escuro em alguns navegadores de celular |
 | Implementação (versão 1.2 da ficha, Revisão 11) | 15/12/2026 | Kleber Franzotti das Neves | `color-scheme: only light` nas páginas e no CSS |
 | Mudança (versão 1.3 da ficha, Revisão 16) | 22/12/2026 | Kleber Franzotti das Neves | Borda de baixo dos botões da barra de categorias não é mais cortada |
+| Revisão 22 (versão 1.3.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Celular deitado (logo baixo, destaque em duas colunas), botão redondo menor em telas estreitas, topo alinhado no monitor grande, barra de categorias opaca |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Código-fonte da página inicial. A construção (scripts/construir.js) troca
+     @categorias e @cardapio pelo cardápio de src/dados/cardapio.json e tira os
+     comentários. Preço, nome, descrição e foto dos doces mudam no cardapio.json. -->
+<!-- Abro a página e digo que o idioma é português do Brasil: ajuda o leitor de tela a pronunciar certo e o Google a entender o idioma. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- Faço a página ocupar a largura real da tela do celular, sem zoom inicial. Sem isso, o celular mostraria a versão de computador encolhida. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doces da Jaci | Bolos e doces caseiros em Mogi Mirim</title>
+  <meta name="description" content="Doces da Jaci: bolos e doces feitos com amor em Mogi Mirim (SP), à pronta entrega e sob encomenda. Peça pelo WhatsApp (19) 99945-7219.">
+  <link rel="canonical" href="https://docesdajaci.com.br/">
+  <meta name="theme-color" content="#E8804F">
+  <meta name="color-scheme" content="only light">
+  <!-- Ícone pequeno que aparece na aba do navegador. Desde 27/12/2026 uso o selo do logo novo sem os textos (com o coração no centro), porque em 16 ou 32 px o texto não daria para ler. Arquivo com nome novo por causa do cache. -->
+  <link rel="icon" type="image/png" href="img/marca/favicon-v2.png">
+  <link rel="apple-touch-icon" href="img/marca/apple-touch-icon-v2.png">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://docesdajaci.com.br/">
+  <meta property="og:title" content="Doces da Jaci">
+  <meta property="og:description" content="Feitos com amor para adoçar sua vida! Peça pelo WhatsApp (19) 99945-7219.">
+  <meta property="og:image" content="https://docesdajaci.com.br/img/marca/og-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- Descrição da imagem para quem não enxerga. -->
+  <meta property="og:image:alt" content="Selo do logo Bolos e Doces da Jaci com chapéu de chef, morangos e bolinho">
+  <meta property="og:site_name" content="Doces da Jaci">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Peço ao navegador para baixar a Lobster logo no começo, porque ela aparece no título principal; assim o título não "pisca" trocando de fonte. -->
+  <link rel="preload" href="fontes/lobster-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <!-- ===== Dados para o Google (JSON-LD) =====
+       Bloco de dados (não é código que executa) que diz ao Google que este
+       site é de uma confeitaria, com nome, telefone e cidade.
+       Coloco aqui só informações confirmadas: não há endereço completo,
+       horário nem CNPJ porque ainda não existem ou não foram definidos. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Doces da Jaci",
+    "url": "https://docesdajaci.com.br/",
+    "logo": "https://docesdajaci.com.br/img/marca/logo-selo-v3.png",
+    "image": "https://docesdajaci.com.br/img/marca/og-v2.jpg",
+    "telephone": "+55 19 99945-7219",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mogi Mirim",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Link "Pular para o cardápio": é o primeiro item da página para quem navega pelo teclado (tecla Tab).
+       Fica escondido e só aparece quando recebe o foco; leva direto ao cardápio, sem passar pelos botões do topo.
+       O desenho do ícone do WhatsApp, que ficava aqui, agora está em img/icones.svg. -->
+  <a class="pular" href="#cardapio">Pular para o cardápio</a>
+  <header class="topo">
+    <!-- Logo horizontal novo (27/12/2026, o mesmo do Instagram). Só o logo diz "Bolos e Doces da Jaci"; o resto do site continua "Doces da Jaci". O alt é o texto lido por quem não enxerga a imagem. Largura e altura evitam que a página "pule" enquanto a imagem carrega. -->
+    <img class="topo__logo" src="img/marca/logo-horizontal-v4.png" alt="Bolos e Doces da Jaci" width="495" height="220">
+    <!-- Botão escuro com o número. Abre o WhatsApp em outra aba (target blank) e, por segurança, a outra aba não consegue mexer nesta (noopener) nem fica sabendo de onde veio (noreferrer). -->
+    <a class="btn btn--escuro" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer">
+      <!-- Chamo o desenho do ícone. aria-hidden: o leitor de tela ignora o ícone, porque o texto já diz tudo. -->
+      <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
+      <span>(19) 99945-7219</span>
+      <!-- Texto lido só pelo leitor de tela: diz que o botão é do WhatsApp e que abre outra aba. No celular, o CSS esconde só o número, e este texto continua dando nome ao botão. -->
+      <span class="so-leitor"> WhatsApp (abre em nova aba)</span>
+    </a>
+  </header>
+  <!-- Conteúdo principal da página. O main ajuda o leitor de tela a pular direto para cá. -->
+  <main>
+    <section class="destaque">
+      <div>
+        <h1>Feitos com amor para adoçar sua vida!</h1>
+        <p>Doces à pronta entrega e sob encomenda. Escolha o seu e peça pelo WhatsApp.</p>
+        <a class="btn btn--destaque" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer">
+          <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
+          Peça já: (19)&nbsp;99945-7219
+          <!-- Complemento lido só pelo leitor de tela. -->
+          <span class="so-leitor"> no WhatsApp (abre em nova aba)</span>
+        </a>
+      </div>
+      <!-- Coluna da direita: o "palco" com o círculo pontilhado e duas fotos. aria-hidden porque as fotos aqui são só decoração (os mesmos bolos aparecem com descrição na lista). -->
+      <div class="palco" aria-hidden="true">
+        <!-- Bolo de cenoura, maior, embaixo à esquerda. alt vazio porque é decorativo. -->
+        <img class="palco__a" src="img/produtos/cenoura.webp" alt="" width="900" height="699">
+        <img class="palco__b" src="img/produtos/fuba-goiabada.webp" alt="" width="654" height="900">
+      </div>
+    </section>
+    
+    <div class="cardapio" id="cardapio">
+      <h2>Nosso cardápio</h2>
+      <p>Escolha o seu doce e peça pelo WhatsApp.</p>
+    </div>
+    <nav class="categorias" aria-label="Categorias do cardápio">
+      <ul>
+        <!-- @categorias -->
+        
+        <li><a href="#como-pedir">Como pedir</a></li>
+      </ul>
+    </nav>
+    <!-- @cardapio -->
+    <section id="como-pedir" class="passos" aria-labelledby="titulo-passos">
+      <h2 id="titulo-passos">Como pedir</h2>
+      <!-- Lista numerada (ol), porque a ordem dos passos importa. O número de cada passo é desenhado pelo CSS. -->
+      <ol>
+        <li><strong>Escolha o seu doce</strong> aqui no cardápio.</li>
+        <li><strong>Toque em “Pedir”.</strong> O WhatsApp abre com a mensagem pronta.</li>
+        <li><strong>Combine os detalhes</strong> do pedido na conversa.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="rodape">
+    <!-- Selo do logo. alt vazio porque o nome da confeitaria já aparece logo acima na página. -->
+    <img src="img/marca/logo-selo-v3.png" alt="" width="260" height="260" loading="lazy">
+    <p>Pedidos pelo WhatsApp</p>
+    <a class="rodape__tel" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer">(19) 99945-7219<span class="so-leitor"> no WhatsApp (abre em nova aba)</span></a>
+    <p>Mogi Mirim, São Paulo</p>
+    <p>docesdajaci.com.br</p>
+    <!-- ===== Botão redondo do WhatsApp =====
+         Fica fixo no canto de baixo da tela. O CSS só mostra este botão no
+         celular (até 760 px de largura). aria-label é o texto lido pelo
+         leitor de tela, já que o botão só tem o ícone. Ele fica dentro do
+         rodapé para o leitor de tela anunciá-lo numa região da página
+         (antes ficava solto, fora de main e de footer). -->
+    <a class="flutuante" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp (19) 99945-7219 (abre em nova aba)">
+      <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
+    </a>
+  </footer>
+</body>
+</html>

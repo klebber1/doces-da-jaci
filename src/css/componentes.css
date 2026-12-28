@@ -1,0 +1,98 @@
+/* Peças reaproveitadas: botões, barra de categorias, cartões dos doces
+   e botão flutuante do WhatsApp. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  /* Referência de posição para o texto só para leitor de tela (so-leitor) que fica dentro do botão: sem isso, esse texto invisível se posiciona pela página e, no carrossel do celular, cria rolagem lateral. */
+  position: relative;
+  transition: transform .15s, background-color .15s, color .15s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn--escuro { background: var(--marrom); color: var(--claro); }
+
+.btn--destaque { background: var(--laranja-forte); color: #fff; font-size: 1.15rem; padding: 1rem 1.8rem; }
+
+.btn--contorno { border: 2px solid var(--marrom); padding: .5rem 1.1rem; font-size: .95rem; }
+
+.btn--contorno:hover { background: var(--marrom); color: var(--claro); }
+
+.categorias {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--claro);
+  border-bottom: 1px solid var(--pessego);
+  /* Espaço interno. Em cima e embaixo é .45rem (e não .7rem) porque a lista
+     abaixo ganhou .25rem de folga: a altura total da barra continua a mesma. */
+  padding: .45rem var(--margem);
+}
+/* Lista de atalhos em fileira centralizada; se não couber (celular), rola para o lado.
+   Correção de 22/12/2026: com overflow-x: auto, o navegador também recorta o
+   que passa da altura da lista. Sem folga, a borda de baixo das pílulas ficava
+   encostada no limite e, em algumas telas e níveis de zoom, aparecia cortada.
+   A folga de .25rem em cima e embaixo (padding) deixa a borda inteira à vista. */
+.categorias ul { list-style: none; padding: .25rem 0; display: flex; justify-content: center; gap: .6rem; overflow-x: auto; }
+
+.categorias a {
+  display: inline-flex; align-items: center; gap: .45rem;
+  white-space: nowrap;
+  padding: .45rem 1rem; border: 1.5px solid var(--marrom); border-radius: 999px;
+  text-decoration: none; font-weight: 600; font-size: .95rem;
+  transition: background-color .15s, color .15s;
+}
+
+.categorias a:hover { background: var(--marrom); color: var(--claro); }
+
+.contador {
+  display: inline-grid; place-items: center;
+  min-width: 1.4rem; height: 1.4rem;
+  border-radius: 999px; background: var(--laranja-forte); color: #fff; font-size: .75rem;
+}
+
+.cartoes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+
+.produto {
+  display: flex; flex-direction: column;
+  background: var(--branco); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 8px 22px var(--sombra);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.produto:hover { transform: translateY(-4px); box-shadow: 0 14px 28px var(--sombra); }
+
+.produto__foto { position: relative; aspect-ratio: 4 / 3; background: var(--creme); }
+/* Foto padrão (tirada de perto): cobre a área inteira, cortando as sobras. Uso position absolute para a altura real da foto não esticar o cartão. */
+.produto__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.produto__foto--recorte img { object-fit: contain; padding: 8%; filter: drop-shadow(0 10px 10px var(--sombra)); }
+
+.produto__preco {
+  position: absolute; left: .8rem; bottom: .8rem;
+  /* Pílula marrom com texto claro (contraste alto sobre qualquer foto). */
+  padding: .3rem .8rem; border-radius: 999px; background: var(--marrom); color: var(--claro);
+  font-weight: 600;
+}
+
+/* Corpo do cartão: cresce para que os botões fiquem alinhados na base de todos os cartões da linha. */
+/* Corpo do cartão: cresce para que os botões fiquem alinhados na base de todos os cartões da linha.
+   position: relative serve de referência para o preço escrito só para o leitor de tela (so-leitor),
+   que fica dentro do nome do produto; sem isso ele se posicionaria pela página. */
+.produto__corpo { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; padding: 1rem 1.2rem 1.3rem; }
+
+.produto h3 { font-size: 1.45rem; }
+
+.produto__desc { font-size: .95rem; }
+
+.produto__corpo > .btn { margin-top: auto; }
+
+.dica-arrastar { display: none; }
+
+.flutuante { display: none; }

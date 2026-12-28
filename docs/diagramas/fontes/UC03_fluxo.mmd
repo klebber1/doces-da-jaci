@@ -1,6 +1,6 @@
 %% Fluxo do UC03: atualizar cardápio e preços.
 flowchart TB
-  a(["Início: confeitaria informa mudança"]) --> b["Eu edito public/index.html<br/>(e a foto, se houver)"]
+  a(["Início: confeitaria informa mudança"]) --> b["Eu edito src/dados/cardapio.json<br/>(e a foto, se houver)"]
   b --> c["Ajusto o número de produtos<br/>no teste, se mudou"]
   c --> d["npm test"]
   d --> e{"0 falhas?"}

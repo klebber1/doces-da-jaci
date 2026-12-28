@@ -44,7 +44,7 @@ rotulo: RNF002
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `render.yaml`, `public/*.html` |
+| Implementação | `render.yaml`, `src/*.html` |
 | Testes automatizados | testes de CSP e JavaScript |
 | Documentos | `docs/seguranca.md` |
 
@@ -58,6 +58,7 @@ rotulo: RNF002
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Mudança (versão 1.2 da ficha, Revisão 06) | 07/12/2026 | Kleber Franzotti das Neves | `default-src 'none'`, por recomendação do MDN HTTP Observatory |
 | Publicação no ar (versão 1.2 da ficha, Revisão 10) | 14/12/2026 | Kleber Franzotti das Neves | Revisões 06 a 08 publicadas junto com a versão 1.2.1 do site |
+| Revisão 22 (versão 1.3.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Imagens data: deixam de ser liberadas na CSP (img-src só self) |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

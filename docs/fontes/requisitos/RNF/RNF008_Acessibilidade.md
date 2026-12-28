@@ -10,7 +10,7 @@ rotulo: RNF008
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF008 – Acessibilidade |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.3 / Implementado (carrossel retirado, Revisão 14, 15/12/2026) |
+| Versão / Situação | 1.4 / Implementado (correções da varredura, Revisão 22, 28/12/2026) |
 | Caso(s) de uso vinculado(s) | UC01, UC02 |
 | Requisitos relacionados | — |
 
@@ -42,8 +42,8 @@ rotulo: RNF008
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC01, UC02 |
-| Implementação | `public/css/estilo.css`, `public/index.html` |
-| Testes automatizados | `toda imagem tem alt, largura e altura` |
+| Implementação | `src/css/`, `src/index.html` |
+| Testes automatizados | `toda imagem tem alt, largura e altura`; CT22; CN01 a CN09 (axe-core) |
 | Documentos | README (seção 8) |
 
 ## Histórico
@@ -56,6 +56,7 @@ rotulo: RNF008
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Mudança (versão 1.2 da ficha, Revisão 13) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel com parada para "reduzir movimento"; limite da WCAG 2.2.2 aceito |
 | Mudança (versão 1.3 da ficha, Revisão 14) | 15/12/2026 | Kleber Franzotti das Neves | Carrossel retirado; o limite da WCAG 2.2.2 deixou de existir |
+| Revisão 22 (versão 1.3.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Nome do botão do topo no celular, link Pular para o cardápio, preço lido depois do nome, aviso de nova aba, botão redondo no rodapé e visível no alto contraste; testes com axe-core |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

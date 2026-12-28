@@ -5,7 +5,7 @@ flowchart LR
   e2 -- "0 falhas" --> e3["3. Confiro com<br/>npm start"]
   e3 --> e4["4. Commit e push<br/>na main"]
   e4 --> e5["5. Render inicia<br/>o deploy"]
-  e5 --> e6{"6. node --test<br/>no Render"}
+  e5 --> e6{"6. Construção e testes<br/>no Render"}
   e6 -- "falhou" --> e7["Deploy cancelado:<br/>versão anterior<br/>continua no ar"]
-  e6 -- "passou" --> e8["7. Publica public/<br/>na CDN"]
+  e6 -- "passou" --> e8["7. Publica dist/<br/>na CDN"]
   e8 --> e9["8. Confiro no site<br/>(aba Events e navegador)"]

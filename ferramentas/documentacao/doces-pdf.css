@@ -4,7 +4,7 @@
    Doces da Jaci (as mesmas cores e fontes do site). Eu segui a estrutura do
    modelo de PDF do Spin, trocando as cores e as fontes.
    O texto {{FONTES}} é trocado pelo gerar-pdf.js pelo caminho da pasta
-   public/fontes do site.
+   src/fontes do site.
    ========================================================================== */
 
 /* Fonte dos títulos: Lobster, a mesma do nome no logo. */

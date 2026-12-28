@@ -1,40 +1,42 @@
-%% Diagrama 03: componentes do site e como eles se ligam.
-%% Não há servidor de aplicação nem banco: só arquivos estáticos.
+%% Diagrama 03: componentes do site e como eles se ligam (desde a versão 1.3.0).
+%% Não há servidor de aplicação nem banco: só arquivos estáticos, montados na construção.
 flowchart TB
-  %% Componentes publicados (pasta public/).
-  subgraph pub["public/ (vai para a internet)"]
-    index["index.html<br/>página com os 5 doces"]
-    erro["404.html<br/>endereço inexistente"]
-    css["css/estilo.css<br/>cores e layout"]
-    fontes["css/fontes.css +<br/>fontes/*.woff2<br/>Lobster e Lora"]
-    img["img/<br/>fotos .webp, logos,<br/>ícones, og-v2.jpg"]
-    seo["robots.txt +<br/>sitemap.xml"]
+  subgraph src["src/ (código-fonte)"]
+    modelo["index.html e 404.html<br/>modelos das páginas"]
+    cardapio["dados/cardapio.json<br/>8 doces, preços e mensagens"]
+    partes["css/ base, layout,<br/>componentes, responsivo"]
+    arquivos["fontes/, img/marca/,<br/>img/produtos/, icones.svg,<br/>robots.txt, sitemap.xml"]
   end
-  %% Configuração e apoio (não vão para a internet).
-  subgraph apoio["Configuração e apoio (ficam no repositório)"]
-    yaml["render.yaml<br/>build, publicação,<br/>cabeçalhos"]
-    cab["scripts/cabecalhos.js<br/>lê os cabeçalhos"]
-    serv["scripts/servidor.js<br/>servidor local"]
-    testes["tests/site.test.js<br/>20 testes"]
+  construir["scripts/construir.js<br/>monta e tira comentários"]
+  subgraph dist["dist/ (vai para a internet)"]
+    index["index.html<br/>página com o cardápio"]
+    erro["404.html"]
+    css["css/estilo.css e fontes.css"]
+    img["fontes, imagens, ícones,<br/>robots.txt, sitemap.xml"]
   end
-  %% Serviços externos.
+  subgraph apoio["Configuração e testes (ficam no repositório)"]
+    yaml["render.yaml<br/>build, publicação, redirecionamentos,<br/>cabeçalhos"]
+    cab["scripts/cabecalhos.js"]
+    serv["scripts/servidor.js"]
+    testes["tests/unidade<br/>28 testes"]
+    nav["tests/navegador<br/>9 testes (axe-core)"]
+  end
   wa["WhatsApp<br/>wa.me/5519999457219"]
   google["Google<br/>(busca e prévia de links)"]
-  %% As páginas usam o estilo, as fontes e as imagens.
-  index --> css
-  index --> fontes
-  index --> img
-  erro --> css
-  erro --> fontes
-  %% Os botões levam ao WhatsApp.
-  index -- "9 links com<br/>mensagem pronta" --> wa
-  %% O Google lê robots, sitemap e JSON-LD.
-  seo --> google
+  modelo --> construir
+  cardapio --> construir
+  partes --> construir
+  arquivos --> construir
+  construir --> index
+  construir --> erro
+  construir --> css
+  construir --> img
+  index -- "links com<br/>mensagem pronta" --> wa
   index -- "JSON-LD e<br/>Open Graph" --> google
-  %% O render.yaml é a fonte única dos cabeçalhos.
+  img --> google
   yaml --> cab
   cab --> serv
   cab --> testes
-  %% Os testes conferem as páginas.
-  testes -. confere .-> index
-  testes -. confere .-> erro
+  testes -. confere .-> dist
+  serv --> nav
+  nav -. confere .-> dist

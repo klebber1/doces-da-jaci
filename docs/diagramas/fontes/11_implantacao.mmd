@@ -11,7 +11,7 @@ flowchart LR
   end
   %% Hospedagem.
   subgraph rd["Render (plano gratuito)"]
-    build["Build<br/>node --test"]
+    build["Build<br/>construir.js + testes"]
     cdn["Site estático na CDN<br/>HTTPS automático"]
   end
   %% Domínio.
@@ -22,6 +22,6 @@ flowchart LR
   proj --> local
   proj -- "commit e push<br/>(feitos por mim)" --> repo
   repo -- "autoDeploy" --> build
-  build -- "testes ok:<br/>publica public/" --> cdn
+  build -- "testes ok:<br/>publica dist/" --> cdn
   dns -- "aponta para" --> cdn
   cel -- "HTTPS" --> dns

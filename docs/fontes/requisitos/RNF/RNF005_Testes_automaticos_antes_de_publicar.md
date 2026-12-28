@@ -10,11 +10,11 @@ rotulo: RNF005
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF005 – Testes automáticos antes de publicar |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.2 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.3 / Implementado (construção antes dos testes, Revisão 22, 28/12/2026) |
 | Caso(s) de uso vinculado(s) | UC03, UC04 |
 | Requisitos relacionados | — |
 
-**Descrição:** O projeto deverá ter testes automáticos (`npm test`, hoje 20) e o Render deverá rodá-los no build (`buildCommand: node --test`). Se algum falhar, nada é publicado.
+**Descrição:** O projeto deverá ter testes automáticos (`npm test`, hoje 28) e o Render deverá construir o site e rodá-los no build (`buildCommand: node scripts/construir.js && node --test tests/unidade/*.test.js`). Se a construção ou algum teste falhar, nada é publicado. Os testes no navegador (`npm run teste:navegador`, 9) rodam no meu computador.
 
 **Justificativa:** Um erro de digitação (como um número de WhatsApp errado) não chega ao ar.
 
@@ -30,8 +30,8 @@ rotulo: RNF005
 
 | # | Critério | Como verificar |
 |---|---|---|
-| 1 | `npm test` termina com `# fail 0`. | Rodar no computador (20 de 20 em 06/12/2026). |
-| 2 | O log do Render mostra os testes rodando. | A conferir no primeiro deploy. |
+| 1 | `npm test` termina com `# fail 0`. | Rodar no computador (28 de 28 em 27/12/2026). |
+| 2 | O log do Render mostra a construção e os testes rodando. | Log do build no Render (os testes aparecem no log desde 06/12/2026). |
 
 ## Regras de negócio e restrições
 
@@ -42,8 +42,8 @@ rotulo: RNF005
 | Elemento | Referência |
 |---|---|
 | Caso de uso | UC03, UC04 |
-| Implementação | `tests/site.test.js`, `render.yaml` |
-| Testes automatizados | todos (20) |
+| Implementação | `scripts/construir.js`, `tests/unidade/site.test.js`, `tests/navegador/navegador.js`, `render.yaml` |
+| Testes automatizados | todos (28 de componente e 9 no navegador) |
 | Documentos | README (seção 3), DOC-57 Plano de Testes |
 
 ## Histórico
@@ -56,6 +56,7 @@ rotulo: RNF005
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
 | Plano de testes (versão 1.2 da ficha, Revisão 07) | 07/12/2026 | Kleber Franzotti das Neves | Os testes passaram a constar no DOC-57, com registro de execuções |
 | Publicação no ar (versão 1.2 da ficha, Revisão 10) | 14/12/2026 | Kleber Franzotti das Neves | Revisões 06 a 08 publicadas junto com a versão 1.2.1 do site |
+| Revisão 22 (versão 1.3.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Build passa a construir o site antes dos testes; testes no navegador |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

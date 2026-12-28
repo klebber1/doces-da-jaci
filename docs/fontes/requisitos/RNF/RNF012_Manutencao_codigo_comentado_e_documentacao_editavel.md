@@ -10,11 +10,11 @@ rotulo: RNF012
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Identificação do requisito | RNF012 – Manutenção: código comentado e documentação editável |
 | Tipo de requisito | Não funcional |
-| Versão / Situação | 1.1 / Implementado e publicado em docesdajaci.com.br (06/12/2026) |
+| Versão / Situação | 1.2 / Implementado (comentários pertinentes e PDFs fora do Git, Revisão 22, 28/12/2026) |
 | Caso(s) de uso vinculado(s) | UC03, UC04 |
 | Requisitos relacionados | — |
 
-**Descrição:** Todo código deverá ser comentado linha a linha, em primeira pessoa. Toda a documentação deverá ter a fonte editável (Markdown e Mermaid) guardada junto com os PDFs e diagramas gerados, e um comando que gera tudo de novo.
+**Descrição:** O código deverá ter os comentários necessários e pertinentes, em primeira pessoa (até 27/12/2026 a regra era comentar cada linha; mudou a pedido meu, para deixar o código mais leve). O site publicado não leva comentários. Toda a documentação deverá ter a fonte editável (Markdown e Mermaid) no repositório e um comando que gera tudo de novo; os PDFs e os PNG gerados vão nas entregas de cada revisão, fora do Git.
 
 **Justificativa:** Qualquer pessoa (ou eu mesmo, meses depois) precisa entender e alterar o site sem adivinhar.
 
@@ -30,8 +30,9 @@ rotulo: RNF012
 
 | # | Critério | Como verificar |
 |---|---|---|
-| 1 | Cada arquivo de código tem comentários explicando cada linha. | Revisão do código (feita na Revisão 03). |
+| 1 | Cada arquivo de código explica o que não é óbvio, sem comentar o que o próprio código já diz. | Revisão do código (feita na Revisão 22). |
 | 2 | Os PDFs e diagramas são gerados a partir de `docs/fontes/` e `docs/diagramas/fontes/`. | `npm run tudo` em `ferramentas/documentacao/`. |
+| 3 | O site publicado não tem comentários. | Teste CT17. |
 
 ## Regras de negócio e restrições
 
@@ -43,7 +44,7 @@ rotulo: RNF012
 |---|---|
 | Caso de uso | UC03, UC04 |
 | Implementação | todo o projeto; `ferramentas/documentacao/` |
-| Testes automatizados | — |
+| Testes automatizados | CT17 (`dist/` sem comentários) |
 | Documentos | DOC-55 (guia de contribuição) |
 
 ## Histórico
@@ -54,6 +55,7 @@ rotulo: RNF012
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Revisão 22 (versão 1.3.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Comentários só os pertinentes; PDFs e PNG fora do Git |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação
