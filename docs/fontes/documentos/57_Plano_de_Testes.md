@@ -104,7 +104,7 @@ Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 28
 | CS04 | Nenhum registro DNS antigo apontando para serviço desativado | Leitura da zona DNS na Hostinger | WSTG 4.2.10 | Proposta |
 | CS05 | O servidor só responde a GET e HEAD | `curl -X OPTIONS` e `curl -X POST` no endereço do site | WSTG 4.2.6 | Proposta |
 | CS06 | Dependências das ferramentas de documentação sem vulnerabilidade conhecida | `npm audit` em `ferramentas/documentacao`, agora com `package-lock.json` (o site em si não tem dependências) | Top 10 A03 | Situação atual: 2 alertas de gravidade baixa no `katex`, usado pelo `mermaid` 11; a correção exige o `mermaid` 13 e não vai para o site |
-| CS07 | Verificação em duas etapas nas contas | Painel de cada serviço (GitHub, Render, Hostinger) | DOC-49 | Situação atual (confirmado em 06/12/2026) |
+| CS07 | Verificação em duas etapas nas contas | Painel de cada serviço (GitHub, Render, Hostinger) | DOC-49 (documentação privada) | Situação atual (confirmado em 06/12/2026) |
 
 ## 7. Testes de funcionalidade (sistema e integração)
 

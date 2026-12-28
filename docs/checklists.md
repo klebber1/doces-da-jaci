@@ -36,4 +36,4 @@
 ## Datas a lembrar
 
 - [x] **20/12/2026:** fim das encomendas de Natal. Retiradas do site em 22/12/2026 (Revisão 15).
-- [ ] A cada 6 meses: confiro se o site abre, se o WhatsApp continua o mesmo e se os preços estão certos (veja o DOC-48)
+- [ ] A cada 6 meses: confiro se o site abre, se o WhatsApp continua o mesmo e se os preços estão certos (veja o DOC-48, na documentação privada)

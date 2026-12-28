@@ -40,7 +40,7 @@ rotulo: UC04
 ## Fluxos de exceção
 
 - E1 – Testes falharam no Render: o deploy é cancelado, a versão anterior continua no ar, e eu corrijo e publico de novo.
-- E2 – Render fora do ar: veja o DOC-47 (continuidade).
+- E2 – Render fora do ar: veja o DOC-47 (continuidade), que fica com a documentação privada, fora do repositório.
 
 <div class="quebra"></div>
 

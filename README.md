@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.4.0 (Revisão 24, 28/12/2026)**
+- Versão atual: **1.4.1 (Revisão 25, 28/12/2026)**
 
 ## Sumário
 
@@ -45,7 +45,7 @@ doces-da-jaci/
 │   ├── *.md                 ← guias: contexto, manutenção, segurança, checklists
 │   ├── fontes/              ← textos editáveis da documentação (Markdown)
 │   │   ├── requisitos/      ← fichas Volere: RF, RN, RNF e UC
-│   │   ├── documentos/      ← DOC-46, 47, 48, 49, 51, 55, 56 e 57
+│   │   ├── documentos/      ← DOC-55, 56 e 57 (os 46, 47, 48, 49 e 51 ficam fora do repositório)
 │   │   └── diagramas.md     ← caderno com os diagramas
 │   ├── diagramas/           ← fontes Mermaid (.mmd) e SVG (os PNG são gerados e não vão para o Git)
 │   └── previas/             ← imagens do site em computador, tablet e celular
@@ -187,7 +187,7 @@ Logos originais (SVG e PNG): pasta `logos/` dos arquivos do projeto.
 | [docs/seguranca.md](docs/seguranca.md) | Cada cabeçalho de segurança, o que faz e como mudar |
 | [docs/checklists.md](docs/checklists.md) | Listas de conferência: commit, publicação, domínio, datas |
 | `docs/fontes/requisitos/` | Fichas no modelo Volere: **6 RF**, **4 RN**, **12 RNF** e **4 UC** |
-| `docs/fontes/documentos/` | DOC-46 Backup e recuperação, DOC-47 Continuidade, DOC-48 Monitoramento, DOC-49 Inventário de contas e acessos, DOC-51 Manual da proprietária, DOC-55 Guia de contribuição, DOC-56 Versionamento, DOC-57 Plano de testes |
+| `docs/fontes/documentos/` | DOC-55 Guia de contribuição, DOC-56 Versionamento, DOC-57 Plano de testes. Os DOC-46 (backup), DOC-47 (continuidade), DOC-48 (monitoramento), DOC-49 (inventário de contas) e DOC-51 (manual da proprietária) têm dados das contas e, desde 28/12/2026, ficam fora do repositório, guardados com a documentação privada do projeto. |
 | `docs/diagramas/` | Diagramas 01, 03, 05, 11, 13, 14, 15, 16 e o fluxo de cada caso de uso (`.mmd` e `.svg`) |
 | `docs/pdf/` | PDFs gerados pela ferramenta. Desde a versão 1.3.0 ficam fora do Git (estão no `.gitignore`) e vão só nas entregas |
 | [docs/previas/](docs/previas/) | Imagens do site em computador, tablet e celular |
@@ -229,6 +229,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 |---|---|---|
 | 1.2.3 (Rev. 12) | 15/12/2026 | Troquei o cartão da travessa de uva pelas encomendas de Natal, com o texto definido pela confeitaria: "Encomendas para o Natal até o dia 20/12/2026", os sabores Travessa de Uva, Travessa de Morango e Torta de Limão, e "Disponível nos tamanhos" 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). A foto continua a da travessa de uva (a única que existe). Os botões abrem o WhatsApp com "Olá! Quero encomendar para o Natal, tamanho 1 L (ou 2 L). Sabor: ", e o cliente completa o sabor. O contador da categoria Travessas passou de 1 para 3. O restante do site não mudou. Atualizei RF001, RF002, RF006, RN03, UC01, UC02, os DOCs 47, 48, 51 e 57, o guia de manutenção, os checklists e o contexto do projeto. |
 | 1.2.4 (Rev. 13) | 15/12/2026 | No cartão das encomendas de Natal, troquei a foto única por um carrossel só com CSS: a foto da travessa de uva e as ilustrações da travessa de morango e da torta de limão (`travessa-morango.webp` e `torta-limao.webp`, imagens ilustrativas até existirem fotos reais) deslizam para o lado a cada 1 segundo. Com o mouse em cima, o carrossel para; com "reduzir movimento", fica parado na foto da uva. No celular, subi o enquadramento das imagens (`object-position: 50% 32%`) para as frutas aparecerem. Teste novo CT17 (22 testes). Atualizei RF001, RNF008, UC01, os DOCs 51 e 57, o guia de manutenção e o contexto do projeto. |
+| 1.4.1 (Rev. 25) | 28/12/2026 | Só documentação: os DOC-46, 47, 48, 49 e 51, que têm dados das contas, saíram do repositório (continuam no histórico do Git) e ficam com a documentação privada do projeto. O site não mudou. |
 | 1.4.0 (Rev. 24) | 28/12/2026 | Contador de visitas e de cliques no WhatsApp (GoatCounter, sem cookies, arquivo original guardado em `src/js/`), CSP com `script-src 'self'` e `connect-src` só para a conta `docesdajaci`, aviso no rodapé e página `privacidade.html` (responsável, contato e guarda de 12 meses dos dados dos pedidos). 35 testes de unidade e 12 no navegador. |
 | 1.3.1 (Rev. 23) | 28/12/2026 | Fotos maiores dos bolos de fubá, laranja e limão, que estão em suportes altos: opção `"ampliar"` no `cardapio.json` e classe `produto__foto--ampliada` no CSS. O bolo fica com largura próxima à do bolo de cenoura, sem cortar as laterais. |
 | 1.3.0 (Rev. 22) | 28/12/2026 | Reorganização do projeto depois da varredura de 27/12/2026, sem mudar textos, fotos nem links. Código-fonte em `src/` e site construído em `dist/` por `scripts/construir.js`, que monta o cardápio a partir de `src/dados/cardapio.json` e publica sem comentários (index.html de 29,8 KB para 15,4 KB, CSS de 22,9 KB para 8,4 KB). CSS dividido em base, layout, componentes e responsivo; CSS sem uso retirado; ícone do WhatsApp em `img/icones.svg`; `favicon.ico`; data do sitemap automática. Imagens em `img/marca/` e `img/produtos/`, com redirecionamento permanente dos endereços antigos. Celular deitado: o cardápio começa logo depois da primeira tela (antes 1,9 tela no iPhone e 3,3 no Android). Acessibilidade: nome do botão do topo no celular, link "Pular para o cardápio", preço lido depois do nome, aviso de nova aba, botão redondo dentro do rodapé e visível no alto contraste. Barra de categorias opaca, topo alinhado no monitor grande, prévia de compartilhamento completa. Segurança: CSP sem `data:`, servidor local mais robusto e só local, `package-lock.json` na ferramenta de documentação. PDFs e PNGs da documentação fora do Git. Comentários só os pertinentes. 28 testes de unidade e 9 no navegador (Playwright e axe-core). |
