@@ -95,7 +95,9 @@ function lerCardapio() {
 function cartaoDoProduto(p, whatsapp) {
   const f = p.foto;
   // Recorte: foto sem fundo, mostrada inteira sobre o creme.
-  const classeFoto = f.recorte ? 'produto__foto produto__foto--recorte' : 'produto__foto';
+  let classeFoto = f.recorte ? 'produto__foto produto__foto--recorte' : 'produto__foto';
+  // Ampliada: foto com suporte alto; o bolo cresce e o pé do suporte sai por baixo do cartão.
+  if (f.ampliar) classeFoto += ' produto__foto--ampliada';
   const valor = (p.precoPrefixo ? texto(p.precoPrefixo) + ' ' : '') + preco(p.preco);
   const descricao = p.descricao ? `\n            <p class="produto__desc">${texto(p.descricao)}</p>` : '';
   return `        <li class="produto">

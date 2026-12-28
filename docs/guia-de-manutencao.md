@@ -47,6 +47,7 @@ Cada produto é um bloco como este:
 | `foto.largura` e `foto.altura` | Tamanho real da foto, em pixels |
 | `foto.alt` | Descrição da foto para quem não enxerga |
 | `foto.recorte` | `true` quando a foto tem o fundo removido e deve aparecer inteira; `false` quando deve preencher a área toda |
+| `foto.ampliar` | Opcional. `true` quando o bolo está num suporte alto e fica pequeno no cartão: a foto ocupa a largura do cartão, alinhada por cima, e o pé do suporte pode sair por baixo. Nada é cortado dos lados. Uso hoje no fubá, na laranja e no limão (desde a versão 1.3.1) |
 
 Campos que começam com `_` (como `_nota`) são anotações minhas e não aparecem no site.
 Cuidado com a sintaxe do JSON: textos entre aspas duplas, vírgula entre os campos e nenhuma vírgula depois do último. Se eu errar, a construção para e mostra a mensagem; nada vai ao ar com erro.

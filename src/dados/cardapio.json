@@ -18,7 +18,7 @@
           "preco": 25.00,
           "botao": "Pedir",
           "mensagem": "Olá! Quero pedir: Bolo de fubá. Versão: ",
-          "foto": { "arquivo": "fuba-goiabada.webp", "largura": 654, "altura": 900, "alt": "Bolo de fubá com cobertura de goiabada", "recorte": true },
+          "foto": { "arquivo": "fuba-goiabada.webp", "ampliar": true, "largura": 654, "altura": 900, "alt": "Bolo de fubá com cobertura de goiabada", "recorte": true },
           "_nota": "Descrição nas palavras da confeitaria (27/12/2026). A mensagem termina em 'Versão: ' para o cliente completar com a versão que quer."
         },
         {
@@ -36,7 +36,7 @@
           "preco": 25.00,
           "botao": "Pedir",
           "mensagem": "Olá! Quero pedir: Bolo de laranja. Com ou sem calda? ",
-          "foto": { "arquivo": "laranja-v2.webp", "largura": 760, "altura": 733, "alt": "Bolo de laranja sobre prato de vidro com pé dourado", "recorte": true },
+          "foto": { "arquivo": "laranja-v2.webp", "ampliar": true, "largura": 760, "altura": 733, "alt": "Bolo de laranja sobre prato de vidro com pé dourado", "recorte": true },
           "_nota": "Foto nova de 27/12/2026; o nome laranja-v2 mudou por causa do cache de 7 dias das imagens."
         },
         {
@@ -45,7 +45,7 @@
           "preco": 25.00,
           "botao": "Pedir",
           "mensagem": "Olá! Quero pedir: Bolo mousse de limão",
-          "foto": { "arquivo": "limao-v2.webp", "largura": 651, "altura": 760, "alt": "Bolo mousse de limão com cobertura branca e raspas de limão, sobre prato de vidro", "recorte": true },
+          "foto": { "arquivo": "limao-v2.webp", "ampliar": true, "largura": 651, "altura": 760, "alt": "Bolo mousse de limão com cobertura branca e raspas de limão, sobre prato de vidro", "recorte": true },
           "_nota": "Foto nova de 27/12/2026 (limao-v2, pelo mesmo motivo do cache)."
         }
       ]
