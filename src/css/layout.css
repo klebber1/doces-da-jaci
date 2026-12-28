@@ -98,3 +98,13 @@
 .erro h1 { font-size: 2.6rem; margin-bottom: .5rem; }
 
 .erro p { margin-bottom: 1.5rem; }
+
+.rodape__aviso { font-size: .85rem; max-width: 34rem; margin: 1.2rem auto 0; }
+
+/* Página do aviso de privacidade: coluna estreita, boa para ler. */
+.aviso { max-width: 44rem; margin: 0 auto; padding: 1rem var(--margem) 3rem; }
+.aviso h1 { font-size: 2.4rem; margin-bottom: .3rem; }
+.aviso h2 { font-size: 1.5rem; margin: 1.8rem 0 .5rem; }
+.aviso p { margin-bottom: .8rem; }
+.aviso__data { font-size: .9rem; }
+.aviso .btn { margin-top: 1.5rem; }

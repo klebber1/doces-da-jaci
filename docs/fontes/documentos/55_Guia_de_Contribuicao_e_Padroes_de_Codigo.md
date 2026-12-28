@@ -9,7 +9,7 @@ rotulo: DOC-55
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-55 – Guia de Contribuição e Padrões de Código |
-| Versão / Situação | 1.2 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
+| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 06/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -23,7 +23,7 @@ Eu reuni aqui as regras que sigo para alterar o código, as páginas e a documen
 
 ## 2. Princípios
 
-1. **Simplicidade:** HTML e CSS puros, sem JavaScript, sem servidor e sem dependências no site (RNF006).
+1. **Simplicidade:** HTML e CSS puros, sem servidor e sem dependências no site (RNF006). O único JavaScript é o arquivo original do contador GoatCounter (`src/js/goatcounter-v5.js`, desde a versão 1.4.0), que não pode ser editado: o teste confere o SHA-384.
 2. **Segurança por padrão:** nada de estilo ou script dentro do HTML, nada carregado de outro site (RNF002, RNF003).
 3. **Privacidade:** o site não coleta dados (RN04).
 4. **Fonte única:** cabeçalhos só no `render.yaml`; textos e preços só no `index.html`.
@@ -92,3 +92,4 @@ Está em `docs/checklists.md`, seção "Antes de cada commit".
 | 1.0 | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão (Revisão 04 do projeto) |
 | 1.1 | 07/12/2026 | Kleber Franzotti das Neves | Documento aprovado e em vigor (Revisão 08); as propostas continuam marcadas como Proposta até serem implantadas |
 | 1.2 | 28/12/2026 | Kleber Franzotti das Neves | Nova estrutura (`src/`, `dist/`, `tests/unidade/`, `tests/navegador/`), construção e regra de comentários pertinentes (Revisão 22) |
+| 1.3 | 28/12/2026 | Kleber Franzotti das Neves | Contador GoatCounter como único JavaScript (Revisão 24) |

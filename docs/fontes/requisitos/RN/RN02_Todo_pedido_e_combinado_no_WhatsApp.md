@@ -42,7 +42,7 @@ rotulo: RN02
 |---|---|
 | Caso de uso | UC02 |
 | Implementação | `src/index.html`, `render.yaml` (CSP) |
-| Testes automatizados | `sem JavaScript`; `render.yaml: cabeçalhos de segurança presentes` |
+| Testes automatizados | `só o script do contador`; `render.yaml: cabeçalhos de segurança presentes`; CN12 (WhatsApp abre com o contador bloqueado) |
 | Documentos | `docs/seguranca.md` |
 
 ## Histórico
@@ -53,6 +53,7 @@ rotulo: RN02
 | Implementação (Revisão 01) | 06/12/2026 | Kleber Franzotti das Neves | Primeira versão do site |
 | Ficha registrada (Revisão 03) | 06/12/2026 | Kleber Franzotti das Neves | Documentação Volere |
 | Publicação no ar (versão 1.1 da ficha) | 06/12/2026 | Kleber Franzotti das Neves | Site em docesdajaci.com.br |
+| Mudança (Revisão 24, versão 1.4.0 do site) | 28/12/2026 | Kleber Franzotti das Neves | Testes: o WhatsApp abre mesmo com o contador bloqueado |
 | Solicitação de mudança | __/__/____ |  |  |
 
 ## Aprovação

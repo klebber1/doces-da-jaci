@@ -9,7 +9,7 @@ rotulo: DOC-51
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-51 – Manual da Proprietária |
-| Versão / Situação | 1.5 / Em vigor (aprovado por Kleber Franzotti das Neves em 22/12/2026) |
+| Versão / Situação | 1.6 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -28,7 +28,7 @@ rotulo: DOC-51
 
 - **Não recebe pedidos sozinho.** Todo pedido chega no seu WhatsApp e é combinado na conversa: data, retirada ou entrega, pagamento.
 - **Não cobra nada.** Não tem pagamento no site.
-- **Não guarda dados de ninguém.** Não tem cadastro, formulário nem contador de visitas. As informações dos clientes ficam só nas conversas do seu WhatsApp.
+- **Não guarda dados de ninguém.** Não tem cadastro, formulário nem cookies. Desde 28/12/2026 há um contador de visitas (GoatCounter) que mostra só números, como quantas pessoas visitaram e quantas tocaram em cada botão do WhatsApp, sem dizer quem foi. As informações dos clientes ficam só nas conversas do seu WhatsApp, e o aviso de privacidade do site diz que elas são guardadas por até 12 meses. Se um cliente pedir para ver, corrigir ou apagar os dados dele, o pedido chega pelo e-mail bolosedocesdajaci@gmail.com e precisa ser atendido.
 
 ## 3. Como pedir uma mudança no site
 
@@ -66,6 +66,14 @@ Eu faço a mudança, confiro antes de publicar e aviso quando estiver no ar. O p
 | Domínio docesdajaci.com.br (Hostinger) | Kleber (titular). Vence por volta de dezembro de 2027 |
 | Código do site (GitHub) e publicação (Render) | Kleber |
 
+## 6A. Ver as visitas do site
+
+O painel fica em https://docesdajaci.goatcounter.com (entrar com o e-mail e a senha da conta). Os números servem para comparar semanas e meses; cerca de um terço das visitas não aparece, porque bloqueadores de anúncio barram o contador. O passo a passo completo está no guia `Como usar o GoatCounter` da entrega da Revisão 24.
+
+- **Paths overview**: páginas visitadas (`/` é a página inicial) e cliques nos botões do WhatsApp (nomes que começam com `whatsapp-`, por exemplo `whatsapp-bolo-de-fuba`).
+- **Top referrals**: de onde as pessoas vieram (Instagram, Google, WhatsApp).
+- **Locations**, **Browsers**, **Systems**, **Sizes**, **Languages**: cidade ou estado, navegador, celular ou computador, tamanho da tela e idioma.
+
 ## 7. Cuidados de segurança
 
 - **Nunca passe para ninguém o código de 6 dígitos que o WhatsApp manda por SMS.** Nem para quem diz ser do WhatsApp, do banco ou eu mesmo. Esse código serve para tirar o seu WhatsApp de você.
@@ -82,3 +90,4 @@ Eu faço a mudança, confiro antes de publicar e aviso quando estiver no ar. O p
 | 1.3 | 15/12/2026 | Kleber Franzotti das Neves | Carrossel das encomendas de Natal, com ilustrações até existirem as fotos reais (Revisão 13) |
 | 1.4 | 15/12/2026 | Kleber Franzotti das Neves | Carrossel retirado; só a foto da travessa de uva (Revisão 14) |
 | 1.5 | 22/12/2026 | Kleber Franzotti das Neves | Encomendas de Natal retiradas e bolo de coco gelado incluído (Revisão 15) |
+| 1.6 | 28/12/2026 | Kleber Franzotti das Neves | Contador de visitas sem cookies, aviso de privacidade e seção 6A (Revisão 24) |

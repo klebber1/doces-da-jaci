@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.9 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
+| Versão / Situação | 1.10 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -57,14 +57,14 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT01 | arquivos obrigatórios existem | RF001, RF004 |
 | CT02 | todo arquivo citado existe (index e 404) | RF001, RF004 |
 | CT03 | sem `<style>` nem `style="..."` (index e 404) | RNF002 |
-| CT04 | sem JavaScript (index e 404) | RNF002 |
+| CT04 | só o script do contador, na página inicial, sem código dentro de `<script>`; nenhum script na 404 e no aviso de privacidade (desde a Revisão 24) | RNF002 |
 | CT05 | toda imagem tem alt, largura e altura (index e 404) | RNF008, RNF004 |
 | CT06 | nada carregado de outro site (index e 404) | RNF003, RNF009 |
 | CT07 | idioma, título, descrição, canonical e Open Graph | RF005 |
 | CT08 | dados estruturados (JSON-LD) são JSON válido | RF005 |
 | CT09 | todos os links de WhatsApp vão para o número certo | RF002, RF003, RN02 |
 | CT10 | cada produto tem foto, nome, preço em reais (nas travessas, "a partir de R$ 00,00") e botão de pedido; são 8 produtos | RF001, RN01 |
-| CT11 | cabeçalhos de segurança presentes, com `default-src 'none'`, `script-src 'none'` e `frame-ancestors 'none'` | RNF001, RNF002, RNF011 |
+| CT11 | cabeçalhos de segurança presentes, com `default-src 'none'`, `script-src 'self'` (sem `unsafe-inline` nem `unsafe-eval`), `connect-src` só para a conta do contador e `frame-ancestors 'none'` | RNF001, RNF002, RNF011 |
 | CT12 | fontes locais e sem endereços externos | RNF003 |
 | CT13 | `robots.txt` e `sitemap.xml` apontam para o domínio | RF005 |
 | CT14 | nenhum segredo nem `.env` no projeto publicado | RNF009 |
@@ -77,6 +77,8 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT21 | `cardapio.json` válido e completo (foto existente, preço maior que zero, número do WhatsApp) | RF001, RN01 |
 | CT22 | acessibilidade: o celular não esconde o nome do botão do WhatsApp do topo | RNF008 |
 | CT23 | `render.yaml`: cada endereço antigo de imagem redireciona para um arquivo que existe | RF005, RNF004 |
+| CT24 | contador: `goatcounter-v5.js` igual ao original (SHA-384) e um nome de clique único em cada um dos 12 botões do WhatsApp | RNF002, RNF009 |
+| CT25 | aviso de privacidade publicado, ligado no rodapé e no sitemap | RNF009, RN04 |
 
 Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 28.
 
@@ -88,6 +90,9 @@ Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 28
 | CN07 | Teclado: o primeiro Tab mostra "Pular para o cardápio" e o Enter leva ao cardápio | RNF008 |
 | CN08 | Links: toda âncora tem destino, todo endereço interno responde 200, todo link do WhatsApp vai para o número certo em nova aba com `noopener` | RF002, RF003 |
 | CN09 | Página 404 sem erros no console e sem falhas no axe-core | RF004, RNF008 |
+| CN10 | Aviso de privacidade sem erros no console, sem falhas no axe-core e sem rolagem lateral | RNF009, RNF008 |
+| CN11 | Site servido como https://docesdajaci.com.br: a visita e o clique no botão do fubá vão para o contador, sem cookies e sem nada guardado no navegador, e sem bloqueio da CSP | RNF009, RN04, RNF002 |
+| CN12 | Com o contador bloqueado (como faz um bloqueador de anúncios), o WhatsApp abre e nada é enviado | RF002, RN04 |
 
 ## 6. Testes de segurança
 
@@ -148,6 +153,7 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 15/12/2026 | CT01 a CT16 (21 testes), Revisão 14 (carrossel retirado) | Local | 21 aprovados, 0 falhas |
 | 27/12/2026 | CT01 a CT23 (28 testes), Revisão 22 | Local e cópia limpa do projeto com o mesmo comando do Render | 28 aprovados, 0 falhas |
 | 27/12/2026 | CN01 a CN09 (9 testes), Revisão 22 | Chromium no servidor local | 9 aprovados. No site anterior (1.2.12), o axe-core reprovou o botão do topo no celular (link-name) |
+| 28/12/2026 | CT01 a CT25 (35 testes) e CN01 a CN12 (12 testes), Revisão 24 | Local, Chromium no servidor local | 35 e 12 aprovados, 0 falhas |
 | __/__/____ | CS01 depois de publicar a Revisão 06 |  |  |
 
 ## Histórico de revisões
@@ -164,3 +170,4 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 1.7 | 27/12/2026 | Kleber Franzotti das Neves | CT10 passa a contar 8 produtos e aceita "Sob consulta" no lugar do preço (Revisão 18); total de 21 testes |
 | 1.8 | 27/12/2026 | Kleber Franzotti das Neves | CT10 volta a exigir valor em reais em todos os produtos (Revisão 19); total de 21 testes |
 | 1.9 | 28/12/2026 | Kleber Franzotti das Neves | Testes sobre o site construído, CT17 a CT23 (28 testes) e testes no navegador CN01 a CN09; CF08, CS03 e CS06 atualizados (Revisão 22) |
+| 1.10 | 28/12/2026 | Kleber Franzotti das Neves | Contador e aviso de privacidade: CT04 e CT11 mudados, CT24 e CT25, CN10 a CN12; total de 35 testes de unidade e 12 no navegador (Revisão 24) |

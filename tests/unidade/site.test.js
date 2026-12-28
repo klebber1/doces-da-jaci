@@ -12,13 +12,13 @@ const { lerCabecalhos } = require('../../scripts/cabecalhos');
 const PUB = path.join(__dirname, '..', '..', 'dist');
 const SRC = path.join(__dirname, '..', '..', 'src');
 const ler = f => fs.readFileSync(path.join(PUB, f), 'utf8');
-const PAGINAS = ['index.html', '404.html'];
+const PAGINAS = ['index.html', '404.html', 'privacidade.html'];
 const WHATSAPP = 'https://wa.me/5519999457219';
 const DOMINIO = 'https://docesdajaci.com.br/';
 
 // Teste 1: os arquivos que o site precisa existem.
 test('arquivos obrigatórios existem', () => {
-  for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'css/estilo.css', 'css/fontes.css', 'img/icones.svg', 'img/marca/og-v2.jpg', 'img/marca/favicon-v2.png']) {
+  for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'css/estilo.css', 'css/fontes.css', 'img/icones.svg', 'img/marca/og-v2.jpg', 'img/marca/favicon-v2.png', 'privacidade.html', 'js/goatcounter-v5.js']) {
     assert.ok(fs.existsSync(path.join(PUB, f)), `falta dist/${f}`);
   }
 });
@@ -42,10 +42,16 @@ for (const pagina of PAGINAS) {
     assert.ok(!/\sstyle="/i.test(html), 'há atributo style="..."');
   });
 
-  // Sem JavaScript, porque a minha CSP usa script-src 'none'.
-  test(`${pagina}: sem JavaScript (a CSP usa script-src 'none')`, () => {
-    const scripts = [...html.matchAll(/<script([^>]*)>/gi)];
-    for (const s of scripts) assert.match(s[1], /type="application\/ld\+json"/, 'há <script> que executa código');
+  // O único script que executa é o contador, arquivo do próprio site, e só na página inicial.
+  test(`${pagina}: só o script do contador (a CSP usa script-src 'self')`, () => {
+    const codigo = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(s => !/application\/ld\+json/.test(s[1]));
+    if (pagina === 'index.html') {
+      assert.equal(codigo.length, 1, 'a página inicial deve ter só o script do contador');
+      assert.equal(codigo[0][1], ' data-goatcounter="https://docesdajaci.goatcounter.com/count" async src="js/goatcounter-v5.js"');
+      assert.equal(codigo[0][2].trim(), '', 'há código escrito dentro de <script>');
+    } else {
+      assert.equal(codigo.length, 0, `há <script> que executa código em ${pagina}`);
+    }
     assert.ok(!/\son[a-z]+="/i.test(html), 'há atributo onclick/onload etc.');
   });
 
@@ -128,7 +134,10 @@ test('render.yaml: cabeçalhos de segurança presentes', () => {
   // Imagens só do próprio site; imagens "data:" não são liberadas desde a versão 1.3.0, porque o site não usa.
   assert.match(csp, /img-src 'self';/);
   assert.match(csp, /font-src 'self'/);
-  assert.match(csp, /script-src 'none'/);
+  // Só scripts do próprio site, nunca código dentro da página, e envio só para a contagem da minha conta.
+  assert.match(csp, /script-src 'self';/);
+  assert.ok(!/unsafe-inline|unsafe-eval/.test(csp), 'a CSP não pode liberar código dentro da página');
+  assert.match(csp, /connect-src https:\/\/docesdajaci\.goatcounter\.com;/);
   assert.match(csp, /frame-ancestors 'none'/);
 });
 
@@ -173,7 +182,7 @@ test('tema claro: color-scheme "only light" nas páginas e no :root do CSS', () 
 const { codificar, preco, escapar, lerCardapio } = require('../../scripts/construir');
 
 test('construção: dist/ sem comentários no HTML, no CSS e no SVG', () => {
-  for (const f of ['index.html', '404.html', 'sitemap.xml', 'img/icones.svg']) assert.ok(!ler(f).includes('<!--'), `${f} ainda tem comentário`);
+  for (const f of ['index.html', '404.html', 'privacidade.html', 'sitemap.xml', 'img/icones.svg']) assert.ok(!ler(f).includes('<!--'), `${f} ainda tem comentário`);
   for (const f of ['css/estilo.css', 'css/fontes.css']) assert.ok(!ler(f).includes('/*'), `${f} ainda tem comentário`);
   assert.ok(!ler('index.html').includes('@cardapio') && !ler('index.html').includes('@categorias'), 'marca do cardápio não foi trocada');
   assert.ok(!ler('css/estilo.css').includes('@import'), 'o estilo.css publicado ainda tem @import');
@@ -225,4 +234,25 @@ test('render.yaml: redirecionamentos das imagens antigas', () => {
     assert.ok(!fs.existsSync(path.join(PUB, origem)), `${origem} ainda existe e o redirecionamento não valeria`);
     assert.ok(fs.existsSync(path.join(PUB, destino)), `${origem} redireciona para ${destino}, que não existe`);
   }
+});
+
+// Contador: o arquivo é o original do GoatCounter (SHA-384 conferido) e cada botão do WhatsApp tem um nome próprio no painel.
+test('contador: script original e um nome de clique por botão do WhatsApp', () => {
+  const js = ler('js/goatcounter-v5.js');
+  const original = js.split('\n').slice(8).join('\n');
+  const hash = require('crypto').createHash('sha384').update(original).digest('base64');
+  assert.equal(hash, 'atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ', 'o goatcounter-v5.js foi alterado');
+  const links = [...ler('index.html').matchAll(/<a\b[^>]*href="https:\/\/wa\.me\/[^"]*"[^>]*>/g)].map(m => m[0]);
+  const nomes = links.map(l => (l.match(/data-goatcounter-click="([a-z0-9-]+)"/) || [])[1]);
+  assert.ok(nomes.every(Boolean), 'há link do WhatsApp sem data-goatcounter-click');
+  assert.equal(new Set(nomes).size, nomes.length, 'nome de clique repetido');
+  assert.equal(nomes.length, 12);
+  assert.ok(nomes.includes('whatsapp-bolo-de-fuba') && nomes.includes('whatsapp-bolo-mousse-de-limao'));
+});
+
+// Aviso de privacidade: existe, está no rodapé e no sitemap.
+test('privacidade: aviso publicado e ligado ao rodapé', () => {
+  assert.match(ler('index.html'), /<a href="privacidade\.html">Aviso de privacidade<\/a>/);
+  assert.match(ler('privacidade.html'), /<h1>Aviso de privacidade<\/h1>/);
+  assert.match(ler('sitemap.xml'), /docesdajaci\.com\.br\/privacidade\.html/);
 });

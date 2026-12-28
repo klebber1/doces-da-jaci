@@ -55,6 +55,10 @@
     }
   }
   </script>
+  <!-- Contador de visitas e cliques (GoatCounter), sem cookies: arquivo do próprio
+       site, enviando só para a minha conta (a CSP do render.yaml não deixa outro destino).
+       Se for bloqueado, o site e os botões funcionam igual. -->
+  <script data-goatcounter="https://docesdajaci.goatcounter.com/count" async src="js/goatcounter-v5.js"></script>
 </head>
 <body>
   <!-- Link "Pular para o cardápio": é o primeiro item da página para quem navega pelo teclado (tecla Tab).
@@ -65,7 +69,7 @@
     <!-- Logo horizontal novo (27/12/2026, o mesmo do Instagram). Só o logo diz "Bolos e Doces da Jaci"; o resto do site continua "Doces da Jaci". O alt é o texto lido por quem não enxerga a imagem. Largura e altura evitam que a página "pule" enquanto a imagem carrega. -->
     <img class="topo__logo" src="img/marca/logo-horizontal-v4.png" alt="Bolos e Doces da Jaci" width="495" height="220">
     <!-- Botão escuro com o número. Abre o WhatsApp em outra aba (target blank) e, por segurança, a outra aba não consegue mexer nesta (noopener) nem fica sabendo de onde veio (noreferrer). -->
-    <a class="btn btn--escuro" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer">
+    <a class="btn btn--escuro" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-topo" data-goatcounter-title="WhatsApp: botão do topo" target="_blank" rel="noopener noreferrer">
       <!-- Chamo o desenho do ícone. aria-hidden: o leitor de tela ignora o ícone, porque o texto já diz tudo. -->
       <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
       <span>(19) 99945-7219</span>
@@ -79,7 +83,7 @@
       <div>
         <h1>Feitos com amor para adoçar sua vida!</h1>
         <p>Doces à pronta entrega e sob encomenda. Escolha o seu e peça pelo WhatsApp.</p>
-        <a class="btn btn--destaque" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn--destaque" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-destaque" data-goatcounter-title="WhatsApp: botão Peça já" target="_blank" rel="noopener noreferrer">
           <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
           Peça já: (19)&nbsp;99945-7219
           <!-- Complemento lido só pelo leitor de tela. -->
@@ -120,16 +124,18 @@
     <!-- Selo do logo. alt vazio porque o nome da confeitaria já aparece logo acima na página. -->
     <img src="img/marca/logo-selo-v3.png" alt="" width="260" height="260" loading="lazy">
     <p>Pedidos pelo WhatsApp</p>
-    <a class="rodape__tel" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer">(19) 99945-7219<span class="so-leitor"> no WhatsApp (abre em nova aba)</span></a>
+    <a class="rodape__tel" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-rodape" data-goatcounter-title="WhatsApp: telefone do rodapé" target="_blank" rel="noopener noreferrer">(19) 99945-7219<span class="so-leitor"> no WhatsApp (abre em nova aba)</span></a>
     <p>Mogi Mirim, São Paulo</p>
     <p>docesdajaci.com.br</p>
+    <!-- Transparência (LGPD, art. 9º): o que o contador faz, com link para o aviso completo. -->
+    <p class="rodape__aviso">Este site conta visitas e cliques de forma anônima, sem cookies. <a href="privacidade.html">Aviso de privacidade</a></p>
     <!-- ===== Botão redondo do WhatsApp =====
          Fica fixo no canto de baixo da tela. O CSS só mostra este botão no
          celular (até 760 px de largura). aria-label é o texto lido pelo
          leitor de tela, já que o botão só tem o ícone. Ele fica dentro do
          rodapé para o leitor de tela anunciá-lo numa região da página
          (antes ficava solto, fora de main e de footer). -->
-    <a class="flutuante" href="https://wa.me/5519999457219" target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp (19) 99945-7219 (abre em nova aba)">
+    <a class="flutuante" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-flutuante" data-goatcounter-title="WhatsApp: botão redondo do celular" target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp (19) 99945-7219 (abre em nova aba)">
       <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
     </a>
   </footer>

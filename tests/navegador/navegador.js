@@ -58,6 +58,8 @@ async function abrir(tela, endereco = '/') {
     viewport: { width: tela.largura, height: tela.altura },
     isMobile: tela.celular, hasTouch: tela.celular, deviceScaleFactor: tela.celular ? 2 : 1,
   });
+  // Respondo eu mesmo aos envios do contador, para o teste não depender da internet.
+  await contexto.route('https://docesdajaci.goatcounter.com/**', r => r.fulfill({ status: 204 }));
   const pagina = await contexto.newPage();
   const erros = [];
   pagina.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
@@ -151,6 +153,72 @@ test('página 404', async () => {
     await pagina.evaluate(AXE);
     const resultado = await pagina.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } }));
     assert.deepEqual(resultado.violations.map(v => v.id), [], 'problemas de acessibilidade na 404');
+  } finally {
+    await contexto.close();
+  }
+});
+
+test('aviso de privacidade', async () => {
+  const { pagina, erros, contexto } = await abrir(TELAS[1], '/privacidade.html');
+  try {
+    assert.deepEqual(erros, [], 'erros no console');
+    await pagina.evaluate(AXE);
+    const resultado = await pagina.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } }));
+    assert.deepEqual(resultado.violations.map(v => v.id), [], 'problemas de acessibilidade no aviso');
+    assert.ok(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rolagem lateral');
+  } finally {
+    await contexto.close();
+  }
+});
+
+// O contador ignora localhost, então aqui eu sirvo o site como se fosse o endereço real
+// e confiro: o que é enviado, nenhum cookie ou armazenamento, e o WhatsApp abrindo
+// mesmo com o contador bloqueado (como faz um bloqueador de anúncios).
+async function siteReal(bloquearContador) {
+  const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 } });
+  const envios = [];
+  await contexto.route('https://docesdajaci.com.br/**', async r => {
+    const caminho = new URL(r.request().url()).pathname;
+    await r.fulfill({ response: await contexto.request.fetch(BASE + caminho) });
+  });
+  // A rota registrada por último tem prioridade: o bloqueio vem depois da rota geral.
+  if (bloquearContador) await contexto.route('https://docesdajaci.com.br/js/**', r => r.abort());
+  await contexto.route('https://docesdajaci.goatcounter.com/**', r => {
+    envios.push(decodeURIComponent(r.request().url()));
+    return r.fulfill({ status: 204 });
+  });
+  await contexto.route('https://wa.me/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
+  const pagina = await contexto.newPage();
+  const erros = [];
+  pagina.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
+  await pagina.goto('https://docesdajaci.com.br/', { waitUntil: 'networkidle' });
+  return { contexto, pagina, envios, erros };
+}
+
+test('contador: visita e clique, sem cookies', async () => {
+  const { contexto, pagina, envios, erros } = await siteReal(false);
+  try {
+    const [aba] = await Promise.all([contexto.waitForEvent('page'), pagina.click('[data-goatcounter-click="whatsapp-bolo-de-fuba"]')]);
+    await aba.waitForLoadState();
+    await pagina.waitForTimeout(500);
+    assert.match(aba.url(), /^https:\/\/wa\.me\//);
+    assert.ok(envios.some(e => /[?&]p=\/(&|$)/.test(e)), 'a visita não foi enviada');
+    assert.ok(envios.some(e => /[?&]p=whatsapp-bolo-de-fuba(&|$)/.test(e) && /[?&]e=true/.test(e)), 'o clique não foi enviado');
+    assert.deepEqual(await contexto.cookies(), [], 'há cookies');
+    assert.equal(await pagina.evaluate(() => localStorage.length + sessionStorage.length), 0, 'há dados guardados no navegador');
+    assert.deepEqual(erros, [], 'erros no console (CSP)');
+  } finally {
+    await contexto.close();
+  }
+});
+
+test('contador bloqueado: o WhatsApp continua abrindo', async () => {
+  const { contexto, pagina, envios } = await siteReal(true);
+  try {
+    const [aba] = await Promise.all([contexto.waitForEvent('page'), pagina.click('[data-goatcounter-click="whatsapp-topo"]')]);
+    await aba.waitForLoadState();
+    assert.match(aba.url(), /^https:\/\/wa\.me\//);
+    assert.equal(envios.length, 0);
   } finally {
     await contexto.close();
   }

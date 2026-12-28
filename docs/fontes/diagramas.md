@@ -9,7 +9,7 @@ rotulo: DIAGRAMAS
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | Diagramas 01, 03, 05, 11, 13, 14, 15 e 16 |
-| Versão / Situação | 1.3 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026). Na versão 1.1 o diagrama 13 passou a mostrar `default-src 'none'`; na 1.3, os diagramas 03, 11, 14, 16 e os fluxos do UC03 e do UC04 passaram a mostrar a construção (src/ para dist/) |
+| Versão / Situação | 1.4 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026). Na 1.4, o diagrama 13 mostra `script-src 'self'` e o contador. Na versão 1.1 o diagrama 13 passou a mostrar `default-src 'none'`; na 1.3, os diagramas 03, 11, 14, 16 e os fluxos do UC03 e do UC04 passaram a mostrar a construção (src/ para dist/) |
 | Data de elaboração | 06/12/2026 |
 | Elaboração | Kleber Franzotti das Neves |
 

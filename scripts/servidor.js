@@ -11,7 +11,7 @@ const PORTA = Number(process.env.PORTA) || 3000;
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.ico': 'image/x-icon', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.js': 'text/javascript; charset=utf-8',
   '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8'
 };
 const regras = lerCabecalhos();

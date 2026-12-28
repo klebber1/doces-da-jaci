@@ -6,8 +6,8 @@ Eu fiz o site **estático**: só arquivos HTML, CSS, fontes e imagens. Ele não 
 - código rodando no servidor (nada para invadir ou derrubar por erro de programação);
 - banco de dados (nenhum dado para vazar);
 - formulário, cadastro, login ou pagamento (o site não recebe dados de ninguém);
-- JavaScript (nenhum script para ser sequestrado);
-- cookies ou rastreadores (não há aviso de cookies a exibir).
+- JavaScript próprio: o único script, desde a versão 1.4.0, é o contador de visitas GoatCounter, copiado sem alteração e guardado no próprio site (o teste confere o SHA-384 do original);
+- cookies (o contador não usa cookies nem guarda nada no navegador, por isso não há aviso de cookies a exibir).
 
 Os pedidos acontecem no WhatsApp, fora do site.
 
@@ -24,11 +24,11 @@ A CSP diz ao navegador de onde a página pode carregar coisas. O valor atual (no
 | Diretiva | Valor | Efeito |
 |---|---|---|
 | `default-src` | `'none'` | Por padrão, tudo é bloqueado; só carrega o que eu liberei nas linhas abaixo (Revisão 06) |
-| `script-src` | `'none'` | Nenhum JavaScript roda (o site não usa) |
+| `script-src` | `'self'` | Só scripts do próprio site, e nunca código escrito dentro da página; hoje é só o contador `js/goatcounter-v5.js` (versão 1.4.0) |
 | `style-src` | `'self'` | Só o CSS da pasta `css/` (nada de estilo dentro do HTML) |
 | `img-src` | `'self'` | Só imagens do próprio site (imagens `data:` deixaram de ser liberadas na versão 1.3.0, porque o site não usa) |
 | `font-src` | `'self'` | Só as fontes da pasta `fontes/` |
-| `connect-src` | `'none'` | A página não se conecta a nenhum serviço |
+| `connect-src` | `https://docesdajaci.goatcounter.com` | A página só pode enviar dados para a minha conta do contador (versão 1.4.0) |
 | `object-src` | `'none'` | Sem plugins antigos (Flash e parecidos) |
 | `base-uri` | `'self'` | Impede trocar o endereço base dos links |
 | `form-action` | `'none'` | Não há formulários |
@@ -38,6 +38,8 @@ A CSP diz ao navegador de onde a página pode carregar coisas. O valor atual (no
 Em 07/12/2026 eu rodei o **MDN HTTP Observatory** em docesdajaci.com.br: todos os itens passaram, sem nenhum desconto. A única recomendação era trocar `default-src 'self'` por `default-src 'none'`, o que eu fiz na Revisão 06. Não ativei o HSTS *preload*, porque ele vale para todos os subdomínios e leva meses para ser desfeito.
 
 O bloco de dados para o Google (`<script type="application/ld+json">`) não é código executável e não é afetado pela CSP.
+
+**Contador de visitas (versão 1.4.0).** Escolhi o GoatCounter porque ele não usa cookies e guarda só números agregados. O endereço IP e o navegador ficam só na memória dele por até 8 horas, para não contar a mesma visita duas vezes, e nunca vão para o disco (política de privacidade do GoatCounter, versão de 8/6/2025). Os servidores ficam na Finlândia e na Alemanha. Se o arquivo do contador for bloqueado, os botões do WhatsApp funcionam igual (teste CN12). O aviso de privacidade (`privacidade.html`) informa a responsável, o contato e o prazo de guarda dos dados dos pedidos (12 meses).
 
 **Se um dia eu incluir um serviço externo** (Google Analytics, Instagram embutido, mapa), a CSP vai bloquear até eu acrescentar o endereço do serviço no `render.yaml`. Os testes também vão reclamar de "recurso externo" e de "JavaScript", e eu ajusto os dois juntos, de propósito.
 
