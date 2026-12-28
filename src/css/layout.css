@@ -101,6 +101,22 @@
 
 .rodape__aviso { font-size: .85rem; max-width: 34rem; margin: 1.2rem auto 0; }
 
+.rodape__social { margin-top: 1rem; }
+
+/* Ícone do Instagram com área de toque de 48 x 48 px. */
+.rodape__social a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; }
+
+.rodape__social .icone { width: 32px; height: 32px; }
+
+/* Informações do pedido (entrega, retirada e pagamento), abaixo dos passos. */
+.info-pedido { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; gap: 1rem 1.2rem; margin: 1.8rem auto 0; text-align: left; }
+
+.info-pedido div { padding: 1rem 1.2rem; border-radius: 16px; background: var(--creme); }
+
+.info-pedido dt { font-family: Lobster, cursive; font-size: 1.3rem; margin-bottom: .3rem; }
+
+.info-pedido dd { margin: 0; }
+
 /* Página do aviso de privacidade: coluna estreita, boa para ler. */
 .aviso { max-width: 44rem; margin: 0 auto; padding: 1rem var(--margem) 3rem; }
 .aviso h1 { font-size: 2.4rem; margin-bottom: .3rem; }

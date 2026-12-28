@@ -250,6 +250,25 @@ test('contador: script original e um nome de clique por botão do WhatsApp', () 
   assert.ok(nomes.includes('whatsapp-bolo-de-fuba') && nomes.includes('whatsapp-bolo-mousse-de-limao'));
 });
 
+// Instagram: link no rodapé, em nova aba, sem passar a página de origem, e contado no painel.
+test('instagram: link no rodapé contado pelo contador', () => {
+  const link = ler('index.html').match(/<a\b[^>]*href="https:\/\/www\.instagram\.com\/bolosedocesdajaci"[^>]*>/);
+  assert.ok(link, 'falta o link do Instagram');
+  assert.match(link[0], /data-goatcounter-click="instagram-rodape"/);
+  assert.match(link[0], /target="_blank"/);
+  assert.match(link[0], /rel="noopener noreferrer"/);
+});
+
+// Informações do pedido: entrega, retirada e pagamento, na seção "Como pedir".
+test('como pedir: informações de entrega, retirada, horário e pagamento', () => {
+  const html = ler('index.html');
+  assert.match(html, /<dt>Entrega ou retirada<\/dt>/);
+  assert.match(html, /Jd\. Silvania/);
+  assert.match(html, /Mogi Mirim e Mogi Guaçu/);
+  assert.match(html, /<dt>Horário de atendimento<\/dt>\s*<dd>Todos os dias, das 8h às 18h\.<\/dd>/);
+  assert.match(html, /<dt>Pagamento<\/dt>\s*<dd>Dinheiro, Pix ou cartão\.<\/dd>/);
+});
+
 // Aviso de privacidade: existe, está no rodapé e no sitemap.
 test('privacidade: aviso publicado e ligado ao rodapé', () => {
   assert.match(ler('index.html'), /<a href="privacidade\.html">Aviso de privacidade<\/a>/);

@@ -9,7 +9,7 @@ rotulo: DOC-57
 |---|---|
 | Projeto | Site da Doces da Jaci (docesdajaci.com.br) |
 | Documento | DOC-57 – Plano de Testes |
-| Versão / Situação | 1.10 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
+| Versão / Situação | 1.11 / Em vigor (aprovado por Kleber Franzotti das Neves em 28/12/2026) |
 | Data de elaboração | 07/12/2026 |
 | Proprietária | Doces da Jaci – Jaciane (a empresa ainda não tem CNPJ) |
 | Elaboração | Kleber Franzotti das Neves |
@@ -79,6 +79,8 @@ Eu escrevi este plano para deixar registrado **o que eu testo, como, quando e co
 | CT23 | `render.yaml`: cada endereço antigo de imagem redireciona para um arquivo que existe | RF005, RNF004 |
 | CT24 | contador: `goatcounter-v5.js` igual ao original (SHA-384) e um nome de clique único em cada um dos 12 botões do WhatsApp | RNF002, RNF009 |
 | CT25 | aviso de privacidade publicado, ligado no rodapé e no sitemap | RNF009, RN04 |
+| CT26 | ícone do Instagram no rodapé: endereço certo, nova aba, `noopener noreferrer` e nome no contador | RF002, RNF009 |
+| CT27 | "Como pedir": entrega (Mogi Mirim e Mogi Guaçu), retirada no Jd. Silvania, horário de atendimento e pagamento | RF001 |
 
 Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 28.
 
@@ -86,7 +88,7 @@ Os testes de CT02 a CT06 rodam uma vez para cada página, por isso o total é 28
 
 | ID | Teste | Requisitos |
 |---|---|---|
-| CN01 a CN06 | Em 320 x 568, 390 x 844, 844 x 390, 740 x 360, 1280 x 800 e 2560 x 1440: sem rolagem lateral, todas as fotos carregadas, nenhum erro no console (inclusive bloqueio da CSP), botão do topo com nome, axe-core sem falhas WCAG 2.0, 2.1 e 2.2 A e AA. Nos dois celulares deitados, logo com até 80 px de altura e foto do destaque dentro da tela | RNF002, RNF007, RNF008 |
+| CN01 a CN06 | Em 320 x 568, 390 x 844, 844 x 390, 740 x 360, 1280 x 800 e 2560 x 1440: sem rolagem lateral, depois de rolar até o fim (as fotos de baixo carregam só quando aparecem), todas as fotos carregadas, nenhum erro no console (inclusive bloqueio da CSP), botão do topo com nome, axe-core sem falhas WCAG 2.0, 2.1 e 2.2 A e AA. Nos dois celulares deitados, logo com até 80 px de altura e foto do destaque dentro da tela | RNF002, RNF007, RNF008 |
 | CN07 | Teclado: o primeiro Tab mostra "Pular para o cardápio" e o Enter leva ao cardápio | RNF008 |
 | CN08 | Links: toda âncora tem destino, todo endereço interno responde 200, todo link do WhatsApp vai para o número certo em nova aba com `noopener` | RF002, RF003 |
 | CN09 | Página 404 sem erros no console e sem falhas no axe-core | RF004, RNF008 |
@@ -154,6 +156,7 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 27/12/2026 | CT01 a CT23 (28 testes), Revisão 22 | Local e cópia limpa do projeto com o mesmo comando do Render | 28 aprovados, 0 falhas |
 | 27/12/2026 | CN01 a CN09 (9 testes), Revisão 22 | Chromium no servidor local | 9 aprovados. No site anterior (1.2.12), o axe-core reprovou o botão do topo no celular (link-name) |
 | 28/12/2026 | CT01 a CT25 (35 testes) e CN01 a CN12 (12 testes), Revisão 24 | Local, Chromium no servidor local | 35 e 12 aprovados, 0 falhas |
+| 28/12/2026 | CT01 a CT27 (37 testes) e CN01 a CN12 (12 testes), Revisão 27 | Local, Chromium no servidor local | 37 e 12 aprovados, 0 falhas |
 | __/__/____ | CS01 depois de publicar a Revisão 06 |  |  |
 
 ## Histórico de revisões
@@ -170,4 +173,5 @@ A cada versão nova, a Jaciane ou eu conferimos num celular de verdade:
 | 1.7 | 27/12/2026 | Kleber Franzotti das Neves | CT10 passa a contar 8 produtos e aceita "Sob consulta" no lugar do preço (Revisão 18); total de 21 testes |
 | 1.8 | 27/12/2026 | Kleber Franzotti das Neves | CT10 volta a exigir valor em reais em todos os produtos (Revisão 19); total de 21 testes |
 | 1.9 | 28/12/2026 | Kleber Franzotti das Neves | Testes sobre o site construído, CT17 a CT23 (28 testes) e testes no navegador CN01 a CN09; CF08, CS03 e CS06 atualizados (Revisão 22) |
+| 1.11 | 28/12/2026 | Kleber Franzotti das Neves | CT26 e CT27 (Instagram e informações do pedido) e CN01 a CN06 rolando até o fim antes de conferir as fotos (Revisão 27); total de 37 testes de unidade e 12 no navegador |
 | 1.10 | 28/12/2026 | Kleber Franzotti das Neves | Contador e aviso de privacidade: CT04 e CT11 mudados, CT24 e CT25, CN10 a CN12; total de 35 testes de unidade e 12 no navegador (Revisão 24) |

@@ -75,6 +75,10 @@ for (const tela of TELAS) {
       const largura = await pagina.evaluate(() => document.documentElement.scrollWidth);
       assert.ok(largura <= tela.largura, `a página tem ${largura}px de largura numa tela de ${tela.largura}px`);
 
+      // As fotos de baixo usam loading="lazy": eu rolo até o fim para o navegador carregar todas.
+      await pagina.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await pagina.waitForLoadState('networkidle');
+      await pagina.waitForFunction(() => [...document.images].every(i => i.complete));
       const quebradas = await pagina.evaluate(() =>
         [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.currentSrc || i.src));
       assert.deepEqual(quebradas, [], 'fotos que não carregaram');
