@@ -2,7 +2,7 @@
    ferramentas/documentacao/doces-pdf.css
    Aqui eu defino a aparência dos PDFs da documentação, com a identidade da
    Doces da Jaci (as mesmas cores e fontes do site). Eu segui a estrutura do
-   modelo de PDF do Spin, trocando as cores e as fontes.
+   modelo de PDF que eu usei num projeto anterior, trocando as cores e as fontes.
    O texto {{FONTES}} é trocado pelo gerar-pdf.js pelo caminho da pasta
    src/fontes do site.
    ========================================================================== */

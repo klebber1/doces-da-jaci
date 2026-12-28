@@ -13,7 +13,7 @@ rotulo: DIAGRAMAS
 | Data de elaboração | 06/12/2026 |
 | Elaboração | Kleber Franzotti das Neves |
 
-Eu desenhei os diagramas em Mermaid. As fontes editáveis ficam em `docs/diagramas/fontes/` e as imagens em `docs/diagramas/svg/` e `docs/diagramas/png/` (os PNG são gerados e ficam fora do Git). A numeração segue a do modelo do Spin; os números que faltam (MER, estados, webhook e outros) não se aplicam a um site estático sem banco de dados.
+Eu desenhei os diagramas em Mermaid. As fontes editáveis ficam em `docs/diagramas/fontes/` e as imagens em `docs/diagramas/svg/` e `docs/diagramas/png/` (os PNG são gerados e ficam fora do Git). A numeração segue a do modelo que eu reaproveitei de um projeto anterior; os números que faltam (MER, estados, webhook e outros) não se aplicam a um site estático sem banco de dados.
 
 | Nº | Diagrama | Arquivo |
 |---|---|---|

@@ -24,7 +24,7 @@ rotulo: RNF012
 
 <small>Alta:  deve ter prioridade sobre as outras. Média: deve ser feita depois das de prioridade maior. Baixa: as últimas a serem feitas.</small>
 
-**Material de apoio:** Lição do Spin: guardar a fonte editável junto com o PDF.
+**Material de apoio:** Lição de um projeto anterior: guardar a fonte editável junto com o PDF.
 
 ## Critérios de aceitação (Fit Criterion)
 

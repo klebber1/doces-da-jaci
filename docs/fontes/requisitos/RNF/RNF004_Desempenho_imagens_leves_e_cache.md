@@ -24,7 +24,7 @@ rotulo: RNF004
 
 <small>Alta:  deve ter prioridade sobre as outras. Média: deve ser feita depois das de prioridade maior. Baixa: as últimas a serem feitas.</small>
 
-**Material de apoio:** Base de conhecimento do Spin Educação (cabeçalhos, testes, fontes locais).
+**Material de apoio:** Base de conhecimento de um projeto anterior meu (cabeçalhos, testes, fontes locais).
 
 ## Critérios de aceitação (Fit Criterion)
 

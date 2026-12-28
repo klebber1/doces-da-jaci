@@ -15,7 +15,7 @@ rotulo: DOC-57
 | Elaboração | Kleber Franzotti das Neves |
 | Classificação | Interno |
 
-> **Como ler.** Eu marquei como **Situação atual** o que já existe e já rodei, e como **Proposta** o que eu planejei e ainda vou pôr em prática. **[A DEFINIR]** depende de decisão minha ou da confeitaria. O modelo do Spin não tem um plano de testes numerado, por isso eu usei o número 57, o seguinte ao último documento do modelo (DOC-56).
+> **Como ler.** Eu marquei como **Situação atual** o que já existe e já rodei, e como **Proposta** o que eu planejei e ainda vou pôr em prática. **[A DEFINIR]** depende de decisão minha ou da confeitaria. O modelo que eu reaproveitei não tem um plano de testes numerado, por isso eu usei o número 57, o seguinte ao último documento do modelo (DOC-56).
 
 ## 1. Objetivo
 

@@ -6,7 +6,7 @@ O site não tem loja, carrinho, formulário nem pagamento: todo pedido é combin
 - Endereço oficial: **https://docesdajaci.com.br/** (domínio na Hostinger, ligado ao Render e no ar desde 06/12/2026)
 - Endereço no Render: **https://doces-da-jaci.onrender.com**
 - Hospedagem: **Render, site estático** (plano gratuito)
-- Versão atual: **1.4.1 (Revisão 25, 28/12/2026)**
+- Versão atual: **1.4.2 (Revisão 26, 28/12/2026)**
 
 ## Sumário
 
@@ -192,7 +192,7 @@ Logos originais (SVG e PNG): pasta `logos/` dos arquivos do projeto.
 | `docs/pdf/` | PDFs gerados pela ferramenta. Desde a versão 1.3.0 ficam fora do Git (estão no `.gitignore`) e vão só nas entregas |
 | [docs/previas/](docs/previas/) | Imagens do site em computador, tablet e celular |
 
-Os documentos do modelo Spin sobre LGPD (35 a 41), rotação de chaves (50) e o modelo de dados (MER) **não se aplicam**: o site não coleta dados, não tem segredos nem banco. O manual do usuário (51) virou o **Manual da proprietária**, para a Jaciane. O modelo do Spin não tem plano de testes numerado, então eu criei o **DOC-57**.
+Os documentos do modelo que eu reaproveitei de um projeto anterior sobre LGPD (35 a 41), rotação de chaves (50) e o modelo de dados (MER) **não se aplicam**: o site não coleta dados, não tem segredos nem banco. O manual do usuário (51) virou o **Manual da proprietária**, para a Jaciane. Esse modelo não tem plano de testes numerado, então eu criei o **DOC-57**.
 
 A cada revisão eu entrego também um zip separado com **toda a documentação em PDF** (`doces-da-jaci-documentacao-revNN-pdf.zip`).
 
@@ -229,6 +229,7 @@ O formato JSON não aceita comentários, então eu explico aqui cada campo do `p
 |---|---|---|
 | 1.2.3 (Rev. 12) | 15/12/2026 | Troquei o cartão da travessa de uva pelas encomendas de Natal, com o texto definido pela confeitaria: "Encomendas para o Natal até o dia 20/12/2026", os sabores Travessa de Uva, Travessa de Morango e Torta de Limão, e "Disponível nos tamanhos" 1 L R$ 70,00 (serve de 4 a 6 pessoas) e 2 L R$ 140,00 (serve de 10 a 14 pessoas). A foto continua a da travessa de uva (a única que existe). Os botões abrem o WhatsApp com "Olá! Quero encomendar para o Natal, tamanho 1 L (ou 2 L). Sabor: ", e o cliente completa o sabor. O contador da categoria Travessas passou de 1 para 3. O restante do site não mudou. Atualizei RF001, RF002, RF006, RN03, UC01, UC02, os DOCs 47, 48, 51 e 57, o guia de manutenção, os checklists e o contexto do projeto. |
 | 1.2.4 (Rev. 13) | 15/12/2026 | No cartão das encomendas de Natal, troquei a foto única por um carrossel só com CSS: a foto da travessa de uva e as ilustrações da travessa de morango e da torta de limão (`travessa-morango.webp` e `torta-limao.webp`, imagens ilustrativas até existirem fotos reais) deslizam para o lado a cada 1 segundo. Com o mouse em cima, o carrossel para; com "reduzir movimento", fica parado na foto da uva. No celular, subi o enquadramento das imagens (`object-position: 50% 32%`) para as frutas aparecerem. Teste novo CT17 (22 testes). Atualizei RF001, RNF008, UC01, os DOCs 51 e 57, o guia de manutenção e o contexto do projeto. |
+| 1.4.2 (Rev. 26) | 28/12/2026 | Só documentação: tirei os nomes de outros projetos; onde eu reaproveitei modelos, o texto diz apenas que vieram de um projeto anterior. O site não mudou. |
 | 1.4.1 (Rev. 25) | 28/12/2026 | Só documentação: os DOC-46, 47, 48, 49 e 51, que têm dados das contas, saíram do repositório (continuam no histórico do Git) e ficam com a documentação privada do projeto. O site não mudou. |
 | 1.4.0 (Rev. 24) | 28/12/2026 | Contador de visitas e de cliques no WhatsApp (GoatCounter, sem cookies, arquivo original guardado em `src/js/`), CSP com `script-src 'self'` e `connect-src` só para a conta `docesdajaci`, aviso no rodapé e página `privacidade.html` (responsável, contato e guarda de 12 meses dos dados dos pedidos). 35 testes de unidade e 12 no navegador. |
 | 1.3.1 (Rev. 23) | 28/12/2026 | Fotos maiores dos bolos de fubá, laranja e limão, que estão em suportes altos: opção `"ampliar"` no `cardapio.json` e classe `produto__foto--ampliada` no CSS. O bolo fica com largura próxima à do bolo de cenoura, sem cortar as laterais. |
