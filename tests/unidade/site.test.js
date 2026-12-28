@@ -18,7 +18,7 @@ const DOMINIO = 'https://docesdajaci.com.br/';
 
 // Teste 1: os arquivos que o site precisa existem.
 test('arquivos obrigatórios existem', () => {
-  for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'css/estilo.css', 'css/fontes.css', 'img/icones.svg', 'img/marca/og-v2.jpg', 'img/marca/favicon-v2.png', 'privacidade.html', 'js/goatcounter-v5.js']) {
+  for (const f of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'css/estilo.css', 'css/fontes.css', 'img/icones-v2.svg', 'img/marca/og-v2.jpg', 'img/marca/favicon-v2.png', 'privacidade.html', 'js/goatcounter-v5.js']) {
     assert.ok(fs.existsSync(path.join(PUB, f)), `falta dist/${f}`);
   }
 });
@@ -182,7 +182,7 @@ test('tema claro: color-scheme "only light" nas páginas e no :root do CSS', () 
 const { codificar, preco, escapar, lerCardapio } = require('../../scripts/construir');
 
 test('construção: dist/ sem comentários no HTML, no CSS e no SVG', () => {
-  for (const f of ['index.html', '404.html', 'privacidade.html', 'sitemap.xml', 'img/icones.svg']) assert.ok(!ler(f).includes('<!--'), `${f} ainda tem comentário`);
+  for (const f of ['index.html', '404.html', 'privacidade.html', 'sitemap.xml', 'img/icones-v2.svg']) assert.ok(!ler(f).includes('<!--'), `${f} ainda tem comentário`);
   for (const f of ['css/estilo.css', 'css/fontes.css']) assert.ok(!ler(f).includes('/*'), `${f} ainda tem comentário`);
   assert.ok(!ler('index.html').includes('@cardapio') && !ler('index.html').includes('@categorias'), 'marca do cardápio não foi trocada');
   assert.ok(!ler('css/estilo.css').includes('@import'), 'o estilo.css publicado ainda tem @import');
@@ -259,6 +259,16 @@ test('instagram: link no rodapé contado pelo contador', () => {
   assert.match(link[0], /rel="noopener noreferrer"/);
 });
 
+// Rodapé: e-mail com nome no contador; Facebook e TikTok sem link e com "Em breve".
+test('rodapé: e-mail, Facebook e TikTok', () => {
+  const html = ler('index.html');
+  assert.match(html, /<a href="mailto:bolosedocesdajaci@gmail\.com" data-goatcounter-click="email-rodape"[^>]*aria-label="E-mail bolosedocesdajaci@gmail\.com">/);
+  for (const rede of ['Facebook', 'TikTok']) {
+    assert.match(html, new RegExp(`<span class="so-leitor">${rede}: </span>Em breve`), `${rede} sem "Em breve"`);
+  }
+  assert.ok(!/facebook\.com|tiktok\.com/.test(html), 'Facebook e TikTok ainda não têm link');
+});
+
 // Informações do pedido: entrega, retirada e pagamento, na seção "Como pedir".
 test('como pedir: informações de entrega, retirada, horário e pagamento', () => {
   const html = ler('index.html');
@@ -275,4 +285,18 @@ test('privacidade: aviso publicado e ligado ao rodapé', () => {
   assert.match(ler('index.html'), /<a href="privacidade\.html">Aviso de privacidade<\/a>/);
   assert.match(ler('privacidade.html'), /<h1>Aviso de privacidade<\/h1>/);
   assert.match(ler('sitemap.xml'), /docesdajaci\.com\.br\/privacidade\.html/);
+});
+
+// O render.yaml guarda /img/* por 7 dias no navegador. Se o arquivo de ícones mudar sem trocar
+// de nome, quem já visitou o site continua com o antigo e o ícone novo some (aconteceu com o
+// do Instagram na versão 1.5.0). Por isso eu travo o conteúdo: mudou, troco o nome (icones-v3.svg)
+// em todos os lugares e atualizo o valor abaixo.
+test('ícones: todo ícone usado existe e o arquivo não muda sem trocar de nome', () => {
+  const html = ler('index.html');
+  for (const [, arquivo, id] of html.matchAll(/<use href="(img\/[^"#]+)#([^"]+)"/g)) {
+    assert.ok(ler(arquivo).includes(`id="${id}"`), `${arquivo} não tem o ícone ${id}`);
+  }
+  const hash = require('crypto').createHash('sha256').update(ler('img/icones-v2.svg')).digest('hex');
+  assert.equal(hash, '16a1833ca3646522fdbe24db40bf4a09f4ad5303156846117c9bcc2cfd5b99c6',
+    'img/icones-v2.svg mudou: troque o nome do arquivo (cache de 7 dias) e atualize este valor');
 });

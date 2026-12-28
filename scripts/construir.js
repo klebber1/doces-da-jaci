@@ -113,7 +113,7 @@ function cartaoDoProduto(p, whatsapp) {
           <div class="produto__corpo">
             <h3>${texto(p.nome)}<span class="so-leitor">, ${valor}</span></h3>${descricao}
             <a class="btn btn--contorno" href="https://wa.me/${whatsapp}?text=${codificar(p.mensagem)}" data-goatcounter-click="whatsapp-${apelido(p.nome)}" data-goatcounter-title="WhatsApp: ${texto(p.nome)}" target="_blank" rel="noopener noreferrer">
-              <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>${texto(p.botao)}<span class="so-leitor"> ${texto(p.nome.toLowerCase())} (abre o WhatsApp em nova aba)</span>
+              <svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-whatsapp"/></svg>${texto(p.botao)}<span class="so-leitor"> ${texto(p.nome.toLowerCase())} (abre o WhatsApp em nova aba)</span>
             </a>
           </div>
         </li>`;
@@ -167,10 +167,10 @@ function construir() {
   // Data de hoje em Brasília; o 'en-CA' escreve no formato AAAA-MM-DD do sitemap.
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
   gravar('sitemap.xml', limparHtml(fs.readFileSync(path.join(SRC, 'sitemap.xml'), 'utf8')).replaceAll('@data', hoje));
-  gravar('img/icones.svg', limparHtml(fs.readFileSync(path.join(SRC, 'img', 'icones.svg'), 'utf8')));
+  gravar('img/icones-v2.svg', limparHtml(fs.readFileSync(path.join(SRC, 'img', 'icones-v2.svg'), 'utf8')));
 
   // O resto (fotos, fontes, robots.txt) é copiado como está.
-  const feitos = new Set(['index.html', '404.html', 'privacidade.html', 'css/estilo.css', 'css/fontes.css', 'sitemap.xml', 'img/icones.svg']);
+  const feitos = new Set(['index.html', '404.html', 'privacidade.html', 'css/estilo.css', 'css/fontes.css', 'sitemap.xml', 'img/icones-v2.svg']);
   for (const relativo of fs.readdirSync(SRC, { recursive: true })) {
     // No Windows o separador é "\".
     const r = relativo.split(path.sep).join('/');

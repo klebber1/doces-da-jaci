@@ -63,7 +63,7 @@
 <body>
   <!-- Link "Pular para o cardápio": é o primeiro item da página para quem navega pelo teclado (tecla Tab).
        Fica escondido e só aparece quando recebe o foco; leva direto ao cardápio, sem passar pelos botões do topo.
-       O desenho do ícone do WhatsApp, que ficava aqui, agora está em img/icones.svg. -->
+       O desenho do ícone do WhatsApp, que ficava aqui, agora está em img/icones-v2.svg. -->
   <a class="pular" href="#cardapio">Pular para o cardápio</a>
   <header class="topo">
     <!-- Logo horizontal novo (27/12/2026, o mesmo do Instagram). Só o logo diz "Bolos e Doces da Jaci"; o resto do site continua "Doces da Jaci". O alt é o texto lido por quem não enxerga a imagem. Largura e altura evitam que a página "pule" enquanto a imagem carrega. -->
@@ -71,7 +71,7 @@
     <!-- Botão escuro com o número. Abre o WhatsApp em outra aba (target blank) e, por segurança, a outra aba não consegue mexer nesta (noopener) nem fica sabendo de onde veio (noreferrer). -->
     <a class="btn btn--escuro" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-topo" data-goatcounter-title="WhatsApp: botão do topo" target="_blank" rel="noopener noreferrer">
       <!-- Chamo o desenho do ícone. aria-hidden: o leitor de tela ignora o ícone, porque o texto já diz tudo. -->
-      <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
+      <svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-whatsapp"/></svg>
       <span>(19) 99945-7219</span>
       <!-- Texto lido só pelo leitor de tela: diz que o botão é do WhatsApp e que abre outra aba. No celular, o CSS esconde só o número, e este texto continua dando nome ao botão. -->
       <span class="so-leitor"> WhatsApp (abre em nova aba)</span>
@@ -84,7 +84,7 @@
         <h1>Feitos com amor para adoçar sua vida!</h1>
         <p>Doces à pronta entrega e sob encomenda. Escolha o seu e peça pelo WhatsApp.</p>
         <a class="btn btn--destaque" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-destaque" data-goatcounter-title="WhatsApp: botão Peça já" target="_blank" rel="noopener noreferrer">
-          <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
+          <svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-whatsapp"/></svg>
           Peça já: (19)&nbsp;99945-7219
           <!-- Complemento lido só pelo leitor de tela. -->
           <span class="so-leitor"> no WhatsApp (abre em nova aba)</span>
@@ -144,8 +144,14 @@
     <a class="rodape__tel" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-rodape" data-goatcounter-title="WhatsApp: telefone do rodapé" target="_blank" rel="noopener noreferrer">(19) 99945-7219<span class="so-leitor"> no WhatsApp (abre em nova aba)</span></a>
     <p>Mogi Mirim, São Paulo</p>
     <p>docesdajaci.com.br</p>
-    <!-- Só o ícone; aria-label dá o nome do link para o leitor de tela. -->
-    <p class="rodape__social"><a href="https://www.instagram.com/bolosedocesdajaci" data-goatcounter-click="instagram-rodape" data-goatcounter-title="Instagram: ícone do rodapé" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bolosedocesdajaci (abre em nova aba)"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-instagram"/></svg></a></p>
+    <!-- Redes e e-mail lado a lado, só com ícones; o aria-label dá o nome para o leitor de tela.
+         Facebook e TikTok ainda não existem: ficam sem link, com "Em breve" visível embaixo. -->
+    <ul class="rodape__social">
+      <li><a href="https://www.instagram.com/bolosedocesdajaci" data-goatcounter-click="instagram-rodape" data-goatcounter-title="Instagram: ícone do rodapé" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bolosedocesdajaci (abre em nova aba)"><svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-instagram"/></svg></a></li>
+      <li><a href="mailto:bolosedocesdajaci@gmail.com" data-goatcounter-click="email-rodape" data-goatcounter-title="E-mail: ícone do rodapé" aria-label="E-mail bolosedocesdajaci@gmail.com"><svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-email"/></svg></a></li>
+      <li class="rodape__embreve"><span class="rodape__icone"><svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-facebook"/></svg></span><span><span class="so-leitor">Facebook: </span>Em breve</span></li>
+      <li class="rodape__embreve"><span class="rodape__icone"><svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-tiktok"/></svg></span><span><span class="so-leitor">TikTok: </span>Em breve</span></li>
+    </ul>
     <!-- Transparência (LGPD, art. 9º): o que o contador faz, com link para o aviso completo. -->
     <p class="rodape__aviso">Este site conta visitas e cliques de forma anônima, sem cookies. <a href="privacidade.html">Aviso de privacidade</a></p>
     <!-- ===== Botão redondo do WhatsApp =====
@@ -155,7 +161,7 @@
          rodapé para o leitor de tela anunciá-lo numa região da página
          (antes ficava solto, fora de main e de footer). -->
     <a class="flutuante" href="https://wa.me/5519999457219" data-goatcounter-click="whatsapp-flutuante" data-goatcounter-title="WhatsApp: botão redondo do celular" target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp (19) 99945-7219 (abre em nova aba)">
-      <svg class="icone" aria-hidden="true"><use href="img/icones.svg#i-whatsapp"/></svg>
+      <svg class="icone" aria-hidden="true"><use href="img/icones-v2.svg#i-whatsapp"/></svg>
     </a>
   </footer>
 </body>

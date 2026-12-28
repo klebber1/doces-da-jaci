@@ -101,12 +101,22 @@
 
 .rodape__aviso { font-size: .85rem; max-width: 34rem; margin: 1.2rem auto 0; }
 
-.rodape__social { margin-top: 1rem; }
+/* Ícones lado a lado; 4 x 64 px cabem numa linha mesmo no celular de 320 px. */
+.rodape__social { list-style: none; padding: 0; margin: 1rem auto 0; display: flex; justify-content: center; align-items: flex-start; gap: .5rem; }
+
+.rodape__social li { width: 64px; display: flex; flex-direction: column; align-items: center; }
+
+.rodape__embreve { font-size: .75rem; line-height: 1.2; }
+
+/* Ícone sem link (rede que ainda não existe), um pouco apagado. */
+.rodape__icone { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; opacity: .7; }
+
+.rodape__icone .icone { width: 32px; height: 32px; }
 
 /* Ícone do Instagram com área de toque de 48 x 48 px. */
 .rodape__social a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; }
 
-.rodape__social .icone { width: 32px; height: 32px; }
+.rodape__social a .icone { width: 32px; height: 32px; }
 
 /* Informações do pedido (entrega, retirada e pagamento), abaixo dos passos. */
 .info-pedido { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; gap: 1rem 1.2rem; margin: 1.8rem auto 0; text-align: left; }
