@@ -229,7 +229,7 @@ test('acessibilidade: o celular não esconde o texto do leitor de tela no botão
 test('render.yaml: redirecionamentos das imagens antigas', () => {
   const yaml = fs.readFileSync(path.join(__dirname, '..', '..', 'render.yaml'), 'utf8');
   const rotas = [...yaml.matchAll(/- type: redirect\s+source: (\S+)\s+destination: (\S+)/g)];
-  assert.equal(rotas.length, 13);
+  assert.equal(rotas.length, 14);
   for (const [, origem, destino] of rotas) {
     assert.ok(!fs.existsSync(path.join(PUB, origem)), `${origem} ainda existe e o redirecionamento não valeria`);
     assert.ok(fs.existsSync(path.join(PUB, destino)), `${origem} redireciona para ${destino}, que não existe`);

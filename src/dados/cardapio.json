@@ -62,7 +62,7 @@
           "preco": 12.00,
           "botao": "Pedir",
           "mensagem": "Olá! Quero pedir: Bolo de coco gelado",
-          "foto": { "arquivo": "coco-gelado.webp", "largura": 790, "altura": 900, "alt": "Bolo de coco gelado com coco ralado por cima, na embalagem de alumínio com tampa", "recorte": true },
+          "foto": { "arquivo": "coco-gelado-v2.webp", "largura": 790, "altura": 900, "alt": "Bolo de coco gelado com coco ralado por cima, na embalagem de alumínio com tampa", "recorte": true },
           "_nota": "Descrição com as palavras da arte de divulgação da confeitaria. Preço desde 27/12/2026."
         }
       ]

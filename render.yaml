@@ -34,7 +34,10 @@ services:
         destination: /img/produtos/cenoura.webp
       - type: redirect
         source: /img/coco-gelado.webp
-        destination: /img/produtos/coco-gelado.webp
+        destination: /img/produtos/coco-gelado-v2.webp
+      - type: redirect
+        source: /img/produtos/coco-gelado.webp
+        destination: /img/produtos/coco-gelado-v2.webp
       - type: redirect
         source: /img/fuba-goiabada.webp
         destination: /img/produtos/fuba-goiabada.webp
